@@ -56,5 +56,5 @@
 1. Validare il PRD e le priorità dell'MVP.
 2. Identificare fonti ufficiali/partner che consentano interrogazione live e verificare le condizioni d'uso.
 3. Definire comuni, insegne e copertura effettiva del pilot Milano e hinterland.
-4. Validare flussi UX, modello dati e OpenAPI; definire provider mappa/geocoding e database metadati.
+4. Validare flussi UX, modello dati e OpenAPI; definire provider mappa/geocoding/routing e database metadati.
 5. Avviare bootstrap backend/mobile e CI su main; integrazioni commerciali subordinate a G1.
