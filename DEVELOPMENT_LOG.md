@@ -29,3 +29,11 @@
 - Coop resta da attribuire con precisione alla cooperativa/operatore territoriale.
 - Aggiunto DAT-004 al Testbook per verificare condizioni loyalty, limiti territoriali e negozi esclusi.
 - Nessuna fonte è ancora autorizzata per acquisizione o redistribuzione; G1 resta aperto.
+
+
+## 2026-12-27 — Qualificazione delle fonti
+
+- Estesa la documentazione Conad con esempi di negozi milanesi che indicano cooperative differenti; la titolarità va quindi verificata per singolo punto vendita/operatore.
+- Aggiunta evidenza ufficiale Tigros per applicabilità territoriale di alcune offerte a Milano via Novara.
+- Creato SOURCE_PARTNER_QUALIFICATION.md con checklist standard per diritti, schema dati, copertura, SLA, costi e approvazione G1.
+- G1 resta aperto: nessun contratto, feed o permesso di redistribuzione è stato ottenuto o verificato.
