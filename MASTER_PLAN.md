@@ -71,3 +71,11 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Prossimo deliverable di design: definire un design system completo e coerente per tutte le schermate (colori semantici, tipografia, spaziature, raggi, elevazioni, componenti, stati, mappe, liste, schede, modali e accessibilità).
 - Solo dopo l'approvazione del design system: esportare gli asset finali separati per Android/iOS e integrare icona, adaptive icon e splash screen in Expo.
 - La decisione visiva non modifica le percentuali di avanzamento finché design system e asset tecnici non sono completati e verificati.
+
+
+## Design system e identità visiva — tranche attiva
+
+- Riferimento canonico: `VISUAL_IDENTITY.md`.
+- Avanzamento visuale: **40%**. Direzione creativa approvata; palette, scala tipografica, spaziatura, raggi e regole UX documentati; token condivisi creati nel mobile e prima schermata map-first aggiornata. CI e revisione su device ancora da eseguire.
+- Prossimi deliverable: componenti condivisi, accessibilità/safe area, asset separati icona e splash, integrazione Expo, restyling delle schermate e test device.
+- L'avanzamento complessivo Teresia resta **35%**: questa tranche non chiude una fase di prodotto e non modifica il calcolo della baseline.
