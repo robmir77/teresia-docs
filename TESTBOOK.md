@@ -93,4 +93,7 @@ Il pilot non può essere dichiarato pronto se i casi bloccanti relativi a fonti 
 | VIS-003 | Componenti UI riutilizzabili | Mobile main con `src/components/ui.tsx` | Verificare CI, TypeScript, resa dei pulsanti/brand/tag e touch target su Android/iOS | Componenti condivisi renderizzati correttamente; accessibilità base; nessuna regressione di ricerca e catalogo | Da eseguire | CI run 52186039976 superata (verify, TypeScript, Expo Doctor, Android export, audit); revisione visiva e touch su device ancora da eseguire |
 
 
-| VIS-004 | Chip di ordinamento condivisi | Mobile main con `ChoiceChip` in `src/components/ui.tsx` | Verificare selezione Prezzo/Distanza in modalità prezzi e Distanza in modalità negozi; controllare stato selezionato, touch target e accessibilità su Android/iOS | Il chip attivo è riconoscibile e annunciato come selezionato; l'ordinamento effettivo resta coerente; nessuna regressione | Da eseguire | Mobile commits e345eb9 / db476f1; CI specifica da acquisire e test device aperto |
+| VIS-004 | Chip di ordinamento condivisi | Mobile main con `ChoiceChip` in `src/components/ui.tsx` | Verificare selezione Prezzo/Distanza in modalità prezzi e Distanza in modalità negozi; controllare stato selezionato, touch target e accessibilità su Android/iOS | Il chip attivo è riconoscibile e annunciato come selezionato; l'ordinamento effettivo resta coerente; nessuna regressione | Da eseguire | Mobile commits e345eb9 / db476f1; CI run 52186654519 superata; test device aperto |
+
+
+| 2026-12-28 | VIS-004 | CI superata; verifica manuale da eseguire | Mobile e345eb9 / db476f1 | GitHub Actions run 52186654519: verify success | TypeScript, Expo Doctor, Android JS export e audit dipendenze superati; selezione/touch da verificare su device |
