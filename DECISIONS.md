@@ -59,3 +59,10 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Dati persistenti ammessi: anagrafiche retailer e punti vendita, configurazioni e metadati delle fonti, dati account/preferenze e soli metadati tecnici/metriche minimizzati. I preferiti alle offerte, se implementati, memorizzano solo riferimenti stabili e vengono risolti nuovamente sulla fonte.
 - Conseguenze: dipendenza da disponibilità, latenza, limiti e freschezza delle fonti; occorrono timeout, circuit breaker, risultati parziali dichiarati, timestamp di verifica e test che provino l'assenza di persistenza. La freschezza effettiva non può superare quella pubblicata dalla fonte.
 - Alternative considerate: catalogo locale aggiornato tramite ingestion; cache persistente; entrambe respinte per il requisito di prodotto attuale. Un'eventuale cache effimera in memoria richiederà una nuova decisione esplicita.
+
+## ADR-009 — Ricerca prodotto e mappa prezzi come esperienza primaria
+
+- Stato: Accettata
+- Contesto: la funzione centrale richiesta per Teresia è trovare il prezzo conveniente di un prodotto nei supermercati vicini, con un'esperienza simile ai navigatori che confrontano i prezzi dei distributori di carburante.
+- Decisione: la schermata principale è map-first e parte dalla ricerca di un prodotto. I risultati live sono visualizzati su una mappa con marker dei punti vendita e prezzi verificati; l'utente può confrontare e ordinare per prezzo o distanza, selezionare un negozio e aprire il dettaglio dell'offerta e le indicazioni stradali. La ricerca supporta prodotto generico, marca e variante quando identificabili.
+- Conseguenze: UX, API e modello transitorio devono essere progettati intorno alla ricerca geolocalizzata e ai marker prezzo. Il confronto è consentito solo tra prodotti/formati equivalenti e condizioni esplicite. I prezzi restano risultati live non persistiti secondo ADR-008. La copertura e la disponibilità dipendono dalle fonti autorizzate.
