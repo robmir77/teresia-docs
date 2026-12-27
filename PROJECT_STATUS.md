@@ -123,6 +123,9 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 - Mobile CI run **52186039976** verificata: `verify` success; TypeScript, Expo Doctor, Android JS export e audit dipendenze produzione superati.
 - Commit mobile successivi `e345eb9` e `db476f1`: introdotto `ChoiceChip` accessibile e applicato ai controlli di ordinamento Prezzo/Distanza nella schermata principale.
-- CI dei nuovi commit ancora da acquisire; test device non eseguito. VIS-003 rimane da eseguire per la verifica visiva e touch su device.
-- Design system **50%**; avanzamento complessivo **35%** invariato.
+- CI run **52186654519** superata sui commit e345eb9 / db476f1; test device non eseguito. VIS-003 e VIS-004 restano da eseguire per la verifica visiva e touch su device.
+- Design system **55%**; avanzamento complessivo **35%** invariato.
 - Priorità: completare componenti schede e stati UI, poi accessibilità/safe area, asset launcher/splash e build/device test.
+
+
+- Conferma CI tranche UI: run **52186654519** conclusa `success`; TypeScript, Expo Doctor, export Android e audit dipendenze produzione superati.
