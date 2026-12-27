@@ -1,8 +1,8 @@
 # Teresia
 
-**La spesa intelligente, vicino a te.**
+**Trova il prodotto. Confronta i prezzi sulla mappa.**
 
-Teresia è un'app mobile che aiuta le persone a trovare le offerte dei supermercati nelle vicinanze e, nelle evoluzioni successive, a confrontare i prezzi dei prodotti tra punti vendita.
+Teresia è un navigatore dei prezzi della spesa: cerchi un prodotto e visualizzi su una mappa i supermercati vicini con i prezzi live disponibili, per individuare i punti vendita più convenienti.
 
 L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 
