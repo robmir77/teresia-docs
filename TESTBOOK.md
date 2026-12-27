@@ -82,3 +82,6 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 ## Gate di chiusura
 
 Il pilot non può essere dichiarato pronto se i casi bloccanti relativi a fonti e diritti, accuratezza dei prezzi, freschezza live, non persistenza, privacy, sicurezza, flussi mobile e affidabilità operativa non sono superati o formalmente risolti.
+
+
+| VIS-001 | Identità visiva e UI | Design system approvato e asset finali integrati in una build mobile | Verificare icona launcher su Android/iOS, splash screen, palette, tipografia e componenti nelle schermate principali; controllare contrasto, leggibilità, safe area e stati loading/error/empty | Identità coerente con ADR-014; asset corretti su entrambe le piattaforme; schermate leggibili e accessibili senza regressioni | Da eseguire | Design system e asset tecnici non ancora prodotti; nessuna integrazione effettuata |
