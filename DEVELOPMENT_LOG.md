@@ -13,14 +13,12 @@
 - Nessuna implementazione applicativa o infrastruttura è stata avviata.
 - Prossimo focus: discovery delle fonti dati, validazione del PRD e definizione del pilot geografico/insegne.
 
-
 ## 2026-12-27 — Definizione area del pilot
 
 - Confermata Milano e hinterland come area geografica del primo pilot.
 - Aggiornati PRD, Master Plan, Project Status e Decision Log.
 - La delimitazione dei comuni e delle insegne resta subordinata alla verifica della copertura delle fonti e dei relativi diritti.
 - Prossimo focus: discovery documentata delle fonti ufficiali/partner e matrice di copertura; nessuna acquisizione automatizzata avviata.
-
 
 ## 2026-12-27 — Estensione discovery insegne Milano
 
@@ -30,10 +28,18 @@
 - Aggiunto DAT-004 al Testbook per verificare condizioni loyalty, limiti territoriali e negozi esclusi.
 - Nessuna fonte è ancora autorizzata per acquisizione o redistribuzione; G1 resta aperto.
 
-
 ## 2026-12-27 — Qualificazione delle fonti
 
 - Estesa la documentazione Conad con esempi di negozi milanesi che indicano cooperative differenti; la titolarità va quindi verificata per singolo punto vendita/operatore.
 - Aggiunta evidenza ufficiale Tigros per applicabilità territoriale di alcune offerte a Milano via Novara.
 - Creato SOURCE_PARTNER_QUALIFICATION.md con checklist standard per diritti, schema dati, copertura, SLA, costi e approvazione G1.
 - G1 resta aperto: nessun contratto, feed o permesso di redistribuzione è stato ottenuto o verificato.
+
+## 2026-12-27 — Decisione offerte live senza persistenza
+
+- Registrata ADR-008: il backend Quarkus interroga le fonti autorizzate al momento della richiesta; i risultati sono normalizzati in memoria e restituiti al mobile.
+- Esclusa la persistenza di offerte, prezzi promozionali, volantini e snapshot; nessuna cache persistente delle offerte.
+- Distinti i dati persistenti ammessi (retailer, negozi, configurazioni fonti, preferenze utente e metadati tecnici minimizzati) dai DTO commerciali transitori.
+- Aggiornati PRD, Architecture, Master Plan, Project Status e Testbook.
+- Aggiunti test DAT-002 (interrogazione live), DAT-005 (freschezza/indisponibilità) e DAT-006 (non persistenza), oltre all'aggiornamento dei test mobile/E2E.
+- Nessuna integrazione live è stata avviata: G1 resta aperto in attesa di diritti e canali tecnici verificati.
