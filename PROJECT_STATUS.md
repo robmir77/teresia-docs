@@ -104,6 +104,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Stato: in implementazione — **40%**.
 - Direzione fresca e giocosa approvata (ADR-014); specifica `VISUAL_IDENTITY.md` pubblicata.
 - Mobile: token condivisi in `src/theme/tokens.ts`; palette applicata alla schermata map-first in `App.tsx`.
-- CI successiva alle modifiche e verifica su device ancora da acquisire.
+- Mobile CI run 52185738724 superata; verifica su device ancora da acquisire.
 - Asset finali icona/splash non ancora separati né integrati in Expo.
 - Avanzamento complessivo progetto invariato: **35%**.
