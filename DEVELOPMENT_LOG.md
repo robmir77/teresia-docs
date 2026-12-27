@@ -175,3 +175,13 @@
 - Rifinito il repository backend (commit `a961bf`): il dettaglio negozio restituisce l'operatore locale attivo coerentemente con nearby e usa il logo retailer come fallback solo se presente e autorizzato nel database.
 - Aggiunto test automatico (commit `48b87cc`) che verifica il fallback logo autorizzato sia su nearby sia su detail; CI backend run 52184291826 e deploy Render automatico sono in corso.
 - Aggiunto API-013 al Testbook; non segnare il caso come superato prima dell'esito CI.
+
+
+## 2026-12-27 — Provider geospaziale e rifinitura catalogo
+
+- Backend CI run 52184291826 superata sul commit `48b87cc`: aggiunto test d'integrazione per il fallback del logo retailer autorizzato in nearby e detail; API-013 marcato Superato.
+- La correzione backend su `a961bf` rende coerente il campo operatore nel dettaglio e usa `retailers.logo_url` come fallback solo se il vincolo DB rights VERIFIED/reference è rispettato.
+- Mobile CI run 52184187664 superata sul commit `949953a`; MOB-007 resta da provare su dispositivo.
+- Pubblicata `MAP_PROVIDER_EVALUATION.md` e proposta ADR-013. Geoapify è il candidato prioritario per prova tecnica di geocoding/routing perché dichiara uso commerciale nel piano Free entro quota e possibilità di memorizzare/riutilizzare risultati secondo i propri termini. Nessun provider è approvato per produzione.
+- I termini Google Maps SEE e le policy OSM pubbliche sono stati esaminati: i limiti di caching/uso con mappe rendono necessario non assumere che Google Geocoding/Routes o i servizi pubblici OSM siano idonei al catalogo condiviso persistente.
+- Prossimo step: completare deploy automatico del backend aggiornato, poi smoke test runtime e prova Geoapify solo su indirizzi autorizzati/verificati.
