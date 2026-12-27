@@ -29,7 +29,7 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 |---|---|---|---|---|---|---|
 | DOC-001 | Documentazione | Repository docs accessibile | Verificare presenza README, Vision, PRD, Architettura, Piano e Status | Documenti canonici presenti e collegati | Da eseguire | — |
 | DOC-002 | Requisiti | PRD disponibile | Verificare che i requisiti MVP siano identificati e le questioni aperte esplicite | Nessun requisito ambiguo viene trattato come approvato | Da eseguire | — |
-| DAT-001 | Fonti | Candidati fonte identificati | Verificare titolarità, condizioni d'uso, copertura e metodo di accesso per Milano e hinterland | Fonte approvata prima dell'acquisizione/redistribuzione; copertura geografica documentata | Bloccato | Gate G1 |
+| DAT-001 | Fonti | Candidati fonte identificati e checklist di qualificazione disponibile | Verificare titolarità, licenza, diritti downstream, copertura, schema dati, freschezza, condizioni e metodo di accesso per Milano e hinterland | Fonte approvata prima dell'acquisizione/redistribuzione; copertura geografica documentata | Bloccato | Gate G1 |
 | API-001 | API | Contratti API approvati | Eseguire test schema, validazione, paginazione ed errori | Risposte coerenti con il contratto | Da eseguire | — |
 | API-002 | Geografia | Dataset punti vendita di test per Milano e hinterland | Cercare entro raggio e verificare distanze/coordinate | Risultati entro il perimetro richiesto; comuni coperti dichiarati | Da eseguire | — |
 | DAT-002 | Offerte | Dataset autorizzato | Verificare validità, fonte, duplicati e applicabilità geografica | Nessuna offerta scaduta mostrata come attiva | Da eseguire | — |
