@@ -37,6 +37,10 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 - ALDI, punto vendita di via Valtellina 29, Milano: https://www.aldi.it/punti-vendita-e-orari-di-apertura/l/Milano/Via-Valtellina-29/H355
 - ALDI, offerte settimanali: https://www.aldi.it/offerte-settimanali/offerte-di-questa-settimana
 - Conad, ricerca negozi e volantini: https://www.conad.it/ricerca-negozi
+- Conad, punto vendita via Giulio e Corrado Venini 50, Milano (cooperativa indicata: Commercianti Indipendenti Associati): https://www.conad.it/ricerca-negozi/conad-via-giulio-e-corrado-venini-50-20127-milano--009827
+- Conad, punto vendita via della Pecetta 33, Milano (cooperativa indicata: Conad Centro-Nord): https://www.conad.it/ricerca-negozi/conad-via-della-pecetta-33-20100-milano--009192
+- Conad, punto vendita Piazzale Bologna 7, Milano (cooperativa indicata: Conad Centro-Nord): https://www.conad.it/ricerca-negozi/conad-piazzale-bologna-7-20139-milano--006280
+- Conad, area coperta spesa online Milano e punti vendita elencati: https://spesaonline.conad.it/aree-coperte-dal-servizio/milano
 - Eurospin, pagina volantini e selezione negozio: https://www.eurospin.com/it-it/volantino/
 - Eurospin, punto vendita Milano via Fabrizio de Andrè: https://www.eurospin.com/it-it/punti-vendita/milano-via-fabrizio-de-andre/
 - Eurospin, punto vendita Milano via Mecenate: https://www.eurospin.com/it-it/punti-vendita/milano-via-mecenate/
@@ -44,6 +48,7 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 - PAM, punto vendita Milano Tibaldi: https://www.pampanorama.it/negozi/milano-tibaldi
 - PAM, punto vendita Milano Porta Ticinese: https://www.pampanorama.it/negozi/milano-cso-porta-ticinese
 - Tigros, sito ufficiale e ricerca punti vendita: https://www.tigros.it/
+- Tigros, volantino ufficiale con indicazione dei punti vendita in cui è presente il reparto pescheria, incluso Milano via Novara: https://www.tigros.it/p/wp-content/uploads/2026/11/Tigros_Promo24_1-32_LOW.pdf
 - Tigros, esempio di volantino PDF con offerte e condizioni TIGROS Card: https://www.tigros.it/p/wp-content/uploads/2026/11/Tigros_Promo24_1-32_LOW.pdf
 - Coop, portale ufficiale ricerca negozi e offerte: https://www.coop.it/
 
@@ -60,8 +65,9 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 4. Per Tigros i volantini possono includere condizioni TIGROS Card e differenze tra punti vendita/territori; il modello dati dovrà rappresentare condizioni e applicabilità senza appiattirle.
 5. Conad, PAM ed Eurospin espongono flussi di ricerca/selezione del negozio prima di mostrare volantini o offerte: è un indizio utile per progettare il legame offerta-punto vendita, non una prova di API pubblica.
 6. Per Coop non basta il marchio nazionale: occorre identificare la cooperativa/gestore territoriale e il soggetto che controlla i dati.
-7. Le date e i contenuti dei volantini cambiano frequentemente: serve una strategia di aggiornamento e verifica della scadenza.
-8. Le pagine pubbliche non costituiscono prova di licenza per scraping, estrazione sistematica, copia di immagini/testi o redistribuzione in Teresia.
+7. Conad indica la cooperativa di appartenenza nella scheda di ciascun punto vendita: negli esempi milanesi consultati compaiono sia Commercianti Indipendenti Associati sia Conad Centro-Nord. La fonte e l'operatore locale possono quindi variare anche nella stessa città.
+8. Le date e i contenuti dei volantini cambiano frequentemente: serve una strategia di aggiornamento e verifica della scadenza.
+9. Le pagine pubbliche non costituiscono prova di licenza per scraping, estrazione sistematica, copia di immagini/testi o redistribuzione in Teresia.
 
 ## 5. Checklist G1 per ogni fonte
 
