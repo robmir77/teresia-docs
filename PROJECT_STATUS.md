@@ -57,7 +57,7 @@
 - PostgreSQL + PostGIS adottati come modello DB per anagrafiche e query geografiche (ADR-012); Neon selezionato e istanza dedicata creata in AWS eu-central-1.
 - Creato servizio Render teresia-backend in Frankfurt, collegato al repository teresia-backend su main, piano Free e auto-deploy attivo. Dockerfile Java 21 aggiunto al commit 8113d6d.
 - Database Neon teresia-fase1, PostgreSQL 17, database teresia, ruolo teresia_app; PostGIS 3.5.7 installato e verificato. Project ID late-star-34855323.
-- Render ha DB_USERNAME e DATABASE_JDBC_URL configurati; DB_PASSWORD deve essere inserita manualmente nel Dashboard. La prima build Render è stata avviata ma non è ancora verificata come LIVE.
+- Render ha DB_USERNAME e DATABASE_JDBC_URL salvati; DB_PASSWORD deve essere inserita manualmente nel Dashboard. La build Docker/Maven è riuscita, ma il primo avvio è fallito perché il deploy era partito prima del salvataggio delle variabili e Quarkus non ha trovato la JDBC URL. Il prossimo deploy dovrà avvenire dopo l'inserimento della password.
 - Nessun catalogo di negozi reali viene caricato senza fonte e coordinate verificabili. Nessun dato di esempio deve essere confuso con dati di produzione.
 - Geocoding e routing restano decisioni separate: il primo attribuisce coordinate a un indirizzo, il secondo calcola percorso e tempi.
 
