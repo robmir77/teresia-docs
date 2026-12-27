@@ -20,3 +20,12 @@
 - Aggiornati PRD, Master Plan, Project Status e Decision Log.
 - La delimitazione dei comuni e delle insegne resta subordinata alla verifica della copertura delle fonti e dei relativi diritti.
 - Prossimo focus: discovery documentata delle fonti ufficiali/partner e matrice di copertura; nessuna acquisizione automatizzata avviata.
+
+
+## 2026-12-27 — Estensione discovery insegne Milano
+
+- Estesa la ricognizione a Conad, Eurospin, PAM, Tigros e Coop, oltre alle cinque insegne già censite.
+- Rilevate pagine ufficiali con selezione del negozio e volantini/offerte; per alcune catene sono state individuate schede di punti vendita a Milano.
+- Coop resta da attribuire con precisione alla cooperativa/operatore territoriale.
+- Aggiunto DAT-004 al Testbook per verificare condizioni loyalty, limiti territoriali e negozi esclusi.
+- Nessuna fonte è ancora autorizzata per acquisizione o redistribuzione; G1 resta aperto.
