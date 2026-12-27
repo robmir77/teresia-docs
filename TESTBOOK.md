@@ -85,3 +85,6 @@ Il pilot non può essere dichiarato pronto se i casi bloccanti relativi a fonti 
 
 
 | VIS-001 | Identità visiva e UI | Design system approvato e asset finali integrati in una build mobile | Verificare icona launcher su Android/iOS, splash screen, palette, tipografia e componenti nelle schermate principali; controllare contrasto, leggibilità, safe area e stati loading/error/empty | Identità coerente con ADR-014; asset corretti su entrambe le piattaforme; schermate leggibili e accessibili senza regressioni | Da eseguire | Design system e asset tecnici non ancora prodotti; nessuna integrazione effettuata |
+
+
+| VIS-002 | Token e prima applicazione visuale | Mobile main con design tokens | Eseguire TypeScript, Expo Doctor, export Android e verificare la schermata map-first su Android/iOS | Token importati correttamente; nessun errore di build; palette coerente; ricerca, mappa, catalogo, posizione e selezione restano funzionanti | Da eseguire | Commits mobile dd23fe8, 637c4ac, e17d295; CI non ancora acquisita |
