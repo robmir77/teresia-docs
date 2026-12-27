@@ -194,3 +194,11 @@
 - I log del nuovo runtime confermano connessione a PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato in profilo prod.
 - Health check configurato su `/q/health`; il servizio risulta LIVE su Render.
 - OPS-004 aggiornato; OPS-007 resta da eseguire per il collaudo diretto degli endpoint.
+
+
+## 2026-12-27 — Baseline percentuali di avanzamento
+
+- Introdotte in `MASTER_PLAN.md` percentuali per ogni fase TER-00…TER-10, con TER-08 trattata come fase trasversale e non conteggiata due volte nell'indicatore complessivo.
+- Avanzamento complessivo iniziale: 35%, media semplice delle dieci fasi principali conteggiate. Le percentuali rappresentano deliverable completati con evidenze, non copertura del prodotto né tempo trascorso.
+- Baseline per fase: TER-00 100%, TER-01 20%, TER-02 75%, TER-03 85%, TER-04 50%, TER-05 0%, TER-06 0%, TER-07 0%, TER-08 5% (trasversale), TER-09 20%, TER-10 0%.
+- Allineato `PROJECT_STATUS.md` con percentuali per area. Le percentuali verranno aggiornate dopo ogni tranche solo quando cambiano le evidenze (commit, CI, deploy, test o documenti verificati).
