@@ -66,3 +66,11 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Contesto: la funzione centrale richiesta per Teresia è trovare il prezzo conveniente di un prodotto nei supermercati vicini, con un'esperienza simile ai navigatori che confrontano i prezzi dei distributori di carburante.
 - Decisione: la schermata principale è map-first e parte dalla ricerca di un prodotto. I risultati live sono visualizzati su una mappa con marker dei punti vendita e prezzi verificati; l'utente può confrontare e ordinare per prezzo o distanza, selezionare un negozio e aprire il dettaglio dell'offerta e le indicazioni stradali. La ricerca supporta prodotto generico, marca e variante quando identificabili.
 - Conseguenze: UX, API e modello transitorio devono essere progettati intorno alla ricerca geolocalizzata e ai marker prezzo. Il confronto è consentito solo tra prodotti/formati equivalenti e condizioni esplicite. I prezzi restano risultati live non persistiti secondo ADR-008. La copertura e la disponibilità dipendono dalle fonti autorizzate.
+
+
+## ADR-010 — Flusso UX e modello dati prima del bootstrap applicativo
+
+- Stato: Accettata
+- Contesto: la funzione map-first richiede flussi, stati di errore/parzialità e regole di comparabilità chiari; la strategia live esclude un catalogo offerte persistente.
+- Decisione: mantenere UX_FLOWS.md e DATA_DICTIONARY.md come specifiche canoniche del primo verticale. La definizione UX e del modello concettuale procede in parallelo alla qualificazione delle fonti. Il bootstrap tecnico e i contratti API possono iniziare con adapter mock/test, ma nessuna interrogazione commerciale automatizzata parte prima del gate G1.
+- Conseguenze: si può avanzare sul codice infrastrutturale e sul prototipo senza violare i diritti sulle fonti; i contratti commerciali specifici restano subordinati alla qualificazione dei provider.
