@@ -1,6 +1,6 @@
 # Teresia — Product Requirements Document (PRD)
 
-- Versione: 0.1 — baseline iniziale
+- Versione: 0.2 — aggiornamento strategia offerte live
 - Stato: Draft da validare
 - Mercato iniziale: Italia
 - Client: Expo / React Native
@@ -10,13 +10,15 @@
 
 Consentire a un utente di scegliere una zona, trovare supermercati vicini e consultare le offerte associate ai relativi punti vendita, potendo cercare prodotti e filtrare i risultati.
 
-Il valore dell'MVP dipende dalla disponibilità di dati leciti, aggiornati e sufficientemente localizzati. La strategia di acquisizione dati è un gate preliminare, non un dettaglio implementativo.
+Il valore dell'MVP dipende dalla disponibilità di dati leciti, aggiornati e sufficientemente localizzati. La strategia di accesso alle fonti è un gate preliminare, non un dettaglio implementativo.
+
+**Requisito architetturale del prodotto:** Teresia non deve costruire né mantenere un catalogo locale di offerte o prezzi promozionali. Le offerte vengono recuperate dalle fonti ufficiali o da provider autorizzati al momento della richiesta e mostrate con la relativa freschezza. Il database Teresia può contenere anagrafiche di retailer e punti vendita, configurazioni delle fonti, dati utente e metadati tecnici, ma non le offerte correnti.
 
 ## 2. Attori
 
 - Visitatore: usa le funzioni di consultazione senza necessariamente creare un account.
 - Utente registrato: può salvare preferiti e, nelle fasi successive, liste e avvisi.
-- Amministratore operativo: monitora fonti, importazioni, anomalie e qualità dei dati.
+- Amministratore operativo: monitora stato delle fonti, errori, copertura e qualità tecnica.
 
 Autenticazione e necessità di account per le singole funzioni sono da decidere. La consultazione di base dovrebbe essere valutata come accessibile senza registrazione.
 
@@ -34,11 +36,13 @@ Il raggio predefinito e i valori disponibili sono da definire. L'app deve spiega
 ### FND-002 — Punti vendita vicini
 Mostrare punti vendita pertinenti alla zona selezionata, con insegna, indirizzo, distanza ove calcolabile e informazioni essenziali. Distinguere chiaramente insegna, società e singolo punto vendita.
 
-### FND-003 — Offerte attive
-Mostrare offerte valide nel periodo e nel perimetro geografico dichiarati dalla fonte. Un'offerta può essere nazionale, regionale, relativa a una selezione di negozi o specifica di un punto vendita.
+### FND-003 — Offerte attive in interrogazione live
+Mostrare offerte recuperate interrogando, al momento della richiesta, le fonti ufficiali o i provider autorizzati. L'offerta deve risultare valida nel periodo e nel perimetro geografico dichiarati dalla fonte. Un'offerta può essere nazionale, regionale, relativa a una selezione di negozi o specifica di un punto vendita.
+
+Teresia non persiste offerte, prezzi promozionali, volantini o snapshot delle risposte. Ogni risultato deve riportare fonte e istante di verifica; validità, condizioni e copertura sono mostrate quando disponibili. L'assenza di una fonte o un errore di interrogazione non deve essere presentato come assenza certa di promozioni.
 
 ### FND-004 — Ricerca prodotti
-Ricerca testuale per nome e, quando disponibile, marca, categoria o codice prodotto. Gestire sinonimi e varianti in modo incrementale.
+Ricerca testuale per nome e, quando disponibile, marca, categoria o codice prodotto. Gestire sinonimi e varianti in modo incrementale. La ricerca viene applicata ai risultati live e/o delegata alla fonte, in base alle capacità dell'integrazione.
 
 ### FND-005 — Categorie e filtri
 Filtrare per categoria, insegna/punto vendita, distanza e altri attributi solo se disponibili e attendibili.
@@ -54,61 +58,65 @@ Mostrare almeno i dati disponibili tra:
 - validità;
 - condizioni e limiti;
 - insegna e punti vendita coperti;
-- fonte e ultimo aggiornamento.
+- fonte e ultimo aggiornamento/verifica.
 
-Non inventare prezzo barrato, percentuale di sconto, disponibilità o condizioni.
+Non inventare prezzo barrato, percentuale di sconto, disponibilità o condizioni. Il dettaglio deve essere ricaricabile dalla fonte; se non più disponibile, comunicarlo chiaramente.
 
 ### FND-007 — Preferiti
-L'utente registrato può salvare offerte e punti vendita. Il comportamento per offerte scadute è da definire.
+L'utente registrato può salvare punti vendita e, se supportato, riferimenti stabili a prodotti/offerte. Un preferito a un'offerta non deve comportare la copia o persistenza dei dati dell'offerta: al successivo accesso il riferimento viene risolto nuovamente sulla fonte. Se il riferimento non è stabile, il prodotto deve limitarsi a salvare il prodotto o la ricerca, non uno snapshot dell'offerta.
 
 ### FND-008 — Qualità e segnalazioni
-Prevedere un flusso per segnalare prezzo errato, offerta scaduta o prodotto non corrispondente. Le segnalazioni devono essere tracciabili e non modificare automaticamente dati verificati senza regole.
+Prevedere un flusso per segnalare prezzo errato, offerta scaduta o prodotto non corrispondente. Le segnalazioni devono essere tracciabili e non modificare automaticamente dati verificati senza regole. Evitare di conservare payload completi o immagini delle offerte nella segnalazione, salvo base giuridica e necessità approvate.
 
-### FND-009 — Aggiornamento dati
-Le offerte devono essere importate/aggiornate attraverso processi tracciabili, idempotenti e monitorabili. Frequenza e SLA dipendono dagli accordi e dalle fonti disponibili.
+### FND-009 — Aggiornamento dati live
+Le offerte vengono recuperate al momento della richiesta attraverso adapter per fonti autorizzate. Non è previsto un processo di importazione che alimenti un catalogo locale di offerte. Frequenza di aggiornamento, latenza e SLA effettivi dipendono dalle fonti e devono essere dichiarati senza promettere una freschezza superiore a quella disponibile alla fonte.
 
 ### FND-010 — Amministrazione fonti
-In una fase operativa dedicata, amministratori autorizzati potranno vedere stato delle fonti, esiti importazione, errori, duplicati e freschezza dei dati.
+In una fase operativa dedicata, amministratori autorizzati potranno vedere stato delle fonti, tempi di risposta, errori, copertura, limiti, ultimo controllo tecnico e freschezza dichiarata. Non è necessario archiviare il contenuto commerciale per monitorare il funzionamento.
 
 ## 4. Requisiti non funzionali
 
 - NFR-001 Sicurezza: validazione input, autorizzazioni server-side, gestione sicura dei segreti.
 - NFR-002 Privacy: minimizzazione dei dati personali; la posizione precisa non deve essere conservata se non necessaria.
-- NFR-003 Trasparenza: provenienza e freschezza dei dati esposte all'utente.
-- NFR-004 Performance: paginazione, filtri lato server e indici per ricerca geografica e testuale.
-- NFR-005 Affidabilità: importazioni idempotenti, retry controllati e gestione dei dati parziali.
+- NFR-003 Trasparenza: provenienza, istante di verifica e freschezza effettiva dei dati esposti all'utente.
+- NFR-004 Performance: parallelizzazione controllata delle fonti, timeout, circuit breaker, paginazione e limiti per provider.
+- NFR-005 Affidabilità: risultati parziali espliciti; nessun fallback silenzioso a offerte persistite o stale.
 - NFR-006 Accessibilità: contrasto, dimensioni testo, etichette e supporto screen reader.
-- NFR-007 Osservabilità: log strutturati, metriche, health check e tracciamento delle importazioni.
-- NFR-008 Manutenibilità: API versionate/documentate e contratti condivisi.
+- NFR-007 Osservabilità: log strutturati, metriche, health check e tracciamento delle interrogazioni senza registrare payload commerciali completi.
+- NFR-008 Manutenibilità: API versionate/documentate e adapter indipendenti dai provider.
 - NFR-009 Compatibilità: supporto alle versioni iOS/Android definite in fase di bootstrap tecnico.
 - NFR-010 Conformità: rispetto di licenze, condizioni d'uso, diritti su volantini/immagini e normativa applicabile.
 
 ## 5. Regole di dominio iniziali
 
 1. Un retailer/insegna può avere molti punti vendita.
-2. Un'offerta è associata a una fonte e può essere applicabile a uno o più punti vendita oppure a un'area più ampia.
+2. Un'offerta è un risultato transitorio associato a una fonte e può essere applicabile a uno o più punti vendita oppure a un'area più ampia.
 3. Un'offerta ha un periodo di validità dichiarato, che può essere sconosciuto o incompleto nella fonte.
-4. Prodotto e offerta sono entità distinte: lo stesso prodotto può avere più offerte.
+4. Prodotto e offerta sono concetti distinti: lo stesso prodotto può avere più offerte.
 5. Le varianti di confezione non devono essere considerate equivalenti senza una regola esplicita.
 6. Il prezzo unitario è calcolato solo se quantità e unità sono interpretabili.
 7. Dati non verificati devono essere identificabili e non confusi con dati confermati.
+8. Il payload dell'offerta è transitorio e non viene persistito da Teresia.
+9. L'istante di verifica Teresia e la data di aggiornamento dichiarata dalla fonte sono due informazioni distinte.
 
 ## 6. Criteri di accettazione MVP
 
 - L'utente può impostare una zona senza concedere il GPS.
 - I punti vendita restituiti rispettano il raggio scelto.
-- Le offerte mostrate riportano fonte e validità quando disponibili.
-- Le offerte scadute non appaiono tra quelle attive.
+- Le offerte mostrate provengono da una richiesta live alla fonte/provider autorizzato e riportano fonte e istante di verifica.
+- Le offerte scadute non appaiono tra quelle attive quando la fonte fornisce dati sufficienti per verificarne la validità.
 - La ricerca e i filtri non mescolano prodotti o formati non equivalenti.
-- Errori, assenza di risultati e dati non disponibili sono comunicati chiaramente.
+- Errori, assenza di risultati e dati non disponibili sono comunicati chiaramente e distintamente.
 - Nessun prezzo o sconto viene generato per inferenza non supportata.
+- Nessun payload di offerta o prezzo promozionale viene scritto nel database Teresia o in cache persistente.
+- Una riapertura/refresh richiede nuovamente i dati alla fonte, rispettando rate limit e condizioni contrattuali.
 - Le API sono documentate e coperte da test automatici.
-- Le operazioni di importazione sono tracciabili e ripetibili senza duplicare i record.
 
 ## 7. Questioni aperte bloccanti
 
-- Quali fonti di volantini/offerte sono disponibili e con quali diritti di utilizzo?
-- Le fonti forniscono dati strutturati, feed, API, PDF o pagine web?
+- Quali fonti di volantini/offerte consentono interrogazione live e con quali diritti di utilizzo?
+- Le fonti forniscono API, feed interrogabili, endpoint partner o altri canali strutturati?
+- Quali limiti di rate, latenza, autenticazione e SLA si applicano?
 - Quali insegne coprire nel pilot Milano e hinterland, e con quale copertura effettiva per comune/punto vendita?
 - Come rappresentare offerte nazionali rispetto a quelle di singoli negozi?
 - È richiesto un account per preferiti e sincronizzazione?
@@ -118,8 +126,8 @@ In una fase operativa dedicata, amministratori autorizzati potranno vedere stato
 
 ## 8. Ambito geografico del pilot iniziale
 
-Il primo pilot geografico è Milano e hinterland. La delimitazione operativa dei comuni e del raggio di ricerca sarà definita nella discovery, sulla base della copertura verificata delle fonti e dei punti vendita. Non si presume copertura uniforme dell'area né disponibilità di tutte le insegne. La matrice del pilot dovrà riportare per ogni fonte/insegna: comuni o negozi coperti, tipologia di dato, frequenza di aggiornamento, validità, condizioni d'uso e lacune note.
+Il primo pilot geografico è Milano e hinterland. La delimitazione operativa dei comuni e del raggio di ricerca sarà definita nella discovery, sulla base della copertura verificata delle fonti e dei punti vendita. Non si presume copertura uniforme dell'area né disponibilità di tutte le insegne. La matrice del pilot dovrà riportare per ogni fonte/insegna: comuni o negozi coperti, tipologia di accesso live, frequenza/aggiornamento dichiarato, latenza, limiti, validità, condizioni d'uso e lacune note.
 
 ## 9. Dipendenze e gate
 
-Non avviare un sistema di scraping o redistribuzione di contenuti prima di aver verificato condizioni d'uso, licenze, diritti e sostenibilità tecnica. La selezione delle fonti e la relativa matrice di conformità devono essere approvate prima del caricamento su larga scala.
+Non avviare scraping, interrogazioni automatizzate o redistribuzione di contenuti prima di aver verificato condizioni d'uso, licenze, diritti e sostenibilità tecnica. La selezione delle fonti e la relativa matrice di conformità devono essere approvate prima dell'integrazione.
