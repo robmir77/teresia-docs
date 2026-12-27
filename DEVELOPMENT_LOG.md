@@ -224,3 +224,13 @@
 - Asset launcher/splash separati, component library, accessibilità completa e restyling globale restano aperti.
 
 - Mobile CI run 52185738724 sul commit `e17d295` conclusa con esito `success`; TypeScript/Expo Doctor/export Android della pipeline sono superati. Il test manuale su device resta aperto.
+
+
+## 2026-12-28 — Componenti UI riutilizzabili
+
+- Creato `src/components/ui.tsx` con `ActionButton`, `BrandMark` e `StatusTag`.
+- Refactoring di `App.tsx`: pulsanti Cerca prezzi/Negozi, marchio e badge stato ora usano componenti condivisi.
+- Aggiunti ruoli/etichette/stati accessibili ai pulsanti.
+- Commit mobile: `3066f814726337d87552f4e1270ddf7726c04a2c` e `2c6e186c34874ab3868d64721473ea6bce0aea42`.
+- CI relativa ai due commit risultava queued al controllo; nessun esito verde ancora registrato.
+- Avanzamento visuale 50%; nessuna modifica a API o flussi dati.
