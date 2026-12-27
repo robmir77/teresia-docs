@@ -10,13 +10,13 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 |---|---|---|---|
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | In corso |
 | TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | In corso |
-| TER-02 | Specifiche di dominio e UX | Flussi, wireframe, modello dati, tassonomia, regole prezzo/offerta live | Da avviare |
+| TER-02 | Specifiche di dominio e UX | Flusso map-first ricerca prodotto → mappa prezzi → scheda negozio/dettaglio, wireframe, modello dati e regole di confronto live | In corso |
 | TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, database metadati, API contract, osservabilità | Da avviare |
 | TER-04 | Verticale punti vendita | Ricerca località, geocoding, punti vendita vicini e dettaglio | Da avviare |
 | TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri; nessun catalogo locale di offerte | Da avviare |
 | TER-06 | Preferiti e personalizzazione | Account se necessario, preferiti, impostazioni e privacy; riferimenti alle offerte senza snapshot | Da avviare |
 | TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione tecnica | Da avviare |
-| TER-08 | Comparatore prezzi | Identità prodotto, formati, unità e confronto tra risultati live di più negozi | Evoluzione |
+| TER-08 | Comparatore prezzi | Confronto live sulla mappa per prodotto equivalente, prezzo unitario, distanza e condizioni | Parte integrante MVP |
 | TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | Da avviare |
 | TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | Da avviare |
 
@@ -45,7 +45,8 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 1. Mappare insegne e punti vendita nell'area metropolitana di Milano e comuni limitrofi, distinguendo copertura verificata da ipotesi.
 2. Individuare fonti ufficiali/partner e verificare condizioni d'uso, licenze, modalità di accesso live, rate limit e SLA.
 3. Costruire una matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione.
-4. Definire i contratti dei risultati transitori e dei soli metadati persistenti.
+4. Definire il flusso map-first e i contratti API per marker, ranking prezzo/distanza e scheda negozio.
+5. Definire i contratti dei risultati transitori e dei soli metadati persistenti.
 5. Solo dopo G1, completare UX, modello dati e API e avviare le integrazioni.
 
 Non implementare crawler, interrogazioni automatizzate o adapter verso fonti non autorizzate prima del gate G1.
