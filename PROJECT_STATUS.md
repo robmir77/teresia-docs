@@ -7,6 +7,7 @@
 - Stack previsto: Expo / React Native + Quarkus
 - Repository: teresia-docs, teresia-backend, teresia-mobile
 - Branch iniziale: main in tutti i repository
+- Strategia offerte: interrogazione live, nessuna persistenza locale di offerte/prezzi promozionali (ADR-008)
 
 ## Stato generale
 
@@ -15,36 +16,37 @@
 | Area | Stato | Avanzamento |
 |---|---|---:|
 | Repository GitHub | Creati, inizialmente vuoti | 100% |
-| Documentazione baseline | Prima stesura pubblicata | In corso |
-| Requisiti prodotto | Draft, da validare | Non misurato |
-| Fonti dati e diritti | Dieci piste mappate; operatori locali, copertura e diritti ancora da verificare | 0% |
+| Documentazione baseline | Prima stesura pubblicata; aggiornata la decisione sulle offerte live | In corso |
+| Requisiti prodotto | Draft; requisito live e non persistenza formalizzati | In corso |
+| Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
 | UX e design system | Da specificare | 0% |
 | Backend Quarkus | Non avviato | 0% |
 | Mobile Expo | Non avviato | 0% |
 | CI/CD e ambienti | Non avviati | 0% |
-| Testbook | Struttura iniziale da completare | In corso |
+| Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
 
 ## Fatti verificati
 
 - I tre repository GitHub sono stati creati.
 - La metadata API GitHub li ha restituiti con branch predefinito `main`.
 - Al momento della verifica iniziale risultavano vuoti.
-- È stata pubblicata la prima baseline documentale in questo repository.
-- La ricognizione web ha individuato dieci piste ufficiali/di marchio (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop); per alcune sono state verificate schede di negozi milanesi e operatori di cooperative Conad. Non è stata verificata alcuna licenza di riuso o ingestion.
+- È stata pubblicata la baseline documentale in questo repository.
+- La ricognizione web ha individuato dieci piste ufficiali/di marchio (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop); per alcune sono state verificate schede di negozi milanesi e operatori di cooperative Conad. Non è stata verificata alcuna licenza di riuso o interrogazione automatizzata.
 - Pubblicata la checklist SOURCE_PARTNER_QUALIFICATION.md per la valutazione documentale, tecnica, commerciale e legale delle fonti.
+- Approvata ADR-008: offerte e prezzi promozionali non vengono archiviati da Teresia; il backend dovrà interrogare fonti autorizzate al momento della richiesta. È una decisione documentale, non una funzionalità già implementata o verificata.
 
 ## Rischi e blocchi
 
-1. Disponibilità e diritti di utilizzo dei dati promozionali.
+1. Disponibilità di API/feed interrogabili live e diritti di utilizzo/redistribuzione.
 2. Copertura dei punti vendita e granularità geografica delle offerte.
-3. Qualità della normalizzazione di prodotti e confezioni.
-4. Costi e limiti di geocoding, mappe e acquisizione dati.
-5. Freschezza e affidabilità dei prezzi pubblicati.
+3. Rate limit, latenza, disponibilità e costi dei provider.
+4. Qualità della normalizzazione di prodotti e confezioni.
+5. Freschezza effettiva: Teresia può verificare la fonte al momento della richiesta, ma non può rendere più frequente l'aggiornamento del retailer.
 
 ## Prossime attività
 
 1. Validare il PRD e le priorità dell'MVP.
-2. Identificare fonti ufficiali/partner e condizioni d'uso.
+2. Identificare fonti ufficiali/partner che consentano interrogazione live e verificare le condizioni d'uso.
 3. Definire comuni, insegne e copertura effettiva del pilot Milano e hinterland.
-4. Definire flussi UX e modello dati.
+4. Definire flussi UX, DTO transitori e modello dei soli dati persistenti.
 5. Formalizzare API contract prima del bootstrap applicativo.
