@@ -87,3 +87,5 @@
 - Rimosso il caching npm dal workflow mobile; la nuova run deve ancora completarsi.
 
 - Mobile CI run 52179858918: installazione dipendenze e TypeScript superati; Expo Doctor ha segnalato versioni non allineate (TypeScript, @types/react, React Native). Aggiornate le versioni nel package.json secondo Expo SDK 58; run 52179944514 in attesa di esito.
+
+- Mobile CI run 52179944514 completata con esito success: installazione dipendenze, TypeScript ed Expo Doctor superati. Backend CI run 52179537529 già verde. OPS-002 marcato Superato. Build native Android/iOS e deploy restano da eseguire.
