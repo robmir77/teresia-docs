@@ -137,3 +137,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Commit: `ca92b86`, `3ccfb0a`, `ee1ac09`.
 - CI di questa tranche non ancora acquisita; test su dispositivo non eseguito. VIS-005 aperto.
 - Avanzamento visuale invariato al **55%**; progetto complessivo **35%**.
+
+
+- CI run **52186942862** fallita al solo step TypeScript per un'espressione opzionale su stato catalogo inferito come `never`. Fix applicato in `d6eaf30`; stato CI del fix ancora non disponibile. VIS-005 resta Da eseguire; nessun aumento percentuale.
