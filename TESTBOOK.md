@@ -68,6 +68,7 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 | API-011 | Gate fonti catalogo | Catalogo fixture con fonte approvata e fonte rifiutata | Impostare una fonte come non approvata e ripetere la ricerca | I negozi della fonte non approvata non vengono esposti | Superato | CI run 52181870792, commit backend 809832a |
 
 | API-012 | Filtro insegna | Catalogo fixture con almeno un retailer | Chiamare `/stores/nearby` con brand_key noto e sconosciuto | Il filtro restituisce solo i negozi dell'insegna richiesta | Superato | CI run 52182018520, commit backend ec00aa3 |
+| API-013 | Fallback logo insegna autorizzato | Retailer con logo_url e diritti VERIFIED; store senza image_url | Verificare che nearby e detail restituiscano il logo retailer solo se rights reference e stato VERIFIED sono presenti | Entrambi gli endpoint espongono il logo autorizzato; nessun URL immagine non verificato viene esposto | Da eseguire | Backend commit 48b87cc; CI run 52184291826 in corso; deploy Render automatico in coda |
 
 ## Registro esecuzioni
 
