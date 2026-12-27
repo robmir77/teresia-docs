@@ -129,3 +129,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 
 - Conferma CI tranche UI: run **52186654519** conclusa `success`; TypeScript, Expo Doctor, export Android e audit dipendenze produzione superati.
+
+
+### Aggiornamento UI — 28 dicembre 2026
+
+- Componenti aggiunti: `StoreResultCard` e `InlineStatus`; integrati nella lista negozi e offerte e nei feedback di caricamento/stato informativo.
+- Commit: `ca92b86`, `3ccfb0a`, `ee1ac09`.
+- CI di questa tranche non ancora acquisita; test su dispositivo non eseguito. VIS-005 aperto.
+- Avanzamento visuale invariato al **55%**; progetto complessivo **35%**.
