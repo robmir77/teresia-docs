@@ -29,14 +29,14 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 |---|---|---|---|---|---|---|
 | DOC-001 | Documentazione | Repository docs accessibile | Verificare presenza README, Vision, PRD, Architettura, Piano e Status | Documenti canonici presenti e collegati | Da eseguire | — |
 | DOC-002 | Requisiti | PRD disponibile | Verificare che i requisiti MVP siano identificati e le questioni aperte esplicite | Nessun requisito ambiguo viene trattato come approvato | Da eseguire | — |
-| DAT-001 | Fonti | Candidati fonte identificati | Verificare titolarità, condizioni d'uso, copertura e metodo di accesso | Fonte approvata prima dell'acquisizione/redistribuzione | Bloccato | Gate G1 |
+| DAT-001 | Fonti | Candidati fonte identificati | Verificare titolarità, condizioni d'uso, copertura e metodo di accesso per Milano e hinterland | Fonte approvata prima dell'acquisizione/redistribuzione; copertura geografica documentata | Bloccato | Gate G1 |
 | API-001 | API | Contratti API approvati | Eseguire test schema, validazione, paginazione ed errori | Risposte coerenti con il contratto | Da eseguire | — |
-| API-002 | Geografia | Dataset punti vendita di test | Cercare entro raggio e verificare distanze/coordinate | Risultati entro il perimetro richiesto | Da eseguire | — |
+| API-002 | Geografia | Dataset punti vendita di test per Milano e hinterland | Cercare entro raggio e verificare distanze/coordinate | Risultati entro il perimetro richiesto; comuni coperti dichiarati | Da eseguire | — |
 | DAT-002 | Offerte | Dataset autorizzato | Verificare validità, fonte, duplicati e applicabilità geografica | Nessuna offerta scaduta mostrata come attiva | Da eseguire | — |
 | DAT-003 | Prezzi | Prodotti con quantità/unità note | Verificare normalizzazione e prezzo unitario | Calcoli corretti; casi ambigui non confrontati | Da eseguire | — |
 | MOB-001 | Mobile | Build installabile | Testare GPS con permesso concesso e negato | Ricerca disponibile anche con località manuale | Da eseguire | — |
 | MOB-002 | Mobile | API di ricerca disponibili | Cercare offerte, applicare filtri e aprire dettaglio | UI coerente, stati loading/error/empty gestiti | Da eseguire | — |
-| E2E-001 | E2E | Backend e mobile su ambiente validation | Selezionare zona, trovare negozi, cercare un'offerta e aprirne il dettaglio | Flusso completo con dati e fonte coerenti | Da eseguire | — |
+| E2E-001 | E2E | Backend e mobile su ambiente validation; dati pilot autorizzati | Selezionare una zona di Milano/hinterland, trovare negozi, cercare un'offerta e aprirne il dettaglio | Flusso completo con dati e fonte coerenti nell'area del pilot | Da eseguire | — |
 | SEC-001 | Sicurezza | Ambiente di test | Verificare segreti, autorizzazioni, rate limiting e log | Nessun segreto o dato personale esposto | Da eseguire | — |
 | OPS-001 | Operatività | Deploy validation | Verificare health check, log, metriche e recovery | Servizi osservabili e recuperabili | Da eseguire | — |
 
