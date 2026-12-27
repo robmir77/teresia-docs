@@ -42,11 +42,10 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 
 ## Prossima tranche
 
-1. Mappare insegne e punti vendita nell'area metropolitana di Milano e comuni limitrofi, distinguendo copertura verificata da ipotesi.
-2. Individuare fonti ufficiali/partner e verificare condizioni d'uso, licenze, modalità di accesso live, rate limit e SLA.
-3. Costruire una matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione.
-4. Definire il flusso map-first e i contratti API per marker, ranking prezzo/distanza e scheda negozio.
-5. Definire i contratti dei risultati transitori e dei soli metadati persistenti.
-5. Solo dopo G1, completare UX, modello dati e API e avviare le integrazioni.
+1. Validare UX_FLOWS.md e DATA_DICTIONARY.md con prototipo navigabile e revisione del dominio.
+2. Completare la matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione per il pilot Milano e hinterland.
+3. Selezionare provider cartografico/geocoding e database per metadati e query geografiche, valutando costi e limiti.
+4. Formalizzare OpenAPI per ricerca live su mappa, punti vendita vicini, dettaglio negozio e stato delle fonti.
+5. Avviare il bootstrap tecnico backend/mobile e CI su main, senza integrare fonti commerciali finché G1 non è superato.
 
-Non implementare crawler, interrogazioni automatizzate o adapter verso fonti non autorizzate prima del gate G1.
+La definizione UX e del modello concettuale può avanzare in parallelo alla qualificazione delle fonti. Non implementare crawler, interrogazioni automatizzate o adapter verso fonti non autorizzate prima del gate G1.
