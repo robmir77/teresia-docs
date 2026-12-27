@@ -62,3 +62,12 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 5. Configurare backup/retention, limiti di spesa e monitoraggio; completare il gate operativo prima del pilot.
 
 La definizione UX e del modello concettuale può avanzare in parallelo alla qualificazione delle fonti. Non implementare crawler, interrogazioni automatizzate o adapter verso fonti non autorizzate prima del gate G1.
+
+
+## Identità visiva e UX applicativa — nuova attività
+
+- Direzione visiva approvata: stile fresco e giocoso, con icona Teresia basata su carrello della spesa e pin geografico; palette di riferimento blu navy, verde, arancione e bianco.
+- La schermata di caricamento coordinata è approvata come concept iniziale.
+- Prossimo deliverable di design: definire un design system completo e coerente per tutte le schermate (colori semantici, tipografia, spaziature, raggi, elevazioni, componenti, stati, mappe, liste, schede, modali e accessibilità).
+- Solo dopo l'approvazione del design system: esportare gli asset finali separati per Android/iOS e integrare icona, adaptive icon e splash screen in Expo.
+- La decisione visiva non modifica le percentuali di avanzamento finché design system e asset tecnici non sono completati e verificati.
