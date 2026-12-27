@@ -30,6 +30,7 @@
 - La metadata API GitHub li ha restituiti con branch predefinito `main`.
 - Al momento della verifica iniziale risultavano vuoti.
 - È stata pubblicata la prima baseline documentale in questo repository.
+- La prima ricognizione web ha individuato pagine ufficiali localizzate per Esselunga, Carrefour e Lidl a Milano; non è stata verificata alcuna licenza di riuso o ingestion.
 
 ## Rischi e blocchi
 
