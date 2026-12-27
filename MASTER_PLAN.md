@@ -79,3 +79,12 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Avanzamento visuale: **40%**. Direzione creativa approvata; palette, scala tipografica, spaziatura, raggi e regole UX documentati; token condivisi creati nel mobile e prima schermata map-first aggiornata. CI mobile superata (run 52185738724); revisione su device ancora da eseguire.
 - Prossimi deliverable: componenti condivisi, accessibilità/safe area, asset separati icona e splash, integrazione Expo, restyling delle schermate e test device.
 - L'avanzamento complessivo Teresia resta **35%**: questa tranche non chiude una fase di prodotto e non modifica il calcolo della baseline.
+
+
+### Tranche UI condivisa — 28 dicembre 2026
+
+- Componenti base creati in `teresia-mobile/src/components/ui.tsx`: `ActionButton`, `BrandMark`, `StatusTag`.
+- Schermata map-first aggiornata per usare i componenti condivisi nei pulsanti Cerca/Negozi, marchio e badge stato.
+- Accessibilità di base aggiunta ai pulsanti (ruolo, etichetta, stato disabled/busy).
+- CI per i commit `3066f81` e `2c6e186` avviata/queued al momento dell'aggiornamento; non conteggiata come superata.
+- Avanzamento visuale aggiornato al **50%**: token, specifica e primi componenti condivisi presenti; refactoring completo, device test e asset finali ancora aperti.
