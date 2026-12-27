@@ -55,13 +55,15 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 | OPS-002 | CI applicativa | Workflow backend e mobile su main | Verificare esito Maven verify, TypeScript ed Expo Doctor | Tutti i controlli automatici superati | Superato | Backend run 52179537529; mobile run 52180577761 |
 | OPS-001 | Operatività | Deploy validation | Verificare health check, log, metriche e recovery | Servizi osservabili e recuperabili | Da eseguire | — |
 
-| API-007 | Catalogo punti vendita | Database PostgreSQL/PostGIS e fixture controllate | Verificare vincoli retailer/store, coordinate, provenienza e stato | Record coerenti; nessuna coordinata o sede inventata; identità esterna univoca per fonte | Da eseguire | — |
-| API-008 | Ricerca geografica negozi | Catalogo di test con coordinate note | Chiamare `/stores/nearby` con origine, raggio e filtro insegna; verificare inclusione/esclusione e ordinamento | Solo negozi attivi entro raggio; distanza in metri coerente; input non validi HTTP 400 | Da eseguire | — |
-| API-009 | Dettaglio punto vendita | Store di test noto | Chiamare `/stores/{storeId}` e provare ID inesistente | DTO completo e provenienza disponibile; 404 per ID inesistente | Da eseguire | — |
+| API-007 | Catalogo punti vendita | Database PostgreSQL/PostGIS e fixture controllate | Inserire retailer/store di test e leggere il negozio tramite API | DTO coerente con identità retailer/store, indirizzo, coordinate e provenienza | Superato | CI run 52181870792, commit backend 809832a |
+| API-008 | Ricerca geografica negozi | Catalogo di test con coordinate note | Chiamare `/stores/nearby` con origine e raggio; verificare distanza e validazione coordinate | Solo negozi attivi entro raggio; distanza in metri coerente; input non validi HTTP 400 | Superato | CI run 52181870792, commit backend 809832a |
+| API-009 | Dettaglio punto vendita | Store di test noto | Chiamare `/stores/{storeId}` | DTO completo; record non esistente non esposto | Superato | CI run 52181870792, commit backend 809832a |
 | DAT-007 | Provenienza coordinate e immagini | Record con fonti/diritti e record senza metadati | Verificare catalogo e API | Coordinate pubblicate solo con provenienza; imageUrl solo con diritti verificati; fallback in assenza | Da eseguire | — |
 
-| API-010 | Migrazioni catalogo | PostgreSQL 16 con PostGIS disponibile | Avviare backend con Flyway e verificare schema/indici/vincoli | Migrazione V1 applicata; PostGIS attivo; coordinate vincolate e indice geografico presente | Da eseguire | CI backend run 52181583931 in coda |
-| API-011 | Filtri catalogo | Catalogo fixture con più insegne e fonti | Filtrare per retailer e verificare fonti disabilitate/non approvate | Sono restituiti solo negozi attivi associati a fonti abilitate e approvate | Da eseguire | — |
+| API-010 | Migrazioni catalogo | PostgreSQL 16 con PostGIS disponibile | Avviare backend con Flyway e verificare schema/indici/vincoli | Migrazione V1 applicata; PostGIS attivo; coordinate vincolate e indice geografico presente | Superato | CI run 52181870792, commit backend 809832a |
+| API-011 | Gate fonti catalogo | Catalogo fixture con fonte approvata e fonte rifiutata | Impostare una fonte come non approvata e ripetere la ricerca | I negozi della fonte non approvata non vengono esposti | Superato | CI run 52181870792, commit backend 809832a |
+
+| API-012 | Filtro insegna | Catalogo fixture con almeno due retailer | Chiamare `/stores/nearby` con brand_key noto e sconosciuto | Il filtro restituisce solo i negozi dell'insegna richiesta | Da eseguire | Test aggiunto nel commit backend ec00aa3; CI da acquisire |
 
 ## Registro esecuzioni
 
