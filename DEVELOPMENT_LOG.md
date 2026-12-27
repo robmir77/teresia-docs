@@ -78,3 +78,10 @@
 - La posizione viene richiesta solo su azione dell'utente; la ricerca non salva offerte o prezzi in storage locale.
 - Aggiunte workflow CI GitHub Actions per backend e mobile; esecuzione reale delle pipeline ancora da verificare dopo installazione/build.
 - Registrata ADR-011 per le versioni e la scelta cartografica del prototipo. Il geocoding e i costi/termini dei provider restano aperti.
+
+
+## 2026-12-27 — Prima verifica CI
+
+- Backend CI run 52179537529 completata con esito success; build Maven e test Quarkus/RestAssured superati. API-005 marcato Superato.
+- Prima run mobile fallita nella fase setup-node perché il caching npm richiedeva un lockfile non ancora presente; non è un errore del codice applicativo.
+- Rimosso il caching npm dal workflow mobile; la nuova run deve ancora completarsi.
