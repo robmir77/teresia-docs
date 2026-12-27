@@ -87,3 +87,13 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 3. Definire comuni, insegne e copertura effettiva del pilot Milano e hinterland.
 4. Validare flussi UX, modello dati e OpenAPI; definire provider mappa/geocoding/routing e database metadati.
 5. Avviare bootstrap backend/mobile e CI su main; integrazioni commerciali subordinate a G1.
+
+
+## Identità visiva Teresia
+
+- Direzione approvata il 2026-12-28: stile fresco e giocoso.
+- Concept icona scelto: carrello della spesa + pin geografico; colori di riferimento navy, verde, arancione e bianco.
+- Concept splash screen coordinato approvato come riferimento.
+- Stato implementazione: non integrata. L'immagine generata è un mockup composito (icona e telefono), non ancora un set di asset tecnici separati.
+- Prossima attività: definizione del design system dell'intera app; successivamente esportazione icone/splash e integrazione Expo.
+- Nessuna variazione alle percentuali complessive: il lavoro è una decisione di direzione creativa, non un deliverable tecnico completato.
