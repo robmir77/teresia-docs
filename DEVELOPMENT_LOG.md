@@ -103,3 +103,14 @@
 - Esteso il contratto OpenAPI con distanceType (straight_line/route) e imageUrl opzionale per StoreSummary; aggiornato il dizionario dati per distinguere distanza lineare e percorso.
 
 - Mobile CI run 52180577761 completata con esito success: installazione dipendenze, TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze di produzione superati. Il controllo automatico copre la compilazione JS, non sostituisce la build nativa o il test su dispositivo.
+
+
+## 2026-12-27 — Avvio fondazioni e catalogo punti vendita
+
+- Avviata la tranche TER-03/TER-04 su `main`, senza creare branch aggiuntivi e senza deploy.
+- Verificata la baseline documentale e il POM/configurazione Quarkus; la prima implementazione backend va ancora ispezionata/realizzata prima di dichiarare disponibili le API catalogo.
+- Formalizzata ADR-012: PostgreSQL + PostGIS per anagrafiche e ricerca geografica; il provider gestito resta da selezionare.
+- Esteso il modello Store con operatore locale, indirizzo normalizzato, coordinate WGS84, provenienza/verifica, accuratezza, stato e metadati diritti immagine.
+- Esteso il contratto OpenAPI con dettaglio store, filtro insegna e metadati geografici.
+- Aggiunti API-007/008/009 e DAT-007 al Testbook; tutti da eseguire. Nessun catalogo reale caricato e nessuna coordinata inventata.
+- G1 resta aperto: nessuna interrogazione o acquisizione automatizzata di contenuti retail senza autorizzazione.
