@@ -255,3 +255,6 @@
 - Uniformato feedback loading e stato informativo/empty con componente accessibile e live region.
 - Commit: `ca92b865871654d9819db62c8c6a28b0f390a864`, `3ccfb0a8131a54d2a403767377579dec363ec630`, `ee1ac09271d1e0912f442d23f67b8225f801f2a8`.
 - CI da verificare; test visivi e touch su device restano aperti.
+
+
+- La Mobile CI run `52186942862` ha evidenziato `App.tsx(401,49): TS2339 Property 'id' does not exist on type 'never'`, introdotto dal flag selezionato sulla card catalogo. Rimosso il flag non necessario: il pannello dettaglio gestisce già la selezione. Commit correttivo `d6eaf308302551aeef5e9aa839401760ac3ce6a1`; CI da riacquisire.
