@@ -126,6 +126,7 @@ components:
       required: [requestId, checkedAt, query, sort, results, sources, completeness]
       properties:
         requestId: { type: string, format: uuid }
+        occurredAt: { type: string, format: date-time }
         checkedAt: { type: string, format: date-time }
         query:
           type: object
