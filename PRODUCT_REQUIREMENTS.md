@@ -8,7 +8,7 @@
 
 ## 1. Obiettivo MVP
 
-Consentire a un utente di scegliere una zona, trovare supermercati vicini e consultare le offerte associate ai relativi punti vendita, potendo cercare prodotti e filtrare i risultati.
+Consentire a un utente di cercare un prodotto e individuare su una mappa i supermercati vicini che lo propongono, confrontando immediatamente i prezzi e identificando i punti vendita più convenienti. L'esperienza principale è ispirata ai navigatori che mostrano i distributori di carburante e i relativi prezzi: ricerca del prodotto, mappa geolocalizzata, prezzi sui punti vendita e ordinamento per convenienza o distanza. L'elenco e il dettaglio delle offerte sono viste di supporto alla mappa, non il punto di ingresso principale.
 
 Il valore dell'MVP dipende dalla disponibilità di dati leciti, aggiornati e sufficientemente localizzati. La strategia di accesso alle fonti è un gate preliminare, non un dettaglio implementativo.
 
@@ -42,6 +42,14 @@ Mostrare offerte recuperate interrogando, al momento della richiesta, le fonti u
 Teresia non persiste offerte, prezzi promozionali, volantini o snapshot delle risposte. Ogni risultato deve riportare fonte e istante di verifica; validità, condizioni e copertura sono mostrate quando disponibili. L'assenza di una fonte o un errore di interrogazione non deve essere presentato come assenza certa di promozioni.
 
 ### FND-004 — Ricerca prodotti
+La ricerca prodotto è l'azione primaria dell'app e deve essere immediatamente disponibile dalla schermata iniziale. L'utente può cercare un prodotto generico (es. latte), una marca o una variante specifica. I suggerimenti devono aiutare a disambiguare marca, formato e tipologia senza trattare confezioni diverse come equivalenti.
+
+### FND-011 — Mappa prezzi dei punti vendita
+Dopo la ricerca, Teresia mostra una mappa centrata sulla posizione o zona scelta, con marker dei supermercati pertinenti e prezzo associato al prodotto cercato quando disponibile. La mappa deve rendere visibili i prezzi senza obbligare l'utente ad aprire ogni negozio. Se più prodotti/offerte sono disponibili nello stesso punto vendita, il marker mostra il miglior prezzo confrontabile e il dettaglio espone le alternative e le condizioni. Marker e scheda negozio devono mostrare insegna, distanza, prezzo, formato, validità/condizioni e istante di verifica, secondo disponibilità della fonte. Se il prezzo non è verificabile per un negozio, non deve essere inventato né rappresentato come zero.
+
+### FND-012 — Confronto e ordinamento sulla mappa
+L'utente può ordinare i risultati per prezzo più basso, distanza o pertinenza e applicare filtri per raggio, insegna e disponibilità del prodotto. La selezione di un marker apre una scheda sintetica del punto vendita con prezzo e condizioni; da lì si accede al dettaglio dell'offerta e alle indicazioni per raggiungere il negozio. Il confronto deve normalizzare il prezzo per kg/litro/pezzo solo quando quantità e unità sono interpretabili. Prezzi e offerte confrontati devono riferirsi a prodotti/varianti equivalenti.
+
 Ricerca testuale per nome e, quando disponibile, marca, categoria o codice prodotto. Gestire sinonimi e varianti in modo incrementale. La ricerca viene applicata ai risultati live e/o delegata alla fonte, in base alle capacità dell'integrazione.
 
 ### FND-005 — Categorie e filtri
@@ -102,6 +110,9 @@ In una fase operativa dedicata, amministratori autorizzati potranno vedere stato
 ## 6. Criteri di accettazione MVP
 
 - L'utente può impostare una zona senza concedere il GPS.
+- La ricerca di un prodotto conduce a una mappa con i punti vendita pertinenti e i prezzi verificati disponibili.
+- L'utente può confrontare i punti vendita e ordinare per prezzo e distanza.
+- La selezione di un marker mostra prezzo, formato, condizioni, validità e fonte disponibili.
 - I punti vendita restituiti rispettano il raggio scelto.
 - Le offerte mostrate provengono da una richiesta live alla fonte/provider autorizzato e riportano fonte e istante di verifica.
 - Le offerte scadute non appaiono tra quelle attive quando la fonte fornisce dati sufficienti per verificarne la validità.
