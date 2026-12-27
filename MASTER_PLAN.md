@@ -9,7 +9,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | ID | Fase | Contenuto | Stato |
 |---|---|---|---|
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | In corso |
-| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze, copertura e pilot geografico | Da avviare |
+| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | In corso |
 | TER-02 | Specifiche di dominio e UX | Flussi, wireframe, modello dati, tassonomia, regole prezzo/offerta | Da avviare |
 | TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, database, API contract, osservabilità | Da avviare |
 | TER-04 | Verticale punti vendita | Ricerca località, geocoding, punti vendita vicini e dettaglio | Da avviare |
@@ -42,4 +42,9 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 
 ## Prossima tranche
 
-Completare discovery delle fonti e decisioni di prodotto bloccanti; quindi dettagliare flussi UX, modello dati e contratti API. Non implementare un crawler o importatore prima del gate G1.
+1. Mappare insegne e punti vendita nell'area metropolitana di Milano e comuni limitrofi, distinguendo copertura verificata da ipotesi.
+2. Individuare fonti ufficiali/partner e verificare condizioni d'uso, licenze e modalità di accesso.
+3. Costruire una matrice fonte × insegna × copertura × freschezza × diritti.
+4. Solo dopo G1, definire il perimetro MVP e dettagliare UX, modello dati e API.
+
+Non implementare crawler o importatori prima del gate G1.
