@@ -1,0 +1,47 @@
+# Teresia — Project Status
+
+- Data baseline: 2026-12-27
+- Prodotto: Teresia
+- Mercato iniziale: Italia
+- Stack previsto: Expo / React Native + Quarkus
+- Repository: teresia-docs, teresia-backend, teresia-mobile
+- Branch iniziale: main in tutti i repository
+
+## Stato generale
+
+<!-- Percentuali volutamente non assegnate: non esistono ancora deliverable implementati e verificati. -->
+
+| Area | Stato | Avanzamento |
+|---|---|---:|
+| Repository GitHub | Creati, inizialmente vuoti | 100% |
+| Documentazione baseline | Prima stesura pubblicata | In corso |
+| Requisiti prodotto | Draft, da validare | Non misurato |
+| Fonti dati e diritti | Da investigare | 0% |
+| UX e design system | Da specificare | 0% |
+| Backend Quarkus | Non avviato | 0% |
+| Mobile Expo | Non avviato | 0% |
+| CI/CD e ambienti | Non avviati | 0% |
+| Testbook | Struttura iniziale da completare | In corso |
+
+## Fatti verificati
+
+- I tre repository GitHub sono stati creati.
+- La metadata API GitHub li ha restituiti con branch predefinito `main`.
+- Al momento della verifica iniziale risultavano vuoti.
+- È stata pubblicata la prima baseline documentale in questo repository.
+
+## Rischi e blocchi
+
+1. Disponibilità e diritti di utilizzo dei dati promozionali.
+2. Copertura dei punti vendita e granularità geografica delle offerte.
+3. Qualità della normalizzazione di prodotti e confezioni.
+4. Costi e limiti di geocoding, mappe e acquisizione dati.
+5. Freschezza e affidabilità dei prezzi pubblicati.
+
+## Prossime attività
+
+1. Validare il PRD e le priorità dell'MVP.
+2. Identificare fonti ufficiali/partner e condizioni d'uso.
+3. Scegliere area geografica e insegne del pilot.
+4. Definire flussi UX e modello dati.
+5. Formalizzare API contract prima del bootstrap applicativo.
