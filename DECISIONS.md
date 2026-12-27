@@ -35,7 +35,7 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Stato: Accettata
 - Contesto: volantini, immagini, cataloghi e prezzi possono essere soggetti a condizioni d'uso e diritti.
 - Decisione: non avviare scraping, copia o redistribuzione sistematica finché fonte, autorizzazioni e condizioni non sono state verificate.
-- Conseguenze: la discovery delle fonti precede l'implementazione della pipeline di ingestion.
+- Conseguenze: la discovery delle fonti precede l'implementazione degli adapter live.
 
 ## ADR-006 — Database, hosting, mappe e geocoding
 
@@ -44,10 +44,18 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Alternative: da valutare sulla base di requisiti, disponibilità e costi.
 - Decisione: non fissare un provider prima della fase di fondazioni tecniche.
 
-
 ## ADR-007 — Area geografica del primo pilot
 
 - Stato: Accettata
 - Contesto: la discovery delle fonti e la validazione del prodotto richiedono un territorio concreto.
 - Decisione: il primo pilot di Teresia sarà focalizzato su Milano e hinterland.
 - Conseguenze: la discovery dovrà definire i comuni inclusi e misurare la copertura reale per insegna, punto vendita e fonte. La scelta dell'area non implica che i dati siano già disponibili o che tutte le catene siano coperte.
+
+## ADR-008 — Offerte recuperate live e non persistite
+
+- Stato: Accettata
+- Contesto: l'obiettivo di prodotto è mostrare le offerte aggiornate disponibili presso le fonti, senza mantenere un archivio locale che possa diventare obsoleto.
+- Decisione: backend Quarkus interroga le fonti ufficiali o provider autorizzati al momento della richiesta; normalizza i risultati in memoria e li restituisce al mobile. Teresia non persiste offerte, prezzi promozionali, volantini o snapshot delle risposte e non usa cache persistente delle offerte.
+- Dati persistenti ammessi: anagrafiche retailer e punti vendita, configurazioni e metadati delle fonti, dati account/preferenze e soli metadati tecnici/metriche minimizzati. I preferiti alle offerte, se implementati, memorizzano solo riferimenti stabili e vengono risolti nuovamente sulla fonte.
+- Conseguenze: dipendenza da disponibilità, latenza, limiti e freschezza delle fonti; occorrono timeout, circuit breaker, risultati parziali dichiarati, timestamp di verifica e test che provino l'assenza di persistenza. La freschezza effettiva non può superare quella pubblicata dalla fonte.
+- Alternative considerate: catalogo locale aggiornato tramite ingestion; cache persistente; entrambe respinte per il requisito di prodotto attuale. Un'eventuale cache effimera in memoria richiederà una nuova decisione esplicita.
