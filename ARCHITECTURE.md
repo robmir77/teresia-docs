@@ -1,8 +1,8 @@
 # Teresia — Architecture Baseline
 
 - Stato: baseline logica, da dettagliare con ADR
-- Mobile: Expo / React Native
-- Backend: Quarkus
+- Mobile: Expo SDK 58 / React Native 0.88, react-native-maps
+- Backend: Quarkus 3.40 LTS / Java 21
 - Repository separati: docs, backend, mobile
 
 ## 1. Principi
@@ -128,7 +128,14 @@ Pipeline per ogni richiesta:
 
 Timeout, retry e circuit breaker devono impedire che una fonte lenta blocchi tutte le altre. Se una fonte fallisce, restituire risultati parziali chiaramente etichettati; non sostituirli silenziosamente con dati precedenti. Nessuna fonte può essere interrogata prima della verifica dei diritti e delle condizioni d'uso.
 
-## 9. Sicurezza e privacy
+## 9. Fondazioni del prototipo
+
+- Backend iniziale: Quarkus REST + Jackson e SmallRye Health; route di ricerca fail-closed fino a configurazione di fonti autorizzate.
+- Mobile iniziale: schermata map-first con ricerca, mappa, richiesta esplicita di posizione e stato della risposta API.
+- La chiave Google Maps Android è configurata solo tramite variabile d'ambiente protetta e deve essere limitata per package e certificato di firma.
+- Le scelte di versione sono documentate in ADR-011; il provider di geocoding resta aperto.
+
+## 10. Sicurezza e privacy
 
 - HTTPS per tutte le comunicazioni.
 - Segreti solo in secret manager/environment protette.
