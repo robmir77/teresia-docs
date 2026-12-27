@@ -42,9 +42,9 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 
 ## Prossima tranche
 
-1. Validare UX_FLOWS.md e DATA_DICTIONARY.md con prototipo navigabile e revisione del dominio.
+1. Integrare nel prototipo distanza GPS/centro mappa, ordinamento prezzo/distanza e miniatura punto vendita; validare UX_FLOWS.md e DATA_DICTIONARY.md.
 2. Completare la matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione per il pilot Milano e hinterland.
-3. Selezionare provider cartografico/geocoding e database per metadati e query geografiche, valutando costi e limiti.
+3. Selezionare provider cartografico/geocoding/routing e database per metadati e query geografiche, valutando costi e limiti.
 4. OpenAPI preliminare per ricerca live su mappa e punti vendita vicini pubblicata; completare validazione schema/error model e decisione su geocoding.
 5. Avviare il bootstrap tecnico backend/mobile e CI su main, senza integrare fonti commerciali finché G1 non è superato.
 
