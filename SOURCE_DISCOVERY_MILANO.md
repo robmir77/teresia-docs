@@ -16,6 +16,8 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 | Esselunga | Pagine promozioni selezionate per negozio a Milano; promozioni con periodi, condizioni Fìdaty e note di disponibilità | Verifica copertura negozi/offerte e richiesta di accesso strutturato o partnership | Da verificare |
 | Carrefour | Pagine volantino associate a singoli negozi di Milano; periodi di validità e categorie promozionali | Verifica copertura locale e possibilità di feed/licenza | Da verificare |
 | Lidl | Store locator e pagine volantini; volantini correnti e futuri collegati al negozio selezionato | Verifica copertura punti vendita e disponibilità di dati riutilizzabili | Da verificare |
+| MD | Pagine ufficiali dei singoli punti vendita milanesi con offerte in corso e volantini scaricabili; pagina elenco negozi | Verifica copertura per negozio e possibilità di feed/licenza | Da verificare |
+| ALDI | Store locator ufficiale con punti vendita milanesi e pagina offerte settimanali; alcune offerte possono variare per negozio | Verifica quali offerte sono nazionali/locali e disponibilità di dati riutilizzabili | Da verificare |
 
 ### Riferimenti ufficiali consultati
 
@@ -25,6 +27,10 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 - Carrefour Market, punto vendita di via Maffucci 18, Milano: https://www.carrefour.it/volantino/supermercato-carrefour-market-milano-via-maffucci-18/2994
 - Lidl, pagina ufficiale volantini: https://www.lidl.it/c/volantino-lidl/s10018048
 - Lidl, punto vendita di via Medici del Vascello 27, Milano: https://www.lidl.it/s/it-IT/ricerca-negozio/milano-mi/via-medici-del-vascello-27/
+- MD, elenco punti vendita di Milano: https://www.mdspa.it/punti-vendita/lombardia/mi-milano/
+- MD, punto vendita di via Rubens 8, Milano: https://www.mdspa.it/punti-vendita/Lombardia/MI-Milano/151-Milano/
+- ALDI, punto vendita di via Valtellina 29, Milano: https://www.aldi.it/punti-vendita-e-orari-di-apertura/l/Milano/Via-Valtellina-29/H355
+- ALDI, offerte settimanali: https://www.aldi.it/offerte-settimanali/offerte-di-questa-settimana
 
 ## 3. Piste secondarie
 
@@ -55,10 +61,10 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 
 1. Contattare Esselunga, Carrefour e Lidl tramite i canali ufficiali per chiedere disponibilità di feed/API o condizioni di partnership.
 2. Contattare Qberg per una valutazione commerciale comparativa, senza assumere che il servizio consenta la redistribuzione consumer.
-3. Estendere la mappatura alle insegne rilevanti per Milano e hinterland (ad esempio Coop Lombardia, Conad, Aldi, Eurospin, MD, Pam e Tigros), verificando una per una le fonti ufficiali.
+3. Estendere la mappatura alle insegne rilevanti per Milano e hinterland (ad esempio Coop Lombardia, Conad, Eurospin, Pam e Tigros), verificando una per una le fonti ufficiali.
 4. Definire un perimetro iniziale di comuni e punti vendita solo dopo aver misurato copertura e diritti.
 5. Non avviare crawler, scraping o ingestion automatizzata finché il gate G1 non è superato.
 
 ## 7. Esito della ricognizione
 
-Esistono almeno tre fonti ufficiali con contenuti promozionali localizzati consultabili per Milano (Esselunga, Carrefour, Lidl). La fattibilità di riuso dei dati rimane **non verificata**. G1 resta aperto e bloccante.
+Esistono almeno cinque fonti ufficiali con contenuti promozionali o pagine di offerta localizzate consultabili per Milano (Esselunga, Carrefour, Lidl, MD e ALDI). La fattibilità di riuso dei dati rimane **non verificata**. G1 resta aperto e bloccante.
