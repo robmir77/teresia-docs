@@ -117,3 +117,12 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Mobile CI per i commit `3066f81` / `2c6e186` in stato queued al momento della verifica; esito da acquisire.
 - Icona PNG e splash screen native non ancora integrate; non dichiarare l'asset vettoriale o il componente BrandMark come launcher icon.
 - Avanzamento complessivo Teresia invariato: **35%**.
+
+
+### Aggiornamento 2026-12-28 — UI condivisa
+
+- Mobile CI run **52186039976** verificata: `verify` success; TypeScript, Expo Doctor, Android JS export e audit dipendenze produzione superati.
+- Commit mobile successivi `e345eb9` e `db476f1`: introdotto `ChoiceChip` accessibile e applicato ai controlli di ordinamento Prezzo/Distanza nella schermata principale.
+- CI dei nuovi commit ancora da acquisire; test device non eseguito. VIS-003 rimane da eseguire per la verifica visiva e touch su device.
+- Design system **50%**; avanzamento complessivo **35%** invariato.
+- Priorità: completare componenti schede e stati UI, poi accessibilità/safe area, asset launcher/splash e build/device test.
