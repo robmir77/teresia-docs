@@ -52,7 +52,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 ## Prossima tranche
 
 1. Eseguire smoke test HTTP runtime su `/q/health`, `/api/v1/stores/nearby` e `/api/v1/stores/{storeId}`; verificare risposte 200/400/404 e registrare gli esiti nel Testbook. Il catalogo è ancora vuoto: una nearby valida deve restituire `items: []`.
-2. Integrare nel prototipo mobile la ricerca punti vendita vicini e validare il contratto con il backend live; mantenere chiara la distinzione tra distanza lineare e percorso stradale.
+2. Flusso mobile di consultazione dei punti vendita vicini implementato su main (commit 949953a): completare CI, test su device e smoke test HTTP; mantenere chiara la distinzione tra distanza lineare e percorso stradale.
 3. Qualificare provider cartografico, geocoding e routing, separando i tre servizi e confrontando costi, termini, copertura e limiti.
 4. Completare la matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione per il pilot Milano e hinterland; G1 resta bloccante per le offerte live.
 5. Configurare backup/retention, limiti di spesa e monitoraggio; completare il gate operativo prima del pilot.
