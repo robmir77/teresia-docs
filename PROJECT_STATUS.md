@@ -3,6 +3,7 @@
 - Data baseline: 2026-12-27
 - Prodotto: Teresia
 - Mercato iniziale: Italia
+- Pilot geografico scelto: Milano e hinterland
 - Stack previsto: Expo / React Native + Quarkus
 - Repository: teresia-docs, teresia-backend, teresia-mobile
 - Branch iniziale: main in tutti i repository
@@ -16,7 +17,7 @@
 | Repository GitHub | Creati, inizialmente vuoti | 100% |
 | Documentazione baseline | Prima stesura pubblicata | In corso |
 | Requisiti prodotto | Draft, da validare | Non misurato |
-| Fonti dati e diritti | Da investigare | 0% |
+| Fonti dati e diritti | Discovery avviata per Milano e hinterland; fonti non ancora validate | 0% |
 | UX e design system | Da specificare | 0% |
 | Backend Quarkus | Non avviato | 0% |
 | Mobile Expo | Non avviato | 0% |
@@ -42,6 +43,6 @@
 
 1. Validare il PRD e le priorità dell'MVP.
 2. Identificare fonti ufficiali/partner e condizioni d'uso.
-3. Scegliere area geografica e insegne del pilot.
+3. Definire comuni, insegne e copertura effettiva del pilot Milano e hinterland.
 4. Definire flussi UX e modello dati.
 5. Formalizzare API contract prima del bootstrap applicativo.
