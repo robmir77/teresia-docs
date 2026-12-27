@@ -99,3 +99,5 @@
 - La distanza di fallback usa Haversine ed è in linea d'aria: non viene presentata come distanza stradale. Routing e tempi di percorrenza restano subordinati a un provider dedicato.
 - Aggiornati OpenAPI, PRD, UX_FLOWS, DATA_DICTIONARY e Testbook (MOB-005, MOB-006, API-006).
 - Le immagini sono visualizzate solo quando la fonte e i relativi diritti sono verificati; nessuna immagine commerciale viene copiata in storage locale.
+
+- Esteso il contratto OpenAPI con distanceType (straight_line/route) e imageUrl opzionale per StoreSummary; aggiornato il dizionario dati per distinguere distanza lineare e percorso.
