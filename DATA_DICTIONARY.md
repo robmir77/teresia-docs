@@ -9,6 +9,7 @@
 | Entità | Scopo | Campi concettuali | Note |
 |---|---|---|---|
 | Retailer | Insegna commerciale | id, name, brandName, website, logoUrl?, logoRightsReference?, status | Identità dell'insegna separata dalla società/operatore che gestisce il singolo negozio. Logo solo con diritti verificati. |
+| RetailOperator | Operatore legale/locale | id, legalName, website, status | Cooperativa, società o gestore; non dedurre dall'insegna. Un operatore può gestire più negozi. |
 | Store | Punto vendita fisico | id, retailerId, operatorName?, name, addressLine, postalCode, municipality, province, region, countryCode, latitude, longitude, locationSourceId, locationVerifiedAt, coordinateAccuracyMeters?, imageUrl?, imageRightsReference?, status, sourceRef, createdAt, updatedAt | Un record per sede fisica; indirizzo e coordinate devono avere provenienza e verifica. `sourceRef` è un riferimento esterno stabile se disponibile. Immagini/loghi solo con diritti verificati e URL remoto, mai copiati in archivio. |
 | DataSource | Fonte autorizzata | id, name, owner, accessMode, termsReference, rightsStatus, enabled, rateLimitProfile | Nessuna fonte abilitata finché diritti e modalità non sono verificati. |
 | SourceCoverage | Copertura dichiarata/validata | id, dataSourceId, retailerId, geographicScope, storeRefs, verifiedAt, coverageNotes | Memorizza metadati di copertura, non contenuti di offerte. |
