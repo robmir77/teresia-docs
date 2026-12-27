@@ -85,3 +85,5 @@
 - Backend CI run 52179537529 completata con esito success; build Maven e test Quarkus/RestAssured superati. API-005 marcato Superato.
 - Prima run mobile fallita nella fase setup-node perché il caching npm richiedeva un lockfile non ancora presente; non è un errore del codice applicativo.
 - Rimosso il caching npm dal workflow mobile; la nuova run deve ancora completarsi.
+
+- Mobile CI run 52179858918: installazione dipendenze e TypeScript superati; Expo Doctor ha segnalato versioni non allineate (TypeScript, @types/react, React Native). Aggiornate le versioni nel package.json secondo Expo SDK 58; run 52179944514 in attesa di esito.
