@@ -52,7 +52,7 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 | E2E-002 | Ricerca map-first | Backend/mobile validation e fonti autorizzate | Cercare un prodotto (generico e marca), confrontare marker sulla mappa, ordinare per prezzo e aprire il negozio più conveniente | L'utente identifica il prezzo verificato più basso tra risultati comparabili e vede condizioni, fonte e distanza | Da eseguire | — |
 | E2E-001 | E2E | Backend e mobile su ambiente validation; fonti live autorizzate | Selezionare una zona di Milano/hinterland, trovare negozi, cercare un'offerta e aprirne il dettaglio | Flusso completo con fonte, istante di verifica e condizioni coerenti nell'area del pilot | Da eseguire | — |
 | SEC-001 | Sicurezza | Ambiente di test | Verificare segreti, autorizzazioni, rate limiting e log | Nessun segreto o dato personale esposto; nessun payload commerciale integrale nei log | Da eseguire | — |
-| OPS-002 | CI applicativa | Workflow backend e mobile su main | Verificare esito Maven verify, TypeScript ed Expo Doctor | Tutti i controlli automatici superati | Superato | Backend run 52179537529; mobile run 52180577761 |
+| OPS-002 | CI applicativa | Workflow backend e mobile su main | Verificare esito Maven verify, TypeScript ed Expo Doctor | Tutti i controlli automatici superati | Superato | Backend run 52182018520 (catalogo PostGIS); mobile run 52180577761 |
 | OPS-001 | Operatività | Deploy validation | Verificare health check, log, metriche e recovery | Servizi osservabili e recuperabili | Da eseguire | — |
 
 | API-007 | Catalogo punti vendita | Database PostgreSQL/PostGIS e fixture controllate | Inserire retailer/store di test e leggere il negozio tramite API | DTO coerente con identità retailer/store, indirizzo, coordinate e provenienza | Superato | CI run 52181870792, commit backend 809832a |
@@ -63,7 +63,7 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 | API-010 | Migrazioni catalogo | PostgreSQL 16 con PostGIS disponibile | Avviare backend con Flyway e verificare schema/indici/vincoli | Migrazione V1 applicata; PostGIS attivo; coordinate vincolate e indice geografico presente | Superato | CI run 52181870792, commit backend 809832a |
 | API-011 | Gate fonti catalogo | Catalogo fixture con fonte approvata e fonte rifiutata | Impostare una fonte come non approvata e ripetere la ricerca | I negozi della fonte non approvata non vengono esposti | Superato | CI run 52181870792, commit backend 809832a |
 
-| API-012 | Filtro insegna | Catalogo fixture con almeno due retailer | Chiamare `/stores/nearby` con brand_key noto e sconosciuto | Il filtro restituisce solo i negozi dell'insegna richiesta | Da eseguire | Test aggiunto nel commit backend ec00aa3; CI da acquisire |
+| API-012 | Filtro insegna | Catalogo fixture con almeno un retailer | Chiamare `/stores/nearby` con brand_key noto e sconosciuto | Il filtro restituisce solo i negozi dell'insegna richiesta | Superato | CI run 52182018520, commit backend ec00aa3 |
 
 ## Registro esecuzioni
 
