@@ -43,3 +43,10 @@
 - Aggiornati PRD, Architecture, Master Plan, Project Status e Testbook.
 - Aggiunti test DAT-002 (interrogazione live), DAT-005 (freschezza/indisponibilità) e DAT-006 (non persistenza), oltre all'aggiornamento dei test mobile/E2E.
 - Nessuna integrazione live è stata avviata: G1 resta aperto in attesa di diritti e canali tecnici verificati.
+
+## 2026-12-27 — Funzione primaria map-first
+
+- Definita la ricerca prodotto con risultati su mappa dei supermercati vicini e prezzi live come esperienza centrale di Teresia, sul modello dei navigatori per il confronto dei prezzi carburante.
+- La schermata principale parte dalla ricerca prodotto; i marker mostrano i prezzi disponibili per punto vendita e consentono confronto per convenienza/distanza, apertura della scheda negozio e dettaglio offerta.
+- Aggiunti FND-011 e FND-012 al PRD, endpoint candidato per risultati mappa e casi MOB-003, API-003 ed E2E-002 al Testbook.
+- Aggiornati architettura, Master Plan e stato progetto. La decisione è documentale: nessuna UX o API è ancora implementata.
