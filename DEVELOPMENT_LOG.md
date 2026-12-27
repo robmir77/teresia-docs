@@ -222,3 +222,5 @@
 - Modifiche limitate alla presentazione; logica API, geolocalizzazione, ricerca, ordinamento e selezione lasciate invariate.
 - Avanzamento visuale preliminare 40%; da verificare CI e rendering nativo prima di aumentare la percentuale.
 - Asset launcher/splash separati, component library, accessibilità completa e restyling globale restano aperti.
+
+- Mobile CI run 52185738724 sul commit `e17d295` conclusa con esito `success`; TypeScript/Expo Doctor/export Android della pipeline sono superati. Il test manuale su device resta aperto.
