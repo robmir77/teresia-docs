@@ -101,3 +101,5 @@
 - Le immagini sono visualizzate solo quando la fonte e i relativi diritti sono verificati; nessuna immagine commerciale viene copiata in storage locale.
 
 - Esteso il contratto OpenAPI con distanceType (straight_line/route) e imageUrl opzionale per StoreSummary; aggiornato il dizionario dati per distinguere distanza lineare e percorso.
+
+- Mobile CI run 52180577761 completata con esito success: installazione dipendenze, TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze di produzione superati. Il controllo automatico copre la compilazione JS, non sostituisce la build nativa o il test su dispositivo.
