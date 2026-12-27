@@ -8,6 +8,7 @@
 - Repository: teresia-docs, teresia-backend, teresia-mobile
 - Branch iniziale: main in tutti i repository
 - Strategia offerte: interrogazione live, nessuna persistenza locale di offerte/prezzi promozionali (ADR-008)
+- Funzione principale: ricerca prodotto e mappa dei supermercati con prezzi live, confronto per convenienza e distanza (ADR-009)
 
 ## Stato generale
 
@@ -34,6 +35,7 @@
 - La ricognizione web ha individuato dieci piste ufficiali/di marchio (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop); per alcune sono state verificate schede di negozi milanesi e operatori di cooperative Conad. Non è stata verificata alcuna licenza di riuso o interrogazione automatizzata.
 - Pubblicata la checklist SOURCE_PARTNER_QUALIFICATION.md per la valutazione documentale, tecnica, commerciale e legale delle fonti.
 - Approvata ADR-008: offerte e prezzi promozionali non vengono archiviati da Teresia; il backend dovrà interrogare fonti autorizzate al momento della richiesta. È una decisione documentale, non una funzionalità già implementata o verificata.
+- Definita ADR-009: la funzione primaria è ricerca prodotto con risultati su mappa, marker prezzo per punto vendita e confronto per prezzo/distanza. La UX è map-first; non è ancora implementata.
 
 ## Rischi e blocchi
 
