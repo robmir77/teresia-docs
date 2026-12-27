@@ -88,3 +88,12 @@ Supportare font scaling, non affidare significati solo al colore, mantenere touc
 - Nessuna regressione in ricerca, mappa, catalogo, posizione e selezione.
 - Loading/error/empty leggibili e coerenti.
 - Test automatici verdi e test Android/iOS registrati nel Testbook.
+
+
+### Componenti condivisi — tranche successiva
+
+- `ChoiceChip`: selettore accessibile con stato selezionato.
+- `StoreResultCard`: scheda riutilizzabile per negozio e offerta, con leading visuale, titolo, indirizzo/descrizione, distanza, prezzo opzionale e selezione accessibile.
+- `InlineStatus`: messaggio compatto per caricamento, stato informativo, avviso ed errore; supporta indicatore di attività e annuncio live.
+- La schermata principale usa StoreResultCard sia nel catalogo sia nei risultati prezzo e usa InlineStatus per feedback di caricamento e stato vuoto/informativo.
+- Commit mobile: `ca92b86`, `3ccfb0a`, `ee1ac09`. CI di questa tranche non ancora verificata.
