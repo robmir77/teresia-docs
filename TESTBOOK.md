@@ -55,6 +55,11 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 | OPS-002 | CI applicativa | Workflow backend e mobile su main | Verificare esito Maven verify, TypeScript ed Expo Doctor | Tutti i controlli automatici superati | Superato | Backend run 52179537529; mobile run 52180577761 |
 | OPS-001 | Operatività | Deploy validation | Verificare health check, log, metriche e recovery | Servizi osservabili e recuperabili | Da eseguire | — |
 
+| API-007 | Catalogo punti vendita | Database PostgreSQL/PostGIS e fixture controllate | Verificare vincoli retailer/store, coordinate, provenienza e stato | Record coerenti; nessuna coordinata o sede inventata; identità esterna univoca per fonte | Da eseguire | — |
+| API-008 | Ricerca geografica negozi | Catalogo di test con coordinate note | Chiamare `/stores/nearby` con origine, raggio e filtro insegna; verificare inclusione/esclusione e ordinamento | Solo negozi attivi entro raggio; distanza in metri coerente; input non validi HTTP 400 | Da eseguire | — |
+| API-009 | Dettaglio punto vendita | Store di test noto | Chiamare `/stores/{storeId}` e provare ID inesistente | DTO completo e provenienza disponibile; 404 per ID inesistente | Da eseguire | — |
+| DAT-007 | Provenienza coordinate e immagini | Record con fonti/diritti e record senza metadati | Verificare catalogo e API | Coordinate pubblicate solo con provenienza; imageUrl solo con diritti verificati; fallback in assenza | Da eseguire | — |
+
 ## Registro esecuzioni
 
 | Data | Test ID | Esito | Versione / commit | Evidenza | Note |
