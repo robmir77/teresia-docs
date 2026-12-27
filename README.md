@@ -24,6 +24,8 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 - [Registro sviluppo](DEVELOPMENT_LOG.md)
 - [Discovery fonti — Pilot Milano](SOURCE_DISCOVERY_MILANO.md)
 - [Qualificazione fonti e partnership](SOURCE_PARTNER_QUALIFICATION.md)
+- [Flussi UX map-first](UX_FLOWS.md)
+- [Dizionario dati](DATA_DICTIONARY.md)
 
 ## Principi di lavoro
 
