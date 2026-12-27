@@ -22,6 +22,7 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 - [Testbook](TESTBOOK.md)
 - [Registro decisioni](DECISIONS.md)
 - [Registro sviluppo](DEVELOPMENT_LOG.md)
+- [Discovery fonti — Pilot Milano](SOURCE_DISCOVERY_MILANO.md)
 
 ## Principi di lavoro
 
