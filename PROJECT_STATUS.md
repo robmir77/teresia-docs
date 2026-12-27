@@ -22,7 +22,7 @@
 | Requisiti prodotto e API | PRD, flussi, dizionario dati e OpenAPI catalogo estesa; validazione tooling e allineamento implementazione ancora necessari | In corso |
 | Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
 | UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
-| Backend Quarkus | Catalogo PostGIS, migrazione Flyway e repository aggiunti; API esistente collegata al catalogo; CI backend run 52181870792 superata dopo correzione endpoint duplicato; un test aggiuntivo per filtro insegna è in attesa di CI | In corso |
+| Backend Quarkus | Catalogo PostGIS, migrazione Flyway e repository aggiunti; API esistente collegata al catalogo; CI backend run 52182018520 superata: migrazione PostGIS/Flyway, API nearby/detail, filtri insegna e gate fonti verificati | In corso |
 | Mobile Expo | Scaffold Expo SDK 58 su main; mappa, ricerca, posizione e chiamata API implementate; build non ancora eseguita | In corso |
 | CI/CD e ambienti | Backend Maven verify superato; mobile TypeScript, Expo Doctor, export Android e audit dipendenze superati su main; build nativa e deploy non ancora eseguiti | In corso |
 | Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
@@ -43,6 +43,14 @@
 - Creato lo scaffold backend Quarkus 3.40 LTS con endpoint fail-closed, health extension, test API e CI su main.
 - Creato lo scaffold mobile Expo SDK 58 con mappa, ricerca prodotto, richiesta posizione su azione utente, marker prezzo da API e CI su main. Nessun prezzo demo o cache locale.
 - Backend CI completata con esito success: compilazione e test automatici superati (run 52179537529). La prima esecuzione mobile si è fermata prima dell'installazione dipendenze per cache npm senza lockfile; workflow corretto. La seconda ha superato TypeScript ma Expo Doctor ha rilevato versioni non allineate; package.json aggiornato alle versioni SDK 58. La run 52179944514 ha superato TypeScript ed Expo Doctor.
+
+## Fatti verificati — catalogo punti vendita
+
+- Migrazione Flyway V1 applicata in CI su PostgreSQL 16 + PostGIS.
+- Query geografica PostGIS con ST_DWithin/ST_Distance, ordinamento per distanza e filtro insegna.
+- Le API espongono solo negozi attivi collegati a fonti abilitate e approvate.
+- Test API-007/008/009/010/011/012 superati nella CI backend run 52182018520 (commit ec00aa3).
+- Non sono stati inseriti dati reali: popolamento catalogo e verifica fonti/coordinate restano da fare.
 
 ## Decisioni tecniche della tranche
 
