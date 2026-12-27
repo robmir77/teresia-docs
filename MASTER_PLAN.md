@@ -101,3 +101,12 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - Verifica conclusiva tranche ChoiceChip: Mobile CI run **52186654519** completata con esito `success`; TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze produzione superati.
+
+
+### Tranche UI — schede risultati e feedback inline (28 dicembre 2026)
+
+- Creati componenti condivisi `StoreResultCard` e `InlineStatus` in `src/components/ui.tsx`.
+- Integrate le schede nel catalogo negozi e nella lista offerte; prezzo opzionale, distanza esplicita, immagine/fallback esistente e stato selezionato accessibile.
+- Uniformati i feedback di caricamento e stato informativo/empty con `InlineStatus`.
+- Commit mobile: `ca92b86`, `3ccfb0a`, `ee1ac09`. CI non ancora acquisita; nessun esito automatico o device test dichiarato.
+- Percentuali restano design system **55%** e progetto complessivo **35%** finché la CI e la revisione visuale non sono verificate.
