@@ -109,13 +109,17 @@ In una fase operativa dedicata, amministratori autorizzati potranno vedere stato
 
 - Quali fonti di volantini/offerte sono disponibili e con quali diritti di utilizzo?
 - Le fonti forniscono dati strutturati, feed, API, PDF o pagine web?
-- Quali insegne e aree geografiche coprire per il primo pilot?
+- Quali insegne coprire nel pilot Milano e hinterland, e con quale copertura effettiva per comune/punto vendita?
 - Come rappresentare offerte nazionali rispetto a quelle di singoli negozi?
 - È richiesto un account per preferiti e sincronizzazione?
 - Quale provider cartografico/geocoding usare e con quali costi/limiti?
 - Quali lingue e valute oltre all'italiano/euro sono previste?
 - Quale politica applicare a immagini e loghi dei retailer?
 
-## 8. Dipendenze e gate
+## 8. Ambito geografico del pilot iniziale
+
+Il primo pilot geografico è Milano e hinterland. La delimitazione operativa dei comuni e del raggio di ricerca sarà definita nella discovery, sulla base della copertura verificata delle fonti e dei punti vendita. Non si presume copertura uniforme dell'area né disponibilità di tutte le insegne. La matrice del pilot dovrà riportare per ogni fonte/insegna: comuni o negozi coperti, tipologia di dato, frequenza di aggiornamento, validità, condizioni d'uso e lacune note.
+
+## 9. Dipendenze e gate
 
 Non avviare un sistema di scraping o redistribuzione di contenuti prima di aver verificato condizioni d'uso, licenze, diritti e sostenibilità tecnica. La selezione delle fonti e la relativa matrice di conformità devono essere approvate prima del caricamento su larga scala.
