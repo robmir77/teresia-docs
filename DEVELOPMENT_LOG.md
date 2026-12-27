@@ -143,3 +143,16 @@
 - Testbook: OPS-003 superato; OPS-004 bloccato in attesa del segreto e della verifica runtime.
 
 - Verifica successiva Render: la build Docker/Maven è terminata con BUILD SUCCESS, ma il primo avvio Quarkus è fallito perché il deploy era partito prima del salvataggio di DB_USERNAME e DATABASE_JDBC_URL; i log riportano datasource disattivato per URL non impostato. Le variabili non segrete sono ora salvate per i deploy successivi; completare DB_PASSWORD nel Dashboard e ridistribuire.
+
+
+## 2026-12-27 — Deploy Render e collegamento Neon verificati
+
+- Reimpostata la password del ruolo applicativo `teresia_app` nel progetto Neon dedicato; la nuova credenziale è stata inserita direttamente in Render, senza transitare in chat o repository.
+- Deploy Render `dep-dcopcbkipgvc7389t340` completato con esito `succeeded`; il servizio `teresia-backend` risulta LIVE.
+- I log runtime confermano connessione a PostgreSQL 17.12, validazione e applicazione della migrazione Flyway V1, avvio di Quarkus 3.40.2.1 in profilo `prod` e messaggio Render `Your service is live`.
+- Verificato su Neon con query read-only: PostGIS 3.5.7; tabelle `catalog_sources`, `retailers`, `retail_operators`, `stores`, `flyway_schema_history`; indice spaziale GiST e indici di supporto presenti.
+- Conteggi DB verificati: 0 retailer, 0 operatori, 0 negozi e 0 fonti. Nessun dato dimostrativo o retail non autorizzato caricato.
+- Backend CI run 52182525451 superata sul commit Dockerfile `8113d6d`.
+- OPS-004 marcato Superato; aggiunto OPS-007 per smoke test HTTP runtime degli endpoint health, nearby e detail, ancora da eseguire direttamente.
+- Il gate G1 resta aperto: nessuna fonte retail è ancora autorizzata per interrogazione automatizzata o redistribuzione.
+- Prossimo focus: smoke test API runtime, integrazione mobile del catalogo, provider mappe/geocoding/routing e configurazione backup/retention/monitoraggio.
