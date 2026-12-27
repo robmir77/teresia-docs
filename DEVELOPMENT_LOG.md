@@ -234,3 +234,12 @@
 - Commit mobile: `3066f814726337d87552f4e1270ddf7726c04a2c` e `2c6e186c34874ab3868d64721473ea6bce0aea42`.
 - CI relativa ai due commit risultava queued al controllo; nessun esito verde ancora registrato.
 - Avanzamento visuale 50%; nessuna modifica a API o flussi dati.
+
+
+## 2026-12-28 — Verifica CI e componente ordinamento condiviso
+
+- Verificata Mobile CI run `52186039976`: job `verify` concluso `success`; TypeScript, Expo Doctor, export Android e audit dipendenze produzione superati.
+- Creato `ChoiceChip` in `src/components/ui.tsx`, con ruolo button, stato selected e stile attivo condiviso.
+- Integrato in `App.tsx` per i selettori Prezzo e Distanza.
+- Commit: `e345eb9191b42f933fff6ce8a46004a461aab6b0` e `db476f1e4d69b91ca7ff748e9688a3a31d6e6270`.
+- La CI dei nuovi commit è in attesa di verifica; nessun test su dispositivo è stato dichiarato superato.
