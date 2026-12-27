@@ -17,7 +17,7 @@
 | Repository GitHub | Creati, inizialmente vuoti | 100% |
 | Documentazione baseline | Prima stesura pubblicata | In corso |
 | Requisiti prodotto | Draft, da validare | Non misurato |
-| Fonti dati e diritti | Discovery avviata per Milano e hinterland; fonti non ancora validate | 0% |
+| Fonti dati e diritti | Dieci piste mappate; operatori locali, copertura e diritti ancora da verificare | 0% |
 | UX e design system | Da specificare | 0% |
 | Backend Quarkus | Non avviato | 0% |
 | Mobile Expo | Non avviato | 0% |
@@ -30,7 +30,7 @@
 - La metadata API GitHub li ha restituiti con branch predefinito `main`.
 - Al momento della verifica iniziale risultavano vuoti.
 - È stata pubblicata la prima baseline documentale in questo repository.
-- La prima ricognizione web ha individuato pagine ufficiali localizzate per Esselunga, Carrefour e Lidl a Milano; non è stata verificata alcuna licenza di riuso o ingestion.
+- La ricognizione web ha individuato dieci piste ufficiali/di marchio (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop); per alcune sono state verificate schede di negozi milanesi. Non è stata verificata alcuna licenza di riuso o ingestion.
 
 ## Rischi e blocchi
 
