@@ -88,3 +88,6 @@ Il pilot non può essere dichiarato pronto se i casi bloccanti relativi a fonti 
 
 
 | VIS-002 | Token e prima applicazione visuale | Mobile main con design tokens | Eseguire TypeScript, Expo Doctor, export Android e verificare la schermata map-first su Android/iOS | Token importati correttamente; nessun errore di build; palette coerente; ricerca, mappa, catalogo, posizione e selezione restano funzionanti | Da eseguire | Mobile CI run 52185738724 superata sul commit e17d295; test manuale Android/iOS ancora da eseguire |
+
+
+| VIS-003 | Componenti UI riutilizzabili | Mobile main con `src/components/ui.tsx` | Verificare CI, TypeScript, resa dei pulsanti/brand/tag e touch target su Android/iOS | Componenti condivisi renderizzati correttamente; accessibilità base; nessuna regressione di ricerca e catalogo | Da eseguire | Commits 3066f81 e 2c6e186; CI da completare |
