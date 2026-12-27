@@ -56,7 +56,7 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 | OPS-002 | CI applicativa | Workflow backend e mobile su main | Verificare esito Maven verify, TypeScript ed Expo Doctor | Tutti i controlli automatici superati | Superato | Backend run 52182018520 (catalogo PostGIS); mobile run 52180577761 |
 | OPS-001 | Operatività | Deploy validation | Verificare health check, log, metriche e recovery | Servizi osservabili e recuperabili | Da eseguire | — |
 | OPS-003 | Neon PostGIS | Progetto Neon teresia-fase1 e database teresia | Verificare PostgreSQL 17, ruolo applicativo ed eseguire PostGIS_Full_Version() | Database dedicato raggiungibile e PostGIS disponibile | Superato | Neon project late-star-34855323, PostGIS 3.5.7 verificato 2026-12-27 |
-| OPS-004 | Deploy Render Quarkus e collegamento Neon | Servizio teresia-backend, variabili DB configurate | Verificare stato deploy, log startup, connessione PostgreSQL e migrazione Flyway | Servizio LIVE, Quarkus avviato, DB connesso e V1 applicata | Superato | Render deploy dep-dcopcbkipgvc7389t340 LIVE; log 2026-12-27 22:51:15–22:51:26Z: PostgreSQL 17.12, Flyway V1 applicata, Quarkus 3.40.2.1 avviato; Neon project late-star-34855323: PostGIS 3.5.7 e schema verificati |
+| OPS-004 | Deploy Render Quarkus e collegamento Neon | Servizio teresia-backend, variabili DB configurate | Verificare stato deploy, log startup, connessione PostgreSQL e migrazione Flyway | Servizio LIVE, Quarkus avviato, DB connesso e V1 applicata | Superato | Deploy iniziale dep-dcopcbkipgvc7389t340 e deploy aggiornato dep-dcopeeeu5ums73802u4g LIVE; log 22:57:18–22:57:28Z: PostgreSQL 17.12, schema V1 up-to-date, Quarkus 3.40.2.1 avviato; health check Render configurato su /q/health |
 
 | OPS-007 | Smoke test API runtime | Backend Render LIVE; database catalogo vuoto | Chiamare `/q/health`, `/api/v1/stores/nearby` con coordinate valide/non valide e `/api/v1/stores/{storeId}` con UUID valido/inesistente | Health verde; nearby 200 con `items: []`; coordinate non valide 400; dettaglio inesistente 404 | Da eseguire | HTTP runtime non ancora invocato direttamente; deploy e DB verificati nei log |
 | API-007 | Catalogo punti vendita | Database PostgreSQL/PostGIS e fixture controllate | Inserire retailer/store di test e leggere il negozio tramite API | DTO coerente con identità retailer/store, indirizzo, coordinate e provenienza | Superato | CI run 52181870792, commit backend 809832a |
@@ -76,6 +76,7 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 |---|---|---|---|---|---|
 | 2026-12-27 | OPS-004 | Superato | Render deploy dep-dcopcbkipgvc7389t340 / backend 8113d6d | Log Render startup + Neon SQL read-only | Quarkus LIVE, connessione DB, Flyway V1, PostGIS 3.5.7 e indici verificati |
 | 2026-12-27 | API-013 | Superato | Backend CI run 52184291826 / commit 48b87cc | Test d'integrazione RestAssured | Fallback logo retailer verificato su nearby e detail, subordinato a rights VERIFIED |
+| 2026-12-27 | OPS-004 | Superato | Render deploy dep-dcopeeeu5ums73802u4g / backend 48b87cc | Eventi Render + log runtime + Neon SQL read-only | Auto-deploy su main LIVE; PostgreSQL 17.12 connesso; Flyway schema V1 up-to-date; Quarkus avviato in prod |
 | — | — | — | — | — | — |
 
 ## Gate di chiusura
