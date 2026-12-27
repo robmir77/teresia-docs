@@ -26,8 +26,10 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 - [Qualificazione fonti e partnership](SOURCE_PARTNER_QUALIFICATION.md)
 - [Flussi UX map-first](UX_FLOWS.md)
 - [Dizionario dati](DATA_DICTIONARY.md)
+- [Specifiche catalogo punti vendita](STORE_CATALOG_SPEC.md)
 - [Contratto API preliminare OpenAPI](openapi/teresia-v1.yaml)
 - [ADR-011 — Fondazioni e mappa](DECISIONS.md#adr-011--fondazioni-mobile-e-backend-per-il-primo-prototipo)
+- [ADR-012 — Catalogo geografico PostGIS](DECISIONS.md#adr-012--modello-geografico-del-catalogo-punti-vendita)
 
 ## Principi di lavoro
 
