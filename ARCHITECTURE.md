@@ -35,8 +35,10 @@ Le risposte delle fonti sono elaborate in memoria per la singola richiesta e non
 ## 3. Mobile
 
 Responsabilità:
-- onboarding leggero e scelta località;
-- richiesta permesso GPS solo nel contesto in cui serve;
+- schermata iniziale map-first con campo di ricerca prodotto ben visibile;
+- richiesta permesso GPS solo nel contesto in cui serve e possibilità di località manuale;
+- visualizzazione dei supermercati su mappa con marker che espongono il prezzo live del prodotto cercato;
+- selezione marker, scheda negozio, confronto prezzi e accesso alle indicazioni stradali;
 - ricerca punti vendita e offerte;
 - dettaglio offerta e filtri;
 - preferiti e account, se previsti;
@@ -103,7 +105,8 @@ Prefisso iniziale proposto: `/api/v1`.
 - `GET /stores/nearby?lat=&lon=&radiusKm=`
 - `GET /offers/nearby?lat=&lon=&radiusKm=&category=&retailer=`
 - `GET /offers/{sourceId}/{externalOfferId}` (solo se la fonte espone un identificatore stabile)
-- `GET /offers/search?q=&lat=&lon=&radiusKm=`
+- `GET /offers/search?q=&lat=&lon=&radiusKm=` — ricerca prodotto e aggregazione dei risultati live geolocalizzati;
+- `GET /offers/map?query=&lat=&lon=&radiusKm=&sort=price|distance` — risultati compatti per marker mappa, con prezzo, punto vendita, coordinate, fonte e freschezza;
 - `GET /retailers`
 - `GET /stores/{storeId}`
 - `GET /categories`
@@ -120,7 +123,8 @@ Pipeline per ogni richiesta:
 5. associare il risultato a retailer/store quando la fonte lo consente;
 6. deduplicare solo all'interno della risposta, senza creare record persistenti;
 7. restituire risultati con fonte, `checkedAt`, validità, livello di copertura e stato di eventuale incompletezza;
-8. registrare solo metriche e metadati tecnici minimizzati.
+8. registrare solo metriche e metadati tecnici minimizzati;
+9. restituire un modello di risposta adatto alla mappa, con coordinate del punto vendita, prezzo comparabile, distanza e identificativo del dettaglio; il ranking prezzo/distanza è calcolato sui soli risultati live della richiesta.
 
 Timeout, retry e circuit breaker devono impedire che una fonte lenta blocchi tutte le altre. Se una fonte fallisce, restituire risultati parziali chiaramente etichettati; non sostituirli silenziosamente con dati precedenti. Nessuna fonte può essere interrogata prima della verifica dei diritti e delle condizioni d'uso.
 
