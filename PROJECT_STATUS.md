@@ -60,6 +60,7 @@
 - Render ha DB_USERNAME, DATABASE_JDBC_URL e DB_PASSWORD configurati. Dopo il reset della password del ruolo teresia_app, il deploy dep-dcopcbkipgvc7389t340 è terminato con successo e il servizio è LIVE. I log confermano connessione a PostgreSQL 17.12, Flyway V1 applicata e Quarkus 3.40.2.1 avviato in profilo prod; il precedente deploy fallito per variabili mancanti è superato.
 - Verificato lo schema Neon: PostGIS 3.5.7, migrazione V1, indice GiST su stores.location e indici di supporto presenti. Conteggi correnti: 0 retailer, 0 operatori, 0 negozi, 0 fonti. Nessun dato di esempio o reale è stato caricato.
 - Mobile aggiornato su main (commit 949953a) con un flusso separato per consultare i supermercati vicini dal catalogo PostGIS; i marker catalogo non mostrano prezzi e lo stato vuoto dichiara che il catalogo è in popolamento. CI run 52184187664 superata.
+- Pubblicata MAP_PROVIDER_EVALUATION.md: Geoapify individuato come candidato prioritario per una prova controllata di geocoding/routing; nessuna scelta di produzione o API key approvata. Restano da verificare copertura e precisione su Milano, termini effettivi, attribution, quote e costi.
 - Geocoding e routing restano decisioni separate: il primo attribuisce coordinate a un indirizzo, il secondo calcola percorso e tempi.
 
 ## Rischi e blocchi
@@ -74,7 +75,7 @@
 
 1. Eseguire smoke test HTTP runtime su health e API nearby/detail; registrare status code e payload nel Testbook.
 2. Collegare il mobile alle API catalogo e validare il flusso map-first con catalogo vuoto e, successivamente, con record verificati.
-3. Selezionare provider mappa/geocoding/routing dopo confronto tecnico, commerciale e privacy.
+3. Eseguire una prova controllata Geoapify per geocoding/routing su un campione di indirizzi autorizzati; decidere solo dopo verifica licenza, attribution, accuratezza, quote e costi.
 4. Configurare backup/retention, limiti di spesa e monitoraggio del pilot.
 5. Qualificare fonti retail e ottenere autorizzazioni prima di qualsiasi interrogazione live o caricamento catalogo.
 
