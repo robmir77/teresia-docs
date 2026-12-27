@@ -11,7 +11,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | In corso |
 | TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | In corso |
 | TER-02 | Specifiche di dominio e UX | Flusso map-first ricerca prodotto → mappa prezzi → scheda negozio/dettaglio, wireframe, modello dati e regole di confronto live | In corso |
-| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, PostgreSQL/PostGIS, API catalogo e osservabilità | In corso — Neon creato, Render creato; deploy da verificare |
+| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, PostgreSQL/PostGIS, API catalogo e osservabilità | In corso — Render LIVE, connessione Neon e Flyway V1 verificate; backup/retention e osservabilità da completare |
 | TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | In corso |
 | TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri; nessun catalogo locale di offerte | Da avviare |
 | TER-06 | Preferiti e personalizzazione | Account se necessario, preferiti, impostazioni e privacy; riferimenti alle offerte senza snapshot | Da avviare |
@@ -47,14 +47,14 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 3. Implementare migrazioni versionate, repository e API nearby/detail con query geospaziale e test automatici.
 4. Definire la pipeline di caricamento catalogo da fonti autorizzate o inserimento verificato; nessun seed inventato e nessuno scraping.
 5. Qualificare provider di geocoding e routing, separando geocoding (coordinate) da routing (percorso/ETA).
-6. Completare il collegamento Render → Neon: impostare segreto DB, verificare deploy e health check; documentare backup e limiti di spesa.
+6. Completato collegamento Render → Neon: DB_PASSWORD configurata, servizio LIVE, connessione PostgreSQL e migrazione Flyway V1 verificate dai log. Restano backup/retention, limiti di spesa e monitoraggio.
 
 ## Prossima tranche
 
-1. Integrare nel prototipo distanza GPS/centro mappa, ordinamento prezzo/distanza e miniatura punto vendita; validare UX_FLOWS.md e DATA_DICTIONARY.md.
-2. Completare la matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione per il pilot Milano e hinterland.
-3. Selezionare provider cartografico/geocoding/routing e database per metadati e query geografiche, valutando costi e limiti.
-4. OpenAPI preliminare per ricerca live su mappa e punti vendita vicini pubblicata; completare validazione schema/error model e decisione su geocoding.
-5. Avviare il bootstrap tecnico backend/mobile e CI su main, senza integrare fonti commerciali finché G1 non è superato.
+1. Eseguire smoke test HTTP runtime su `/q/health`, `/api/v1/stores/nearby` e `/api/v1/stores/{storeId}`; verificare risposte 200/400/404 e registrare gli esiti nel Testbook. Il catalogo è ancora vuoto: una nearby valida deve restituire `items: []`.
+2. Integrare nel prototipo mobile la ricerca punti vendita vicini e validare il contratto con il backend live; mantenere chiara la distinzione tra distanza lineare e percorso stradale.
+3. Qualificare provider cartografico, geocoding e routing, separando i tre servizi e confrontando costi, termini, copertura e limiti.
+4. Completare la matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione per il pilot Milano e hinterland; G1 resta bloccante per le offerte live.
+5. Configurare backup/retention, limiti di spesa e monitoraggio; completare il gate operativo prima del pilot.
 
 La definizione UX e del modello concettuale può avanzare in parallelo alla qualificazione delle fonti. Non implementare crawler, interrogazioni automatizzate o adapter verso fonti non autorizzate prima del gate G1.
