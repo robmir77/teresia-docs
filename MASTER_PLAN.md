@@ -110,3 +110,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Uniformati i feedback di caricamento e stato informativo/empty con `InlineStatus`.
 - Commit mobile: `ca92b86`, `3ccfb0a`, `ee1ac09`. CI non ancora acquisita; nessun esito automatico o device test dichiarato.
 - Percentuali restano design system **55%** e progetto complessivo **35%** finché la CI e la revisione visuale non sono verificate.
+
+
+- Verifica CI della tranche schede: run **52186942862** ha rilevato un errore TypeScript nella nuova espressione di selezione catalogo (`selectedCatalogStore?.id`, stato inferito come `never`). Correzione applicata nel commit `d6eaf30` rimuovendo un flag di selezione non necessario nella lista catalogo (la scheda selezionata è già resa nel pannello dedicato). Esito CI del commit correttivo ancora da acquisire; gate resta aperto.
