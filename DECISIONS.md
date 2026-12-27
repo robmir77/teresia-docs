@@ -74,3 +74,12 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Contesto: la funzione map-first richiede flussi, stati di errore/parzialità e regole di comparabilità chiari; la strategia live esclude un catalogo offerte persistente.
 - Decisione: mantenere UX_FLOWS.md e DATA_DICTIONARY.md come specifiche canoniche del primo verticale. La definizione UX e del modello concettuale procede in parallelo alla qualificazione delle fonti. Il bootstrap tecnico e i contratti API possono iniziare con adapter mock/test, ma nessuna interrogazione commerciale automatizzata parte prima del gate G1.
 - Conseguenze: si può avanzare sul codice infrastrutturale e sul prototipo senza violare i diritti sulle fonti; i contratti commerciali specifici restano subordinati alla qualificazione dei provider.
+
+
+## ADR-011 — Fondazioni mobile e backend per il primo prototipo
+
+- Stato: Accettata per il prototipo MVP
+- Contesto: occorre implementare presto la schermata map-first e le API senza vincolare il prodotto a fonti commerciali non ancora autorizzate.
+- Decisione: backend Quarkus 3.40 LTS su Java 21; mobile Expo SDK 58 / React Native 0.88; mappa tramite react-native-maps (Apple Maps su iOS e Google Maps su Android con chiave Android protetta e limitata). Le prime route API sono fail-closed e restituiscono 503 finché non sono configurati catalogo punti vendita e fonti live autorizzate. Il client non memorizza offerte.
+- Conseguenze: il prototipo può essere compilato e verificato senza dati commerciali; per il rilascio Android occorre configurare una chiave Google Maps con restrizioni su package e firma. Provider di geocoding e costi/termini cartografici restano da qualificare prima del pilot.
+- Alternative: MapLibre con provider tile dedicato; rinviato per ridurre la complessità del primo prototipo, da rivalutare prima del pilot se costi o requisiti di portabilità lo richiedono.
