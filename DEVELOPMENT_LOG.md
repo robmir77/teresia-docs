@@ -68,3 +68,13 @@
 - Definiti risultati mappa, prezzi, condizioni, timestamp di verifica, stato delle fonti, completezza e casi di errore.
 - Aggiunto API-004 al Testbook per validazione automatica della specifica OpenAPI.
 - Il contratto è preliminare: non esiste ancora implementazione backend e non sono state collegate fonti commerciali.
+
+
+## 2026-12-27 — Bootstrap tecnico backend e mobile
+
+- Creato su main lo scaffold backend Quarkus 3.40 LTS / Java 21 con REST JSON, health check, endpoint preliminari /api/v1/offers/map e /api/v1/stores/nearby e test iniziali.
+- Le route restituiscono 503 esplicito finché non sono disponibili fonti live autorizzate e catalogo punti vendita; nessun dato commerciale dimostrativo viene generato.
+- Creato su main lo scaffold Expo SDK 58 / React Native 0.88 con react-native-maps, expo-location, ricerca prodotto, mappa centrata sul pilot Milano, marker per risultati API e pannello di stato.
+- La posizione viene richiesta solo su azione dell'utente; la ricerca non salva offerte o prezzi in storage locale.
+- Aggiunte workflow CI GitHub Actions per backend e mobile; esecuzione reale delle pipeline ancora da verificare dopo installazione/build.
+- Registrata ADR-011 per le versioni e la scelta cartografica del prototipo. Il geocoding e i costi/termini dei provider restano aperti.
