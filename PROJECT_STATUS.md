@@ -21,8 +21,8 @@
 | Requisiti prodotto e API | PRD, flussi, dizionario dati e OpenAPI preliminare pubblicati; da validare | In corso |
 | Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
 | UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
-| Backend Quarkus | Non avviato; bootstrap consentito dopo contratto API preliminare | 0% |
-| Mobile Expo | Non avviato; schermata map-first e ricerca definite a livello di flusso | 0% |
+| Backend Quarkus | Scaffold Quarkus 3.40 LTS su main; API fail-closed e test iniziali scritti; build non ancora eseguita | In corso |
+| Mobile Expo | Scaffold Expo SDK 58 su main; mappa, ricerca, posizione e chiamata API implementate; build non ancora eseguita | In corso |
 | CI/CD e ambienti | Non avviati | 0% |
 | Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
 
@@ -38,7 +38,9 @@
 - Definita ADR-009: la funzione primaria è ricerca prodotto con risultati su mappa, marker prezzo per punto vendita e confronto per prezzo/distanza. La UX è map-first; non è ancora implementata.
 
 - Creati UX_FLOWS.md e DATA_DICTIONARY.md: flusso principale map-first e modello persistente/transitorio formalizzati a livello concettuale; non sono ancora implementati.
-- Pubblicato openapi/teresia-v1.yaml con contratto preliminare per ricerca live su mappa e punti vendita vicini; non ancora implementato né validato con tooling OpenAPI.
+- Pubblicato openapi/teresia-v1.yaml con contratto preliminare per ricerca live su mappa e punti vendita vicini; non ancora validato con tooling OpenAPI.
+- Creato lo scaffold backend Quarkus 3.40 LTS con endpoint fail-closed, health extension, test API e CI su main.
+- Creato lo scaffold mobile Expo SDK 58 con mappa, ricerca prodotto, richiesta posizione su azione utente, marker prezzo da API e CI su main. Nessun prezzo demo o cache locale.
 
 ## Rischi e blocchi
 
