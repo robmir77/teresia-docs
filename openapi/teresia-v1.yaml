@@ -205,13 +205,13 @@ components:
         distanceType: { type: string, enum: [straight_line, route], nullable: true, description: Distingue la distanza in linea d'aria dalla distanza su percorso. }
         imageUrl: { type: string, format: uri, nullable: true, description: URL immagine o logo del punto vendita utilizzabile solo con diritti verificati; non è un URL di offerta. }
     StoreDetail:
-      allOf:
-        - $ref: '#/components/schemas/StoreSummary'
-        - type: object
-          properties:
-            phone: { type: string, nullable: true }
-            website: { type: string, format: uri, nullable: true }
-            openingHours: { type: object, nullable: true, description: Orari strutturati solo se provenienti da fonte verificata. }
+      type: object
+      required: [store]
+      properties:
+        store: { $ref: '#/components/schemas/StoreSummary' }
+        phone: { type: string, nullable: true }
+        website: { type: string, format: uri, nullable: true }
+        openingHours: { type: object, nullable: true, description: Orari strutturati solo se provenienti da fonte verificata. }
     SourceStatus:
       type: object
       required: [sourceId, name, status]
