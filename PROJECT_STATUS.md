@@ -30,7 +30,8 @@
 - La metadata API GitHub li ha restituiti con branch predefinito `main`.
 - Al momento della verifica iniziale risultavano vuoti.
 - È stata pubblicata la prima baseline documentale in questo repository.
-- La ricognizione web ha individuato dieci piste ufficiali/di marchio (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop); per alcune sono state verificate schede di negozi milanesi. Non è stata verificata alcuna licenza di riuso o ingestion.
+- La ricognizione web ha individuato dieci piste ufficiali/di marchio (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop); per alcune sono state verificate schede di negozi milanesi e operatori di cooperative Conad. Non è stata verificata alcuna licenza di riuso o ingestion.
+- Pubblicata la checklist SOURCE_PARTNER_QUALIFICATION.md per la valutazione documentale, tecnica, commerciale e legale delle fonti.
 
 ## Rischi e blocchi
 
