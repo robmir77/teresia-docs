@@ -16,7 +16,7 @@
 
 | Area | Stato | Avanzamento |
 |---|---|---:|
-| Repository GitHub | Creati, inizialmente vuoti | 100% |
+| Repository GitHub | Tre repository su main; documentazione canonica e primi scaffold applicativi pubblicati | 100% |
 | Documentazione baseline | Prima stesura pubblicata; aggiornata la decisione sulle offerte live | In corso |
 | Requisiti prodotto e API | PRD, flussi, dizionario dati e OpenAPI preliminare pubblicati; da validare | In corso |
 | Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
