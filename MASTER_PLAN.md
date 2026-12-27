@@ -45,7 +45,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 1. Validare UX_FLOWS.md e DATA_DICTIONARY.md con prototipo navigabile e revisione del dominio.
 2. Completare la matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione per il pilot Milano e hinterland.
 3. Selezionare provider cartografico/geocoding e database per metadati e query geografiche, valutando costi e limiti.
-4. Formalizzare OpenAPI per ricerca live su mappa, punti vendita vicini, dettaglio negozio e stato delle fonti.
+4. OpenAPI preliminare per ricerca live su mappa e punti vendita vicini pubblicata; completare validazione schema/error model e decisione su geocoding.
 5. Avviare il bootstrap tecnico backend/mobile e CI su main, senza integrare fonti commerciali finché G1 non è superato.
 
 La definizione UX e del modello concettuale può avanzare in parallelo alla qualificazione delle fonti. Non implementare crawler, interrogazioni automatizzate o adapter verso fonti non autorizzate prima del gate G1.
