@@ -202,3 +202,13 @@
 - Avanzamento complessivo iniziale: 35%, media semplice delle dieci fasi principali conteggiate. Le percentuali rappresentano deliverable completati con evidenze, non copertura del prodotto né tempo trascorso.
 - Baseline per fase: TER-00 100%, TER-01 20%, TER-02 75%, TER-03 85%, TER-04 50%, TER-05 0%, TER-06 0%, TER-07 0%, TER-08 5% (trasversale), TER-09 20%, TER-10 0%.
 - Allineato `PROJECT_STATUS.md` con percentuali per area. Le percentuali verranno aggiornate dopo ogni tranche solo quando cambiano le evidenze (commit, CI, deploy, test o documenti verificati).
+
+
+## 2026-12-28 — Direzione visiva iniziale approvata
+
+- Generato un concept coordinato per icona app e schermata di caricamento Teresia.
+- Approvato lo stile fresco e giocoso, con simbolo carrello della spesa + pin geografico e palette navy, verde, arancione e bianco.
+- Approvato il concept della splash screen con wordmark Teresia e slogan “Trova. Confronta. Risparmia.”.
+- Il risultato generato è un mockup di presentazione, non un asset app pronto: icona quadrata pulita, varianti adaptive Android/iOS e splash screen devono ancora essere esportate e verificate separatamente.
+- Nuova attività da pianificare: definire un design system coerente per tutte le schermate prima di applicare modifiche diffuse alla UI.
+- Nessuna modifica al codice mobile, nessun asset integrato e nessuna variazione delle percentuali di avanzamento in questa tranche.
