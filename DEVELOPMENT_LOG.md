@@ -156,3 +156,13 @@
 - OPS-004 marcato Superato; aggiunto OPS-007 per smoke test HTTP runtime degli endpoint health, nearby e detail, ancora da eseguire direttamente.
 - Il gate G1 resta aperto: nessuna fonte retail è ancora autorizzata per interrogazione automatizzata o redistribuzione.
 - Prossimo focus: smoke test API runtime, integrazione mobile del catalogo, provider mappe/geocoding/routing e configurazione backup/retention/monitoraggio.
+
+
+## 2026-12-27 — Consultazione catalogo negozi nel mobile
+
+- Aggiunta su `teresia-mobile/main` (commit `949953a`) una modalità distinta "Negozi" che interroga `GET /api/v1/stores/nearby` con origine, raggio e limite.
+- La mappa mostra marker neutri per i punti vendita verificati; la lista presenta insegna, nome, indirizzo e distanza in linea d'aria. Non visualizza prezzi nella modalità catalogo.
+- Aggiunta selezione del negozio e stato vuoto esplicito quando non esistono punti vendita verificati nel raggio.
+- Nessun dato dimostrativo è stato introdotto; il DB continua a contenere zero negozi e zero fonti.
+- Aggiunto MOB-007 al Testbook. GitHub Actions Mobile CI run 52184187664 è stata avviata sul commit e risulta in coda al momento della registrazione.
+- Prossimo step: acquisire esito CI, eseguire smoke test runtime e poi testare su dispositivo; integrare punti vendita reali soltanto dopo verifica fonte/coordinate e autorizzazioni.
