@@ -60,6 +60,9 @@ I test automatici e la CI vengono eseguiti durante lo sviluppo. La campagna manu
 | API-009 | Dettaglio punto vendita | Store di test noto | Chiamare `/stores/{storeId}` e provare ID inesistente | DTO completo e provenienza disponibile; 404 per ID inesistente | Da eseguire | — |
 | DAT-007 | Provenienza coordinate e immagini | Record con fonti/diritti e record senza metadati | Verificare catalogo e API | Coordinate pubblicate solo con provenienza; imageUrl solo con diritti verificati; fallback in assenza | Da eseguire | — |
 
+| API-010 | Migrazioni catalogo | PostgreSQL 16 con PostGIS disponibile | Avviare backend con Flyway e verificare schema/indici/vincoli | Migrazione V1 applicata; PostGIS attivo; coordinate vincolate e indice geografico presente | Da eseguire | CI backend run 52181583931 in coda |
+| API-011 | Filtri catalogo | Catalogo fixture con più insegne e fonti | Filtrare per retailer e verificare fonti disabilitate/non approvate | Sono restituiti solo negozi attivi associati a fonti abilitate e approvate | Da eseguire | — |
+
 ## Registro esecuzioni
 
 | Data | Test ID | Esito | Versione / commit | Evidenza | Note |
