@@ -153,7 +153,8 @@ components:
             url: { type: string, format: uri, nullable: true }
         checkedAt: { type: string, format: date-time }
         sourceUpdatedAt: { type: string, format: date-time, nullable: true }
-        distanceMeters: { type: integer, minimum: 0, nullable: true, description: Distanza dal punto di origine della ricerca; la semantica (lineare o su percorso) deve essere dichiarata dal servizio. }
+        distanceMeters: { type: integer, minimum: 0, nullable: true, description: Distanza dal punto di origine della ricerca. }
+        distanceType: { type: string, enum: [straight_line, route], nullable: true, description: Distingue la distanza in linea d'aria dalla distanza su percorso. }
         comparisonStatus: { type: string, enum: [comparable, conditional, not_comparable, unknown] }
         exclusionReason: { type: string, nullable: true }
     StoreSummary:
@@ -168,6 +169,7 @@ components:
         latitude: { type: number, minimum: -90, maximum: 90 }
         longitude: { type: number, minimum: -180, maximum: 180 }
         distanceMeters: { type: integer, minimum: 0, nullable: true, description: Distanza dal punto di origine della ricerca. }
+        distanceType: { type: string, enum: [straight_line, route], nullable: true, description: Distingue la distanza in linea d'aria dalla distanza su percorso. }
         imageUrl: { type: string, format: uri, nullable: true, description: URL immagine o logo del punto vendita utilizzabile solo con diritti verificati; non è un URL di offerta. }
     SourceStatus:
       type: object
