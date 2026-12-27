@@ -166,3 +166,12 @@
 - Nessun dato dimostrativo è stato introdotto; il DB continua a contenere zero negozi e zero fonti.
 - Aggiunto MOB-007 al Testbook. GitHub Actions Mobile CI run 52184187664 è stata avviata sul commit e risulta in coda al momento della registrazione.
 - Prossimo step: acquisire esito CI, eseguire smoke test runtime e poi testare su dispositivo; integrare punti vendita reali soltanto dopo verifica fonte/coordinate e autorizzazioni.
+
+
+## 2026-12-27 — CI mobile verde e rifinitura API catalogo
+
+- Mobile CI run 52184187664 superata sul commit `949953a`: installazione dipendenze, TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze di produzione.
+- Il caso MOB-007 resta da eseguire su dispositivo: la CI verifica build JS e tipi, non il rendering effettivo della mappa o le interazioni native.
+- Rifinito il repository backend (commit `a961bf`): il dettaglio negozio restituisce l'operatore locale attivo coerentemente con nearby e usa il logo retailer come fallback solo se presente e autorizzato nel database.
+- Aggiunto test automatico (commit `48b87cc`) che verifica il fallback logo autorizzato sia su nearby sia su detail; CI backend run 52184291826 e deploy Render automatico sono in corso.
+- Aggiunto API-013 al Testbook; non segnare il caso come superato prima dell'esito CI.
