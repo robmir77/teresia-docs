@@ -1,0 +1,56 @@
+# Teresia — Valutazione provider mappe, geocoding e routing
+
+Data verifica: 27 dicembre 2026  
+Ambito: pilot Milano e hinterland, app commerciale in Italia (SEE).
+
+## Sintesi
+
+- **Rendering mappa nel prototipo:** mantenere per ora `react-native-maps` (Google Maps su Android, Apple Maps su iOS), senza introdurre una migrazione SDK mentre si completa il catalogo.
+- **Geocoding e routing:** Geoapify è il candidato prioritario per una prova tecnica controllata, non ancora un provider approvato per il pilot.
+- **Map tiles/vector map:** rinviare la decisione; valutare Geoapify Maps/MapLibre solo se si decide di migrare dal rendering nativo attuale.
+- **Nessun provider è ancora stato collegato, nessuna API key è stata creata e nessun dato è stato geocodificato o caricato nel catalogo.**
+
+## Requisiti non negoziabili
+
+1. Uso commerciale consentito per l'app.
+2. Coordinate e indirizzi ottenuti dal provider utilizzabili per l'anagrafica persistente dei negozi, con diritti chiari di conservazione e visualizzazione agli utenti.
+3. Possibilità di mostrare percorso e distanza senza vincoli incompatibili con la mappa scelta.
+4. Copertura e accuratezza adeguate a indirizzi di punti vendita in Italia, in particolare Milano e hinterland.
+5. Attribution visibile, limiti d'uso, rate limit, SLA, costi e trattamento dati documentati.
+6. Nessun geocoding massivo su servizi pubblici OSM senza autorizzazione e capacità adeguate.
+
+## Confronto
+
+| Provider / servizio | Evidenze pubbliche rilevanti | Valutazione per Teresia |
+|---|---|---|
+| **Geoapify** | Il provider dichiara che i risultati possono essere memorizzati e redistribuiti secondo i propri termini e che si può mantenere un database indirizzi riutilizzabile. Il piano Free consente uso commerciale in produzione entro quota/limiti, con attribution; 3.000 crediti/giorno, fino a 5 req/s. Il piano API 10 pubblicato è $59/mese per 10.000 crediti/giorno. I piani a pagamento includono SLA standard dichiarato 99,5%. | **Candidato prioritario per geocoding e routing.** Da verificare qualità/precisione reale a Milano, regole puntuali di licenza, attribution, consumo crediti, copertura e condizioni del piano prima dell'uso su catalogo reale. |
+| Google Maps Platform | Le quote gratuite dipendono dallo SKU: Maps SDK mobile è indicato come senza costo; Geocoding Essentials e Routes Compute Essentials hanno ciascuno 10.000 eventi gratuiti/mese nel listino globale. Per account SEE, i termini specifici limitano l'uso dei contenuti Geocoding/Places/Routes con mappe; coordinate da Geocoding possono essere conservate temporaneamente per 30 giorni e, in alcuni casi, indefinitamente solo per la funzionalità diretta dell'utente che ha originato la richiesta e con isolamento per utente. Per percorsi terzi mostrati su Google Map è richiesta attribution esplicita del provider. | **Non usare come fonte del catalogo persistente condiviso** senza una revisione legale/contrattuale specifica. Il rendering SDK già presente può restare nel prototipo; non assumere che le API Google siano intercambiabili con provider terzi. |
+| Mapbox | Maps SDK mobile: fino a 25.000 MAU gratuiti; Directions API: fino a 100.000 richieste gratuite/mese. Temporary Geocoding: fino a 100.000 richieste gratuite ma risultati non memorizzabili. Permanent Geocoding: $5/1.000 richieste, senza free tier; i risultati sono dichiarati per uso personale/business proprio e non distribuibili o sublicenziabili. | Buono per SDK/routing se si usa lo stack Mapbox; **meno adatto al catalogo condiviso persistente** per le condizioni del Permanent Geocoding. |
+| OpenStreetMap Foundation — tile pubblici | I tile pubblici sono best-effort, senza SLA; attribution obbligatoria, identificazione app/User-Agent, cache secondo header o almeno 7 giorni; vietati bulk download, prefetch e archivi offline. | Non usare `tile.openstreetmap.org` come infrastruttura commerciale di Teresia. OSM resta una fonte dati aperta, da usare tramite provider adeguato o infrastruttura propria. |
+| Nominatim pubblico | Massimo assoluto 1 richiesta/secondo; richieste utente moderate ammesse, geocoding periodico/bulk fortemente scoraggiato; attribution OSM/ODbL e possibilità di dover cambiare servizio. | Non adatto alla geocodifica massiva del catalogo. Non inviare batch automatici al servizio pubblico. |
+| MapTiler | Piano Free dichiarato per test, PoC, uso personale/non commerciale; Flex pubblicato a $30/mese. | Alternativa per tile/map display commerciale a pagamento; non prioritaria finché il prototipo usa mappe native. |
+
+## Direzione proposta
+
+1. Tenere il rendering mappa attuale durante il pilot tecnico.
+2. Preparare una prova Geoapify con un piccolo campione di indirizzi di negozi raccolti da fonti autorizzate o inseriti manualmente; non caricare dati retail presi da fonti non qualificate.
+3. Misurare: successo geocoding, precisione del pin rispetto all'ingresso/area negozio, qualità del match, latenza, crediti per richiesta, route distance/time e attribution.
+4. Verificare che i termini vigenti consentano effettivamente a Teresia di conservare e mostrare coordinate e dati risultanti nel proprio catalogo multiutente; ottenere conferma scritta se necessario.
+5. Se la prova è positiva, proporre ADR di adozione e configurare chiave server-side in Render; non inserire chiavi nel repository o nel bundle mobile.
+6. Valutare MapLibre/Geoapify Maps separatamente solo quando i requisiti di stile, attribution o costi lo giustificano.
+
+## Fonti ufficiali consultate
+
+- Geoapify pricing: https://www.geoapify.com/pricing/
+- Geoapify platform e dichiarazioni su storage/riuso: https://www.geoapify.com/
+- Geoapify geocoding API: https://apidocs.geoapify.com/docs/geocoding/
+- Google Maps Platform global pricing: https://developers.google.com/maps/billing-and-pricing/pricing
+- Google Maps Platform EEA Service Specific Terms: https://cloud.google.com/terms/maps-platform/eea/maps-service-terms
+- Mapbox pricing: https://www.mapbox.com/pricing
+- Mapbox temporary vs permanent geocoding: https://docs.mapbox.com/help/dive-deeper/understand-temporary-vs-permanent-geocoding/
+- OSM tile usage policy: https://operations.osmfoundation.org/policies/tiles/
+- Nominatim usage policy: https://operations.osmfoundation.org/policies/nominatim/
+
+## Limiti della valutazione
+
+Questa è una ricognizione tecnica/commerciale basata su pagine pubbliche, non un parere legale né una conferma contrattuale. Quote e prezzi possono cambiare. Prima di produzione occorre rileggere i termini applicabili al contratto/account effettivo, verificare la copertura sul campo e documentare la base giuridica e i diritti sui dati del catalogo.
