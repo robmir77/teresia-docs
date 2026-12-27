@@ -22,7 +22,7 @@
 | Requisiti prodotto e API | PRD, flussi, dizionario dati e OpenAPI catalogo estesa; validazione tooling e allineamento implementazione ancora necessari | In corso |
 | Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
 | UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
-| Backend Quarkus | Catalogo PostGIS, migrazione Flyway e repository aggiunti; API esistente collegata al catalogo; CI ha rilevato un endpoint duplicato, corretto su main; nuova verifica pendente | In corso |
+| Backend Quarkus | Catalogo PostGIS, migrazione Flyway e repository aggiunti; API esistente collegata al catalogo; CI backend run 52181870792 superata dopo correzione endpoint duplicato; un test aggiuntivo per filtro insegna è in attesa di CI | In corso |
 | Mobile Expo | Scaffold Expo SDK 58 su main; mappa, ricerca, posizione e chiamata API implementate; build non ancora eseguita | In corso |
 | CI/CD e ambienti | Backend Maven verify superato; mobile TypeScript, Expo Doctor, export Android e audit dipendenze superati su main; build nativa e deploy non ancora eseguiti | In corso |
 | Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
