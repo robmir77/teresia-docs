@@ -95,6 +95,9 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Verificata la Mobile CI run **52186039976**: job `verify` completato con esito `success`; TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze produzione superati.
 - Aggiunto `ChoiceChip` in `src/components/ui.tsx`: chip di selezione riutilizzabile con stato selezionato e semantica accessibile.
 - La schermata principale usa ora il componente condiviso per l'ordinamento Prezzo/Distanza.
-- Commit successivi: `e345eb9` (componente) e `db476f1` (integrazione App.tsx). La CI specifica di questi due commit non è ancora stata acquisita; non vengono conteggiati come verificati.
-- Avanzamento visuale confermato al **50%**; progetto complessivo **35%**. Nessun incremento percentuale finché la tranche corrente non supera CI e revisione UI.
+- Commit successivi: `e345eb9` (componente) e `db476f1` (integrazione App.tsx). La CI run **52186654519** superata sui commit della tranche; revisione UI e touch su device ancora aperta.
+- Avanzamento visuale aggiornato al **55%** dopo l'integrazione dei chip condivisi e CI verde; progetto complessivo **35%**. Nessun incremento percentuale finché la tranche corrente non supera CI e revisione UI.
 - Prossimo: completare componenti per schede negozio/risultato e stati loading/error/empty, poi controlli di accessibilità e asset tecnici launcher/splash.
+
+
+- Verifica conclusiva tranche ChoiceChip: Mobile CI run **52186654519** completata con esito `success`; TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze produzione superati.
