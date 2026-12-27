@@ -11,7 +11,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | In corso |
 | TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | In corso |
 | TER-02 | Specifiche di dominio e UX | Flusso map-first ricerca prodotto → mappa prezzi → scheda negozio/dettaglio, wireframe, modello dati e regole di confronto live | In corso |
-| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, database metadati, API contract, osservabilità | Da avviare |
+| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, database metadati, API contract, osservabilità | In corso |
 | TER-04 | Verticale punti vendita | Ricerca località, geocoding, punti vendita vicini e dettaglio | Da avviare |
 | TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri; nessun catalogo locale di offerte | Da avviare |
 | TER-06 | Preferiti e personalizzazione | Account se necessario, preferiti, impostazioni e privacy; riferimenti alle offerte senza snapshot | Da avviare |
