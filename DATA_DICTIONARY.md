@@ -9,7 +9,7 @@
 | Entità | Scopo | Campi concettuali | Note |
 |---|---|---|---|
 | Retailer | Insegna/operatore commerciale | id, name, brandName, status, website | Distinguere brand commerciale e società/operatore quando necessario. |
-| Store | Punto vendita fisico | id, retailerId, name, address, municipality, postalCode, latitude, longitude, status, sourceRef | Coordinate e indirizzo devono avere provenienza e qualità note. |
+| Store | Punto vendita fisico | id, retailerId, name, address, municipality, postalCode, latitude, longitude, imageUrl?, imageRightsReference?, status, sourceRef | Coordinate e indirizzo devono avere provenienza e qualità note. imageUrl è solo un riferimento remoto, facoltativo; conservarlo/usarlo solo con diritti su logo/foto verificati e registrare il riferimento autorizzativo. L'immagine non è copiata nel database né nel dispositivo come archivio persistente. |
 | DataSource | Fonte autorizzata | id, name, owner, accessMode, termsReference, rightsStatus, enabled, rateLimitProfile | Nessuna fonte abilitata finché diritti e modalità non sono verificati. |
 | SourceCoverage | Copertura dichiarata/validata | id, dataSourceId, retailerId, geographicScope, storeRefs, verifiedAt, coverageNotes | Memorizza metadati di copertura, non contenuti di offerte. |
 | SourceAdapterConfig | Configurazione tecnica | id, dataSourceId, base configuration reference, timeout, limits, secret reference, enabled | Segreti solo in secret manager/env; mai in chiaro nel DB o log. |
@@ -25,7 +25,7 @@
 | ProductQuery | queryText, selectedProductRef, brand, category, package/variant, location, radius, sort, filters | La query vive nella richiesta; non viene archiviata come offerta. |
 | ProductMatch | externalProductRef, name, brand, variant, quantity, unit, matchConfidence | Il riferimento esterno può essere opaco; non assumere equivalenza in base al solo nome. |
 | OfferResult | sourceId, externalOfferId, productMatch, promotionalPrice, regularPrice, currency, validFrom, validTo, conditions, applicability, checkedAt, sourceUpdatedAt, sourceUrl | Solo in memoria e nella risposta HTTP. |
-| StoreOfferResult | storeRef, retailer, storeName, address, latitude, longitude, distanceMeters, offerResult, comparability | Il marker mappa si basa su questo DTO. |
+| StoreOfferResult | storeRef, retailer, storeName, address, latitude, longitude, distanceMeters, imageUrl?, offerResult, comparability | Il marker mappa si basa su questo DTO. distanceMeters è riferita alle coordinate d'origine della ricerca; se è una distanza lineare va etichettata come tale. imageUrl è facoltativo e soggetto a diritti verificati. |
 | PriceComparison | comparisonGroup, unitPrice, unit, rank, comparisonStatus, exclusionReason | Rank solo tra prodotti/formati e condizioni comparabili. |
 | SourceQueryStatus | sourceId, status, checkedAt, latencyMs, resultCount, errorCode, coverageNote | Stato fonte e completezza visibili al client; niente payload d'errore sensibile. |
 | LiveMapResponse | requestId, checkedAt, querySummary, searchArea, sort, results, sourceStatuses, completeness | Una risposta per richiesta; nessuno snapshot persistente. |
