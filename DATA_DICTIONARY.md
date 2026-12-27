@@ -8,8 +8,8 @@
 
 | Entità | Scopo | Campi concettuali | Note |
 |---|---|---|---|
-| Retailer | Insegna/operatore commerciale | id, name, brandName, status, website | Distinguere brand commerciale e società/operatore quando necessario. |
-| Store | Punto vendita fisico | id, retailerId, name, address, municipality, postalCode, latitude, longitude, imageUrl?, imageRightsReference?, status, sourceRef | Coordinate e indirizzo devono avere provenienza e qualità note. imageUrl è solo un riferimento remoto, facoltativo; conservarlo/usarlo solo con diritti su logo/foto verificati e registrare il riferimento autorizzativo. L'immagine non è copiata nel database né nel dispositivo come archivio persistente. |
+| Retailer | Insegna commerciale | id, name, brandName, website, logoUrl?, logoRightsReference?, status | Identità dell'insegna separata dalla società/operatore che gestisce il singolo negozio. Logo solo con diritti verificati. |
+| Store | Punto vendita fisico | id, retailerId, operatorName?, name, addressLine, postalCode, municipality, province, region, countryCode, latitude, longitude, locationSourceId, locationVerifiedAt, coordinateAccuracyMeters?, imageUrl?, imageRightsReference?, status, sourceRef, createdAt, updatedAt | Un record per sede fisica; indirizzo e coordinate devono avere provenienza e verifica. `sourceRef` è un riferimento esterno stabile se disponibile. Immagini/loghi solo con diritti verificati e URL remoto, mai copiati in archivio. |
 | DataSource | Fonte autorizzata | id, name, owner, accessMode, termsReference, rightsStatus, enabled, rateLimitProfile | Nessuna fonte abilitata finché diritti e modalità non sono verificati. |
 | SourceCoverage | Copertura dichiarata/validata | id, dataSourceId, retailerId, geographicScope, storeRefs, verifiedAt, coverageNotes | Memorizza metadati di copertura, non contenuti di offerte. |
 | SourceAdapterConfig | Configurazione tecnica | id, dataSourceId, base configuration reference, timeout, limits, secret reference, enabled | Segreti solo in secret manager/env; mai in chiaro nel DB o log. |
@@ -17,6 +17,15 @@
 | UserPreference | Preferenze utente | id, userId, radius, preferredSort, locationMode | Non salvare coordinate precise senza necessità e consenso. |
 | UserFavorite | Preferiti | id, userId, storeId o stable product/source reference | Non copiare prezzi, payload o snapshot di offerte. |
 | SourceHealthEvent | Telemetria tecnica minimizzata | id, sourceId, checkedAt, latencyMs, statusCodeClass, outcome | No payload commerciale completo, query personale o segreti. |
+
+## Regole catalogo punti vendita
+
+- `Retailer` rappresenta l'insegna; `operatorName` sullo Store identifica il gestore/operatore locale quando diverso o noto.
+- Un negozio ha coordinate WGS84 (`latitude`, `longitude`) e un riferimento alla fonte della geolocalizzazione; `locationVerifiedAt` indica quando sono state verificate.
+- L'accuratezza delle coordinate, se nota, è espressa in metri. Non confondere coordinate derivate da geocoding approssimativo con coordinate verificate dal gestore.
+- `status` distingue almeno `ACTIVE`, `TEMPORARILY_CLOSED`, `PERMANENTLY_CLOSED`, `PENDING_VERIFICATION`.
+- L'identità esterna è unica solo nel contesto della fonte (`sourceId + sourceRef`); non deduplicare negozi solo per nome.
+- Il catalogo non viene popolato con seed inventati. Ogni import deve conservare provenienza, data di verifica e diritti d'uso.
 
 ## Modelli transitori — mai persistiti
 
