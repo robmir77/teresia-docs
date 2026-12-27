@@ -68,6 +68,24 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ApiError' }
+  /stores/{storeId}:
+    get:
+      tags: [Stores]
+      operationId: getStoreById
+      summary: Restituisce il dettaglio anagrafico di un punto vendita
+      parameters:
+        - { name: storeId, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Dettaglio del punto vendita
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StoreDetail' }
+        '404':
+          description: Punto vendita non trovato
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApiError' }
   /stores/nearby:
     get:
       tags: [Stores]
@@ -77,6 +95,13 @@ paths:
         - { name: lat, in: query, required: true, schema: { type: number, minimum: -90, maximum: 90 } }
         - { name: lon, in: query, required: true, schema: { type: number, minimum: -180, maximum: 180 } }
         - { name: radiusKm, in: query, required: false, schema: { type: number, minimum: 0.5, maximum: 50, default: 5 } }
+        - name: retailer
+          in: query
+          required: false
+          schema: { type: array, items: { type: string }, maxItems: 20 }
+          style: form
+          explode: true
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
       responses:
         '200':
           description: Punti vendita conosciuti nell'area
@@ -159,18 +184,34 @@ components:
         exclusionReason: { type: string, nullable: true }
     StoreSummary:
       type: object
-      required: [id, retailerName, name, address, latitude, longitude]
+      required: [id, retailerId, retailerName, name, address, municipality, postalCode, countryCode, latitude, longitude, locationVerifiedAt]
       properties:
-        id: { type: string }
+        id: { type: string, format: uuid }
+        retailerId: { type: string, format: uuid }
         retailerName: { type: string }
+        operatorName: { type: string, nullable: true, description: Operatore locale del punto vendita, se noto e distinto dall'insegna. }
         name: { type: string }
         address: { type: string }
-        municipality: { type: string, nullable: true }
+        municipality: { type: string }
+        postalCode: { type: string, nullable: true }
+        province: { type: string, nullable: true }
+        region: { type: string, nullable: true }
+        countryCode: { type: string, minLength: 2, maxLength: 2, example: IT }
         latitude: { type: number, minimum: -90, maximum: 90 }
         longitude: { type: number, minimum: -180, maximum: 180 }
+        locationVerifiedAt: { type: string, format: date-time }
+        coordinateAccuracyMeters: { type: number, minimum: 0, nullable: true }
         distanceMeters: { type: integer, minimum: 0, nullable: true, description: Distanza dal punto di origine della ricerca. }
         distanceType: { type: string, enum: [straight_line, route], nullable: true, description: Distingue la distanza in linea d'aria dalla distanza su percorso. }
         imageUrl: { type: string, format: uri, nullable: true, description: URL immagine o logo del punto vendita utilizzabile solo con diritti verificati; non è un URL di offerta. }
+    StoreDetail:
+      allOf:
+        - $ref: '#/components/schemas/StoreSummary'
+        - type: object
+          properties:
+            phone: { type: string, nullable: true }
+            website: { type: string, format: uri, nullable: true }
+            openingHours: { type: object, nullable: true, description: Orari strutturati solo se provenienti da fonte verificata. }
     SourceStatus:
       type: object
       required: [sourceId, name, status]
