@@ -185,3 +185,12 @@
 - Pubblicata `MAP_PROVIDER_EVALUATION.md` e proposta ADR-013. Geoapify è il candidato prioritario per prova tecnica di geocoding/routing perché dichiara uso commerciale nel piano Free entro quota e possibilità di memorizzare/riutilizzare risultati secondo i propri termini. Nessun provider è approvato per produzione.
 - I termini Google Maps SEE e le policy OSM pubbliche sono stati esaminati: i limiti di caching/uso con mappe rendono necessario non assumere che Google Geocoding/Routes o i servizi pubblici OSM siano idonei al catalogo condiviso persistente.
 - Prossimo step: completare deploy automatico del backend aggiornato, poi smoke test runtime e prova Geoapify solo su indirizzi autorizzati/verificati.
+
+
+## 2026-12-27 — Deploy backend aggiornato
+
+- Backend CI run 52184291826 superata sul commit `48b87cc`.
+- Deploy Render `dep-dcopeeeu5ums73802u4g` completato con stato LIVE.
+- I log del nuovo runtime confermano connessione a PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato in profilo prod.
+- Health check configurato su `/q/health`; il servizio risulta LIVE su Render.
+- OPS-004 aggiornato; OPS-007 resta da eseguire per il collaudo diretto degli endpoint.
