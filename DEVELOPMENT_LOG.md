@@ -124,3 +124,5 @@
 - Aggiunti test di integrazione per ricerca vicina, dettaglio e coordinate non valide; CI configurata con servizio PostgreSQL/PostGIS.
 - Commit backend della tranche: migration `5d509b0`, DTO/repository/resource `c87dcaa`–`fe6ca71`, test `3305ed6`; workflow CI run 52181583931 in coda al momento dell'aggiornamento.
 - Nessun dato reale o seed demo inserito. Nessun endpoint di scrittura pubblico aggiunto. Import catalogo e verifica fonti/coordinate restano il passo successivo.
+
+- Prima CI del catalogo ha rilevato la duplicazione della route `/api/v1/stores/nearby` perché esisteva già `it.teresia.api.StoresResource`; integrata la nuova logica nella risorsa esistente e rimossa la risorsa duplicata. La correzione è su main; esito CI del commit correttivo ancora da acquisire.
