@@ -94,3 +94,13 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Integrità: retailer/insegna, operatore legale e store fisico sono concetti distinti. Un negozio non è pubblicabile come verificato senza indirizzo e coordinate con provenienza; immagini/loghi richiedono un riferimento ai diritti. Nessun seed dimostrativo o coordinate inventate.
 - Conseguenze: migrazioni versionate; query ST_DWithin e ordinamento per distanza; import catalogo solo da fonti lecite/accordi o inserimento manuale verificato. Le offerte rimangono transitorie secondo ADR-008.
 - Alternative: database relazionale senza estensione geografica (calcolo applicativo), scartato come soluzione primaria per il catalogo; motore geospaziale separato, non necessario per l'MVP.
+
+
+## ADR-013 — Valutazione separata di mappe, geocoding e routing
+
+- Stato: Proposta — non approvata per produzione
+- Contesto: Teresia deve visualizzare una mappa, geocodificare gli indirizzi dei negozi in un catalogo condiviso persistente e, in seguito, mostrare distanze/percorsi stradali. I termini dei provider possono limitare conservazione, redistribuzione e uso dei risultati su mappe di terzi; l'app opera nel SEE.
+- Decisione proposta: mantenere `react-native-maps` per il prototipo e sottoporre Geoapify a una prova tecnica controllata come candidato prioritario per geocoding e routing. Non utilizzare il Nominatim pubblico o i tile OSM pubblici per geocoding/tiles massivo o produzione commerciale. Non usare Google Geocoding/Routes come fonte del catalogo persistente condiviso senza una revisione legale dei termini SEE.
+- Conseguenze: prima di approvare il provider occorre testare copertura e precisione su un campione di indirizzi autorizzati, verificare la licenza effettiva di memorizzazione/visualizzazione, attribution, rate limit, SLA, costi e segreti server-side. Nessuna API key o dato geocodificato viene aggiunto in questa fase.
+- Alternative considerate: Google Maps Platform (forte integrazione SDK ma restrizioni SEE su uso/caching dei contenuti geocoding/routing); Mapbox (buone quote Maps/Directions, ma Permanent Geocoding senza free tier e con limiti di redistribuzione); MapTiler (tile provider commerciale, ma richiede piano Flex per uso commerciale secondo pricing pubblicato).
+- Evidenze: `MAP_PROVIDER_EVALUATION.md` con fonti ufficiali e limiti della ricognizione.
