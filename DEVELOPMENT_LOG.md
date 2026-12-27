@@ -243,3 +243,6 @@
 - Integrato in `App.tsx` per i selettori Prezzo e Distanza.
 - Commit: `e345eb9191b42f933fff6ce8a46004a461aab6b0` e `db476f1e4d69b91ca7ff748e9688a3a31d6e6270`.
 - La CI dei nuovi commit è in attesa di verifica; nessun test su dispositivo è stato dichiarato superato.
+
+
+- Mobile CI run `52186654519` completata con esito `success` sui commit della tranche ChoiceChip: TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze produzione superati. Test visivi e touch su dispositivo restano aperti.
