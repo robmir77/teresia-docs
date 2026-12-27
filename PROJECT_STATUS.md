@@ -23,7 +23,7 @@
 | UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
 | Backend Quarkus | Scaffold Quarkus 3.40 LTS su main; API fail-closed e test iniziali scritti; build non ancora eseguita | In corso |
 | Mobile Expo | Scaffold Expo SDK 58 su main; mappa, ricerca, posizione e chiamata API implementate; build non ancora eseguita | In corso |
-| CI/CD e ambienti | Non avviati | 0% |
+| CI/CD e ambienti | Workflow GitHub Actions creati; backend CI verde, mobile CI in correzione per configurazione cache npm | In corso |
 | Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
 
 ## Fatti verificati
@@ -41,6 +41,7 @@
 - Pubblicato openapi/teresia-v1.yaml con contratto preliminare per ricerca live su mappa e punti vendita vicini; non ancora validato con tooling OpenAPI.
 - Creato lo scaffold backend Quarkus 3.40 LTS con endpoint fail-closed, health extension, test API e CI su main.
 - Creato lo scaffold mobile Expo SDK 58 con mappa, ricerca prodotto, richiesta posizione su azione utente, marker prezzo da API e CI su main. Nessun prezzo demo o cache locale.
+- Backend CI completata con esito success: compilazione e test automatici superati (run 52179537529). La prima esecuzione mobile si è fermata prima dell'installazione dipendenze per cache npm senza lockfile; workflow corretto su main, nuova esecuzione da verificare.
 
 ## Rischi e blocchi
 
