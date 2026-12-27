@@ -15,8 +15,8 @@ La mappa prezzi è la schermata principale. L'utente parte dalla ricerca di un p
 2. **Ricerca** — l'utente inserisce un prodotto generico, marca o variante. Suggerimenti e disambiguazione consentono di scegliere formato, quantità e variante; non fondere prodotti non equivalenti.
 3. **Area** — usare la posizione autorizzata oppure una località inserita manualmente. Applicare raggio selezionabile e mostrare chiaramente l'area coperta.
 4. **Interrogazione live** — il client invia query e area al backend. Il backend interroga in parallelo solo adapter autorizzati e restituisce risultati normalizzati transitori.
-5. **Mappa** — mostrare marker dei punti vendita con prezzo confrontabile. Evidenziare il miglior prezzo verificato, senza suggerire che sia il più conveniente in assoluto se le fonti o la copertura sono parziali.
-6. **Confronto** — ordinare per prezzo unitario comparabile, prezzo confezione o distanza. Rendere esplicito il criterio attivo. Filtrare per insegna e raggio.
+5. **Mappa** — mostrare marker dei punti vendita con prezzo confrontabile. Calcolare la distanza rispetto alla posizione GPS autorizzata; se il GPS non è disponibile, usare il centro dell'area selezionata e dichiararlo chiaramente. Evidenziare il miglior prezzo verificato, senza suggerire che sia il più conveniente in assoluto se le fonti o la copertura sono parziali.
+6. **Confronto** — ordinare per prezzo unitario comparabile, prezzo confezione o distanza. La lista sincronizzata mostra prezzo, distanza e miniatura del punto vendita; il logo/immagine è caricato solo da URL autorizzati, con fallback grafico se assente. Rendere esplicito il criterio attivo. Filtrare per insegna e raggio.
 7. **Scheda negozio** — selezionando un marker, mostrare insegna, indirizzo, distanza, prezzo, prodotto/formato, condizioni, validità, fonte e ora di verifica.
 8. **Dettaglio** — mostrare tutte le informazioni disponibili e un collegamento alla fonte originale, se consentito.
 9. **Navigazione** — aprire l'app cartografica scelta dall'utente o le indicazioni stradali disponibili sul dispositivo.
@@ -45,7 +45,7 @@ La mappa prezzi è la schermata principale. L'utente parte dalla ricerca di un p
 6. Scheda sintetica del negozio selezionato.
 7. Accesso a dettaglio e navigazione.
 
-La lista risultati è una vista alternativa sincronizzata con la mappa, non la schermata iniziale.
+La lista risultati è una vista alternativa sincronizzata con la mappa, non la schermata iniziale. Ogni riga presenta miniatura/logo del supermercato, insegna, indirizzo, distanza e prezzo; se l'immagine manca o non è autorizzata si usa un avatar neutro con iniziale.
 
 ## Regole di presentazione dei prezzi
 
@@ -53,7 +53,7 @@ La lista risultati è una vista alternativa sincronizzata con la mappa, non la s
 - Mostrare il prezzo unitario normalizzato solo se quantità e unità sono interpretabili.
 - Separare prezzo standard, prezzo promozionale e prezzo riservato ai titolari di carta/coupon.
 - Il prezzo più basso va evidenziato solo tra prodotti equivalenti e condizioni confrontabili.
-- Mostrare distanza e tempo di percorrenza solo se calcolati da un provider disponibile; non stimarli arbitrariamente.
+- Mostrare la distanza lineare come tale quando calcolata dalle coordinate (Haversine); non chiamarla distanza stradale. Mostrare distanza su percorso e tempo di percorrenza solo se calcolati da un provider routing disponibile; non stimarli arbitrariamente.
 - Visualizzare fonte e timestamp di verifica; distinguere il timestamp Teresia dalla validità/aggiornamento dichiarati dalla fonte.
 
 ## Ambito non incluso nel primo flusso
