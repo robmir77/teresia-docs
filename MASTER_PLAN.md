@@ -53,7 +53,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 
 1. Eseguire smoke test HTTP runtime su `/q/health`, `/api/v1/stores/nearby` e `/api/v1/stores/{storeId}`; verificare risposte 200/400/404 e registrare gli esiti nel Testbook. Il catalogo è ancora vuoto: una nearby valida deve restituire `items: []`.
 2. Flusso mobile di consultazione dei punti vendita vicini implementato su main (commit 949953a): completare CI, test su device e smoke test HTTP; mantenere chiara la distinzione tra distanza lineare e percorso stradale.
-3. Qualificare provider cartografico, geocoding e routing, separando i tre servizi e confrontando costi, termini, copertura e limiti.
+3. Provider shortlist documentata in MAP_PROVIDER_EVALUATION.md: Geoapify candidato prioritario per prova controllata di geocoding/routing; mantenere il rendering mappa attuale. Validare licenza, attribution, copertura Milano, accuratezza, quote e costi prima di adottarlo.
 4. Completare la matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione per il pilot Milano e hinterland; G1 resta bloccante per le offerte live.
 5. Configurare backup/retention, limiti di spesa e monitoraggio; completare il gate operativo prima del pilot.
 
