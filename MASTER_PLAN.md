@@ -88,3 +88,13 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Accessibilità di base aggiunta ai pulsanti (ruolo, etichetta, stato disabled/busy).
 - CI per i commit `3066f81` e `2c6e186` avviata/queued al momento dell'aggiornamento; non conteggiata come superata.
 - Avanzamento visuale aggiornato al **50%**: token, specifica e primi componenti condivisi presenti; refactoring completo, device test e asset finali ancora aperti.
+
+
+### Tranche UI condivisa — verifica CI e controlli di ordinamento (28 dicembre 2026)
+
+- Verificata la Mobile CI run **52186039976**: job `verify` completato con esito `success`; TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze produzione superati.
+- Aggiunto `ChoiceChip` in `src/components/ui.tsx`: chip di selezione riutilizzabile con stato selezionato e semantica accessibile.
+- La schermata principale usa ora il componente condiviso per l'ordinamento Prezzo/Distanza.
+- Commit successivi: `e345eb9` (componente) e `db476f1` (integrazione App.tsx). La CI specifica di questi due commit non è ancora stata acquisita; non vengono conteggiati come verificati.
+- Avanzamento visuale confermato al **50%**; progetto complessivo **35%**. Nessun incremento percentuale finché la tranche corrente non supera CI e revisione UI.
+- Prossimo: completare componenti per schede negozio/risultato e stati loading/error/empty, poi controlli di accessibilità e asset tecnici launcher/splash.
