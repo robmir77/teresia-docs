@@ -2,23 +2,25 @@
 
 ## Metodo
 
-Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordinando backend e mobile. CI automatica durante il lavoro; test manuali e su dispositivo consolidati nella campagna finale. Il Testbook viene aggiornato progressivamente. Nessuna percentuale viene aumentata senza evidenze.
+Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordinando backend e mobile. CI automatica durante il lavoro; test manuali e su dispositivo consolidati nella campagna finale. Il Testbook viene aggiornato progressivamente. Le percentuali sono stime di completamento dei deliverable della fase, basate su evidenze verificabili: documenti approvati, codice su main, CI, deploy e test registrati. Una fase non è completa finché non sono superati i suoi gate; le percentuali vengono riviste a ogni tranche.
 
 ## Fasi
 
-| ID | Fase | Contenuto | Stato |
-|---|---|---|---|
-| TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | In corso |
-| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | In corso |
-| TER-02 | Specifiche di dominio e UX | Flusso map-first ricerca prodotto → mappa prezzi → scheda negozio/dettaglio, wireframe, modello dati e regole di confronto live | In corso |
-| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, PostgreSQL/PostGIS, API catalogo e osservabilità | In corso — Render LIVE, connessione Neon e Flyway V1 verificate; backup/retention e osservabilità da completare |
-| TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | In corso |
-| TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri; nessun catalogo locale di offerte | Da avviare |
-| TER-06 | Preferiti e personalizzazione | Account se necessario, preferiti, impostazioni e privacy; riferimenti alle offerte senza snapshot | Da avviare |
-| TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione tecnica | Da avviare |
-| TER-08 | Comparatore prezzi | Confronto live sulla mappa per prodotto equivalente, prezzo unitario, distanza e condizioni | Parte integrante MVP |
-| TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | Da avviare |
-| TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | Da avviare |
+| ID | Fase | Contenuto | Avanzamento | Stato / evidenza sintetica |
+|---|---|---|---:|---|
+| TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | **100%** | Completata: baseline e documenti canonici pubblicati su main |
+| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | **20%** | Dieci piste mappate; nessun feed, licenza o diritto d'interrogazione live ancora qualificato; G1 bloccante |
+| TER-02 | Specifiche di dominio e UX | Flusso map-first, modello dati, API e regole confronto live | **75%** | Flussi UX, dizionario dati e OpenAPI preliminare pubblicati; allineamento completo e validazione tooling ancora aperti |
+| TER-03 | Fondazioni tecniche | Expo/Quarkus, CI, PostgreSQL/PostGIS, API catalogo, runtime e osservabilità | **85%** | CI backend/mobile verde, Neon/PostGIS operativo, Render LIVE e Flyway V1 verificata; backup, monitoraggio e smoke test HTTP da completare |
+| TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **50%** | Schema/API PostGIS e test CI superati; consultazione mobile implementata e CI verde; catalogo vuoto, fonti/coordinate e test device ancora aperti |
+| TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri | **0%** | Non avviata: dipende dal gate G1 e dai diritti sulle fonti |
+| TER-06 | Preferiti e personalizzazione | Preferiti, impostazioni e privacy; eventuale account Fase 2 | **0%** | Non avviata; registrazione esclusa dalla Fase 1 |
+| TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione | **0%** | Non avviata |
+| TER-08 | Comparatore prezzi | Confronto live sulla mappa per prodotto equivalente, prezzo unitario, distanza e condizioni | **5%** | Solo fondazioni UX/map-first; comparazione reale subordinata a TER-05/G1 |
+| TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | **20%** | CI e test automatici iniziali verdi; campagna E2E, sicurezza e device non eseguita |
+| TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | **0%** | Non avviata; nessun rilascio pilot autorizzato |
+
+**Avanzamento complessivo indicativo: 35%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
 
 ## Gate di avanzamento
 
@@ -41,6 +43,8 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 - Le percentuali saranno calcolate per deliverable verificati, non per codice scritto.
 
 ## Tranche attiva — TER-03 / TER-04
+
+**Avanzamento tranche: TER-03 85% · TER-04 50%.**
 
 1. Formalizzare PostgreSQL + PostGIS come motore dati geografico; Neon selezionato e istanza dedicata creata.
 2. Definire schema relazionale retailer/store, provenienza coordinate, verifica indirizzo e diritti immagine.
