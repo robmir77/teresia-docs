@@ -50,3 +50,13 @@
 - La schermata principale parte dalla ricerca prodotto; i marker mostrano i prezzi disponibili per punto vendita e consentono confronto per convenienza/distanza, apertura della scheda negozio e dettaglio offerta.
 - Aggiunti FND-011 e FND-012 al PRD, endpoint candidato per risultati mappa e casi MOB-003, API-003 ed E2E-002 al Testbook.
 - Aggiornati architettura, Master Plan e stato progetto. La decisione è documentale: nessuna UX o API è ancora implementata.
+
+
+## 2026-12-27 — Avvio definizione del verticale map-first
+
+- Creati UX_FLOWS.md e DATA_DICTIONARY.md su main.
+- Formalizzati flusso primario ricerca prodotto → interrogazione live → mappa prezzi → scheda negozio → navigazione, inclusi stati parziali, errori, posizione manuale e condizioni promozionali.
+- Formalizzata la separazione tra anagrafiche/configurazioni persistenti e DTO commerciali transitori; esclusi esplicitamente snapshot, tabelle offerte e cache persistente.
+- Aggiornati Master Plan, Project Status, Testbook e Decision Log (ADR-010).
+- La specifica concettuale può avanzare in parallelo alla qualificazione delle fonti; G1 resta bloccante per le interrogazioni commerciali reali.
+- Prossimo step: definire OpenAPI preliminare e selezionare provider cartografico/geocoding e database metadati; quindi bootstrap Quarkus/Expo e CI su main.
