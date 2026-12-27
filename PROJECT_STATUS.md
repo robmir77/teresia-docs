@@ -13,19 +13,20 @@
 
 ## Stato generale
 
-<!-- Percentuali volutamente non assegnate: non esistono ancora deliverable implementati e verificati. -->
+Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e allineate a MASTER_PLAN.md. Sono stime di completamento, non metriche di utilizzo o copertura commerciale.
 
 | Area | Stato | Avanzamento |
 |---|---|---:|
-| Repository GitHub | Tre repository su main; documentazione canonica e primi scaffold applicativi pubblicati | 100% |
-| Documentazione baseline | Prima stesura pubblicata; aggiornata la decisione sulle offerte live | In corso |
-| Requisiti prodotto e API | PRD, flussi, dizionario dati e OpenAPI catalogo estesa; validazione tooling e allineamento implementazione ancora necessari | In corso |
-| Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
-| UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
-| Backend Quarkus | API catalogo PostGIS e test CI superati; servizio Render LIVE; connessione Neon PostgreSQL 17 e Flyway V1 verificate; nessun dato negozio caricato | In corso |
-| Mobile Expo | Expo SDK 58 su main; mappa prezzi, GPS, distanza/ordinamento e nuova consultazione catalogo negozi vicini con marker/lista/stato vuoto implementati; CI mobile run 52184187664 superata (TypeScript, Expo Doctor, export JS Android, audit dipendenze); build nativa e test device ancora da eseguire | In corso |
-| CI/CD e ambienti | Backend CI run 52182525451 superata; mobile CI run 52180577761 superata; Neon PostGIS e Render LIVE verificati; build nativa non ancora eseguita; backup/retention e monitoraggio da completare | In corso |
-| Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
+| Repository GitHub e baseline documentale | Tre repository su main; documenti canonici pubblicati e mantenuti | **100%** |
+| Requisiti prodotto e API | PRD, UX flows, dizionario dati e OpenAPI preliminare presenti; validazione tooling/allineamento ancora aperti | **75%** |
+| Fonti dati e diritti | Dieci piste mappate; feed, licenze e modalità d'interrogazione live non qualificati | **20%** |
+| UX e flussi map-first | Flusso primario e stati documentati; prototipo parziale implementato, validazione utente/device aperta | **75%** |
+| Backend Quarkus | API catalogo PostGIS e CI superate; Render LIVE, Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
+| Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; CI run 52184187664 superata; build nativa e test device aperti | **65%** |
+| CI/CD e ambienti | CI backend/mobile verde, Neon e Render LIVE; build nativa, backup/retention e monitoraggio da completare | **85%** |
+| Testbook e qualità | Casi API/catalogo e operativi registrati; smoke test HTTP, device, E2E e campagna completa ancora da eseguire | **30%** |
+
+**Avanzamento complessivo indicativo: 35%**, calcolato come media semplice delle fasi principali nel MASTER_PLAN (TER-00…TER-07, TER-09 e TER-10; TER-08 è trasversale e non viene conteggiata due volte).
 
 ## Fatti verificati
 
@@ -72,6 +73,8 @@
 5. Freschezza effettiva: Teresia può verificare la fonte al momento della richiesta, ma non può rendere più frequente l'aggiornamento del retailer.
 
 ## Prossime attività
+
+Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile su dispositivo; prova controllata Geoapify; qualificazione delle fonti retail; backup, retention e monitoraggio.
 
 1. Eseguire smoke test HTTP runtime su health e API nearby/detail; registrare status code e payload nel Testbook.
 2. Collegare il mobile alle API catalogo e validare il flusso map-first con catalogo vuoto e, successivamente, con record verificati.
