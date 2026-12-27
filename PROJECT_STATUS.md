@@ -23,7 +23,7 @@
 | UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
 | Backend Quarkus | Scaffold Quarkus 3.40 LTS su main; API fail-closed e test iniziali scritti; build non ancora eseguita | In corso |
 | Mobile Expo | Scaffold Expo SDK 58 su main; mappa, ricerca, posizione e chiamata API implementate; build non ancora eseguita | In corso |
-| CI/CD e ambienti | Backend Maven verify e mobile TypeScript/Expo Doctor superati su main; build native e deploy non ancora eseguiti | In corso |
+| CI/CD e ambienti | Backend Maven verify superato; mobile TypeScript, Expo Doctor, export Android e audit dipendenze superati su main; build nativa e deploy non ancora eseguiti | In corso |
 | Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
 
 ## Fatti verificati
