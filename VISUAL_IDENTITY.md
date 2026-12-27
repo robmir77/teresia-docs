@@ -1,45 +1,90 @@
-# Teresia — Visual Identity
+# Teresia — Visual Identity & Design System
 
-## Direzione approvata
+## Direzione di marca
 
-- Stile: fresco e giocoso.
-- Simbolo: carrello della spesa integrato con un pin geografico, per comunicare acquisto, posizione e confronto locale.
-- Palette di riferimento: blu navy, verde, arancione e bianco.
-- Wordmark: Teresia.
-- Slogan del concept: “Trova. Confronta. Risparmia.”
-- Splash screen: composizione coordinata con logo, wordmark, slogan e indicatore di caricamento.
+- Personalità: fresca, giocosa, accessibile, affidabile.
+- Principio UX: ricerca prodotto e confronto geografico restano al centro.
+- Simbolo approvato: carrello della spesa integrato con pin geografico.
+- Wordmark: Teresia. Slogan: “Trova. Confronta. Risparmia.”
+- Non sostituire il concept con simboli generici di supermercato o mappe.
 
-## Stato degli asset
+## Palette
 
-Il concept è stato generato e approvato il 2026-12-28. Il risultato attuale è un mockup composito di presentazione che mostra insieme una proposta di icona e una schermata su dispositivo. Non deve essere usato direttamente come icona launcher.
+| Token | Valore | Uso |
+|---|---|---|
+| Navy | #12345A | Brand, titoli, navigazione e testi primari |
+| Navy deep | #0B2948 | Enfasi e superfici brand scure |
+| Green | #18A96B | Azioni primarie, selezioni, distanza e stati positivi |
+| Green dark | #147A52 | Testo su superfici verdi chiare |
+| Green soft | #E8F7EF | Chip, badge e superfici secondarie |
+| Orange | #FF8A00 | Accento e prezzo selezionato |
+| Orange soft | #FFF3E5 | Avvisi informativi non critici |
+| Background | #F7F9FC | Sfondo principale |
+| Surface | #FFFFFF | Schede e campi |
+| Surface soft | #F0F5F8 | Controlli secondari |
+| Text | #19324B | Testo principale |
+| Text secondary | #526579 | Testo secondario |
+| Muted | #718196 | Metadati |
+| Border | #E2EAF0 | Separazioni e contorni |
 
-Da produrre:
+Non usare arancione o verde chiaro per testo piccolo su bianco. Verificare WCAG 2.2 AA.
 
-1. Master artwork quadrato dell'icona, senza mockup del telefono, testo o elementi di presentazione non necessari.
-2. Esportazioni e configurazioni Android (launcher/adaptive icon) e iOS secondo le specifiche Expo.
-3. Splash screen separata, con layout responsivo e safe area rispettate.
-4. Varianti ad alta densità e verifica su dispositivi reali.
+## Tipografia
 
-## Design system da definire prima del restyling globale
+- Font di sistema nativo.
+- Titoli pagina 24–26 pt, peso 800/900.
+- Titoli sezione 16–18 pt, peso 700/800.
+- Corpo 14–16 pt, peso 400/500.
+- Etichette operative almeno 11–12 pt.
+- Prezzi 20–26 pt, peso 800/900, valuta esplicita.
+- Maiuscolo solo per badge brevi.
 
-- Token colore: brand, superfici, testo, bordi, stati semantici e contrasto.
-- Tipografia: famiglie, pesi, gerarchie e scale.
-- Spaziature, griglie, raggi, bordi, ombre/elevazioni e dimensioni touch target.
-- Componenti condivisi: header, barra di ricerca, pulsanti, campi, chip, schede negozio/offerta, liste, marker mappa, bottom sheet, dialog e navigazione.
-- Stati standard: loading, empty, error, partial, disabled, selected e success.
-- Regole per mappe, immagini, fallback, accessibilità e layout responsive.
+## Spaziature e forme
 
-## Sequenza di lavoro
+- Scala base multipli di 4 pt: 4, 8, 12, 16, 20, 24, 32.
+- Raggi: 10 pt controlli piccoli, 14–18 pt input/pulsanti, 24–26 pt pannelli.
+- Touch target minimo 44×44 pt, preferibile 48×48 pt.
+- Schede bianche su sfondo chiaro, bordi sottili; ombre leggere solo per sovrapposizioni.
+- Layout arioso, senza eccesso di pill/chip o superfici colorate simultanee.
 
-1. Approvare la direzione visiva (completato).
-2. Definire e approvare il design system.
-3. Esportare gli asset finali separati.
-4. Integrare icona e splash in Expo.
-5. Applicare i componenti condivisi alle schermate, per verticali.
-6. Verificare coerenza visiva, accessibilità e regressioni su Android/iOS.
+## Componenti condivisi da standardizzare
 
-## Vincoli
+AppHeader/brand mark; ProductSearchField; PrimaryButton, SecondaryButton e IconButton; LocationButton; FilterChip e SortSelector; StoreCard e OfferCard; MapPriceMarker e StoreMarker; BottomSheet/ResultsPanel; InlineStatus per loading, empty, partial, error, disabled e success; StoreAvatar con fallback neutro.
 
-- Non modificare tutte le schermate prima di avere token e componenti condivisi.
-- Non considerare il mockup come asset tecnico già integrato.
-- Mantenere l'identità approvata; eventuali variazioni sostanziali richiedono una nuova decisione.
+## Regole UX e contenuto
+
+- Schermata principale map-first: ricerca prodotto in alto, mappa come area primaria, risultati nel pannello inferiore.
+- Prezzo e distanza restano entrambi visibili.
+- Distinguere distanza in linea d'aria e su percorso.
+- Mostrare fonte e istante di verifica; mai prezzi dimostrativi.
+- Il catalogo negozi non mostra prezzi.
+- Posizione richiesta solo su azione esplicita dell'utente.
+- Immagini/loghi solo con diritti verificati; altrimenti fallback neutro.
+- Fase 1 senza login o registrazione.
+
+## Accessibilità e responsive
+
+Supportare font scaling, non affidare significati solo al colore, mantenere touch target di almeno 44×44 pt, gestire safe area/tastiera/schermi piccoli e verificare contrasto WCAG 2.2 AA.
+
+## Implementazione iniziale
+
+- Mobile: `src/theme/tokens.ts` contiene palette, spaziatura, raggi e scala tipografica.
+- `App.tsx` applica la palette condivisa alla schermata map-first.
+- La logica di ricerca, geolocalizzazione, API, ordinamento e selezione non è stata modificata intenzionalmente.
+- Componenti riutilizzabili, safe area, accessibilità e restyling completo restano aperti.
+- Il mockup iniziale non è un launcher asset.
+
+## Roadmap visuale
+
+1. Direzione creativa approvata — completata.
+2. Token e prima applicazione map-first — implementati, CI da verificare.
+3. Componenti condivisi e accessibilità — da completare.
+4. Asset separati icona/splash e integrazione Expo — da completare.
+5. Restyling progressivo e verifica device — da eseguire.
+
+## Criteri di accettazione
+
+- Componenti e nuove schermate usano i token condivisi.
+- Nessuna regressione in ricerca, mappa, catalogo, posizione e selezione.
+- Loading/error/empty leggibili e coerenti.
+- Test automatici verdi e test Android/iOS registrati nel Testbook.
