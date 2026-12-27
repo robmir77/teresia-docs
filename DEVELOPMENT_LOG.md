@@ -60,3 +60,11 @@
 - Aggiornati Master Plan, Project Status, Testbook e Decision Log (ADR-010).
 - La specifica concettuale può avanzare in parallelo alla qualificazione delle fonti; G1 resta bloccante per le interrogazioni commerciali reali.
 - Prossimo step: definire OpenAPI preliminare e selezionare provider cartografico/geocoding e database metadati; quindi bootstrap Quarkus/Expo e CI su main.
+
+
+## 2026-12-27 — Primo contratto API map-first
+
+- Creato openapi/teresia-v1.yaml su main con endpoint preliminari GET /offers/map e GET /stores/nearby.
+- Definiti risultati mappa, prezzi, condizioni, timestamp di verifica, stato delle fonti, completezza e casi di errore.
+- Aggiunto API-004 al Testbook per validazione automatica della specifica OpenAPI.
+- Il contratto è preliminare: non esiste ancora implementazione backend e non sono state collegate fonti commerciali.
