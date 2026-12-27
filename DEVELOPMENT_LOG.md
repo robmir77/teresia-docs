@@ -126,3 +126,6 @@
 - Nessun dato reale o seed demo inserito. Nessun endpoint di scrittura pubblico aggiunto. Import catalogo e verifica fonti/coordinate restano il passo successivo.
 
 - Prima CI del catalogo ha rilevato la duplicazione della route `/api/v1/stores/nearby` perché esisteva già `it.teresia.api.StoresResource`; integrata la nuova logica nella risorsa esistente e rimossa la risorsa duplicata. La correzione è su main; esito CI del commit correttivo ancora da acquisire.
+
+- Backend CI run 52181870792 completata con esito success: compilazione Quarkus, migrazione PostGIS/Flyway e test di integrazione catalogo superati sul commit 809832a. Il primo tentativo aveva evidenziato una route duplicata; la logica è stata integrata nella risorsa StoresResource esistente e la duplicazione rimossa.
+- Aggiunto un ulteriore test per il filtro insegna (commit ec00aa3); la relativa CI deve ancora concludersi. Il success CI 52181870792 non include questo test aggiuntivo.
