@@ -131,3 +131,13 @@
 - Aggiunto un ulteriore test per il filtro insegna (commit ec00aa3); la relativa CI deve ancora concludersi. Il success CI 52181870792 non include questo test aggiuntivo.
 
 - Backend CI run 52182018520 completata con esito success sul commit ec00aa3: build Maven, migrazione PostGIS/Flyway e test d'integrazione per nearby, dettaglio, validazione coordinate, filtro insegna e fonti non approvate superati. API-007/008/009/010/011/012 aggiornati a Superato nel Testbook.
+
+## 2026-12-27 — Provisioning infrastruttura dedicata Fase 1
+
+- Creato progetto Neon dedicato teresia-fase1 nella regione AWS eu-central-1, PostgreSQL 17, branch main, database teresia e ruolo applicativo teresia_app. Project ID: late-star-34855323.
+- Installata e verificata l'estensione PostGIS 3.5.7 tramite PostGIS_Full_Version(). Nessun dato di negozi demo inserito.
+- Aggiunto Dockerfile multi-stage Java 21/Quarkus fast-jar su teresia-backend, commit 8113d6dbbfd6d316669bb264516afd8247208531.
+- Creato servizio Render teresia-backend in Frankfurt, collegato a GitHub robmir77/teresia-backend, branch main, auto-deploy su commit, piano Free. Service ID srv-dcop7a2vcj2c7398b4s0.
+- Configurati in Render DB_USERNAME e DATABASE_JDBC_URL. Il trasferimento automatico di DB_PASSWORD dal connettore Neon al connettore Render è stato bloccato dai controlli di sicurezza; il segreto va inserito manualmente nella sezione Environment del servizio Render. Non è stato scritto nel repository o nei log.
+- Prima build Render avviata con deploy dep-dcop7aavcj2c7398b670; non dichiarata LIVE finché password, deploy e health check non sono verificati.
+- Testbook: OPS-003 superato; OPS-004 bloccato in attesa del segreto e della verifica runtime.
