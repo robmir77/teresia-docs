@@ -114,3 +114,13 @@
 - Esteso il contratto OpenAPI con dettaglio store, filtro insegna e metadati geografici.
 - Aggiunti API-007/008/009 e DAT-007 al Testbook; tutti da eseguire. Nessun catalogo reale caricato e nessuna coordinata inventata.
 - G1 resta aperto: nessuna interrogazione o acquisizione automatizzata di contenuti retail senza autorizzazione.
+
+
+## 2026-12-27 — Prima implementazione catalogo PostGIS
+
+- Aggiunte dipendenze Quarkus JDBC PostgreSQL e Flyway; configurazione datasource via variabili d'ambiente senza fissare il provider gestito.
+- Aggiunta migrazione V1 con `catalog_sources`, `retailers` e `stores`, vincoli su coordinate, stati e diritti immagini, trigger per derivare il punto geografico PostGIS e indice GiST.
+- Aggiunti repository JDBC e API GET `/api/v1/stores/nearby` e GET `/api/v1/stores/{storeId}`. La ricerca usa ST_DWithin, distanza ST_Distance, filtra fonti non approvate/disabilitate e negozi non attivi.
+- Aggiunti test di integrazione per ricerca vicina, dettaglio e coordinate non valide; CI configurata con servizio PostgreSQL/PostGIS.
+- Commit backend della tranche: migration `5d509b0`, DTO/repository/resource `c87dcaa`–`fe6ca71`, test `3305ed6`; workflow CI run 52181583931 in coda al momento dell'aggiornamento.
+- Nessun dato reale o seed demo inserito. Nessun endpoint di scrittura pubblico aggiunto. Import catalogo e verifica fonti/coordinate restano il passo successivo.
