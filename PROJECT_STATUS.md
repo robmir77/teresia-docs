@@ -20,9 +20,9 @@
 | Documentazione baseline | Prima stesura pubblicata; aggiornata la decisione sulle offerte live | In corso |
 | Requisiti prodotto | Draft; requisito live e non persistenza formalizzati | In corso |
 | Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
-| UX e design system | Da specificare | 0% |
-| Backend Quarkus | Non avviato | 0% |
-| Mobile Expo | Non avviato | 0% |
+| UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
+| Backend Quarkus | Non avviato; bootstrap consentito dopo contratto API preliminare | 0% |
+| Mobile Expo | Non avviato; schermata map-first e ricerca definite a livello di flusso | 0% |
 | CI/CD e ambienti | Non avviati | 0% |
 | Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
 
@@ -37,6 +37,8 @@
 - Approvata ADR-008: offerte e prezzi promozionali non vengono archiviati da Teresia; il backend dovrà interrogare fonti autorizzate al momento della richiesta. È una decisione documentale, non una funzionalità già implementata o verificata.
 - Definita ADR-009: la funzione primaria è ricerca prodotto con risultati su mappa, marker prezzo per punto vendita e confronto per prezzo/distanza. La UX è map-first; non è ancora implementata.
 
+- Creati UX_FLOWS.md e DATA_DICTIONARY.md: flusso principale map-first e modello persistente/transitorio formalizzati a livello concettuale; non sono ancora implementati.
+
 ## Rischi e blocchi
 
 1. Disponibilità di API/feed interrogabili live e diritti di utilizzo/redistribuzione.
@@ -50,5 +52,5 @@
 1. Validare il PRD e le priorità dell'MVP.
 2. Identificare fonti ufficiali/partner che consentano interrogazione live e verificare le condizioni d'uso.
 3. Definire comuni, insegne e copertura effettiva del pilot Milano e hinterland.
-4. Definire flussi UX, DTO transitori e modello dei soli dati persistenti.
-5. Formalizzare API contract prima del bootstrap applicativo.
+4. Validare flussi UX e modello dati; definire provider mappa/geocoding e OpenAPI.
+5. Avviare bootstrap backend/mobile e CI su main; integrazioni commerciali subordinate a G1.
