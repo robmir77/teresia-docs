@@ -97,3 +97,13 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Stato implementazione: non integrata. L'immagine generata è un mockup composito (icona e telefono), non ancora un set di asset tecnici separati.
 - Prossima attività: definizione del design system dell'intera app; successivamente esportazione icone/splash e integrazione Expo.
 - Nessuna variazione alle percentuali complessive: il lavoro è una decisione di direzione creativa, non un deliverable tecnico completato.
+
+
+## Identità visiva e design system
+
+- Stato: in implementazione — **40%**.
+- Direzione fresca e giocosa approvata (ADR-014); specifica `VISUAL_IDENTITY.md` pubblicata.
+- Mobile: token condivisi in `src/theme/tokens.ts`; palette applicata alla schermata map-first in `App.tsx`.
+- CI successiva alle modifiche e verifica su device ancora da acquisire.
+- Asset finali icona/splash non ancora separati né integrati in Expo.
+- Avanzamento complessivo progetto invariato: **35%**.
