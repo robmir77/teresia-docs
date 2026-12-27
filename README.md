@@ -27,9 +27,11 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 - [Flussi UX map-first](UX_FLOWS.md)
 - [Dizionario dati](DATA_DICTIONARY.md)
 - [Specifiche catalogo punti vendita](STORE_CATALOG_SPEC.md)
+- [Valutazione provider mappe, geocoding e routing](MAP_PROVIDER_EVALUATION.md)
 - [Contratto API preliminare OpenAPI](openapi/teresia-v1.yaml)
 - [ADR-011 — Fondazioni e mappa](DECISIONS.md#adr-011--fondazioni-mobile-e-backend-per-il-primo-prototipo)
 - [ADR-012 — Catalogo geografico PostGIS](DECISIONS.md#adr-012--modello-geografico-del-catalogo-punti-vendita)
+- [ADR-013 — Provider mappe, geocoding e routing](DECISIONS.md#adr-013--valutazione-separata-di-mappe-geocoding-e-routing)
 
 ## Principi di lavoro
 
@@ -41,6 +43,6 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 6. Nessuna percentuale di completamento senza evidenze verificabili.
 7. Nessuna pubblicazione in produzione prima del superamento dei gate di qualità, sicurezza e validazione.
 
-## Stato iniziale
+## Stato progetto
 
-I tre repository sono stati creati e risultano inizialmente vuoti. Questa documentazione costituisce la baseline iniziale del prodotto; i punti non ancora decisi sono esplicitamente registrati come aperti.
+La baseline documentale, gli scaffold backend/mobile e le prime API del catalogo PostGIS sono pubblicati su `main`. Il backend Quarkus è deployato su Render e collegato al database Neon; il flusso mobile di ricerca punti vendita vicini è implementato. Il catalogo è intenzionalmente vuoto finché non vengono verificate fonti e coordinate. Le offerte live restano disabilitate finché il gate G1 su diritti e canali di accesso non è superato. Lo stato puntuale e le attività aperte sono mantenuti in [PROJECT_STATUS.md](PROJECT_STATUS.md) e [MASTER_PLAN.md](MASTER_PLAN.md).
