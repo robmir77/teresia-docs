@@ -97,3 +97,6 @@ Il pilot non può essere dichiarato pronto se i casi bloccanti relativi a fonti 
 
 
 | 2026-12-28 | VIS-004 | CI superata; verifica manuale da eseguire | Mobile e345eb9 / db476f1 | GitHub Actions run 52186654519: verify success | TypeScript, Expo Doctor, Android JS export e audit dipendenze superati; selezione/touch da verificare su device |
+
+
+| VIS-005 | Schede risultati e feedback inline | Mobile main con `StoreResultCard` e `InlineStatus` | Eseguire CI; verificare lista catalogo e lista offerte con e senza immagini/prezzi; verificare caricamento, catalogo vuoto, risultati vuoti, errore backend e selezione; controllare font scaling e touch target su Android/iOS | Schede coerenti, informazioni essenziali leggibili, nessun prezzo inventato, feedback accessibile e nessuna regressione funzionale | Da eseguire | Mobile commits ca92b86 / 3ccfb0a / ee1ac09; CI e device test da acquisire |
