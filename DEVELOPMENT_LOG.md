@@ -89,3 +89,13 @@
 - Mobile CI run 52179858918: installazione dipendenze e TypeScript superati; Expo Doctor ha segnalato versioni non allineate (TypeScript, @types/react, React Native). Aggiornate le versioni nel package.json secondo Expo SDK 58; run 52179944514 in attesa di esito.
 
 - Mobile CI run 52179944514 completata con esito success: installazione dipendenze, TypeScript ed Expo Doctor superati. Backend CI run 52179537529 già verde. OPS-002 marcato Superato. Build native Android/iOS e deploy restano da eseguire.
+
+
+## 2026-12-27 — Distanza e immagine punto vendita
+
+- Esteso il prototipo mobile per calcolare la distanza dei negozi dalla posizione GPS autorizzata; in assenza di GPS usa il centro della mappa e lo dichiara.
+- Aggiunto ordinamento dinamico per prezzo o distanza, mantenendo visibili entrambi i valori nei risultati.
+- Aggiunta miniatura remota del punto vendita tramite imageUrl facoltativo, con fallback a iniziale in caso di URL assente o errore.
+- La distanza di fallback usa Haversine ed è in linea d'aria: non viene presentata come distanza stradale. Routing e tempi di percorrenza restano subordinati a un provider dedicato.
+- Aggiornati OpenAPI, PRD, UX_FLOWS, DATA_DICTIONARY e Testbook (MOB-005, MOB-006, API-006).
+- Le immagini sono visualizzate solo quando la fonte e i relativi diritti sono verificati; nessuna immagine commerciale viene copiata in storage locale.
