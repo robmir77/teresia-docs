@@ -47,6 +47,12 @@ La ricerca prodotto è l'azione primaria dell'app e deve essere immediatamente d
 ### FND-011 — Mappa prezzi dei punti vendita
 Dopo la ricerca, Teresia mostra una mappa centrata sulla posizione o zona scelta, con marker dei supermercati pertinenti e prezzo associato al prodotto cercato quando disponibile. La mappa deve rendere visibili i prezzi senza obbligare l'utente ad aprire ogni negozio. Se più prodotti/offerte sono disponibili nello stesso punto vendita, il marker mostra il miglior prezzo confrontabile e il dettaglio espone le alternative e le condizioni. Marker e scheda negozio devono mostrare insegna, distanza, prezzo, formato, validità/condizioni e istante di verifica, secondo disponibilità della fonte. Se il prezzo non è verificabile per un negozio, non deve essere inventato né rappresentato come zero.
 
+### FND-013 — Distanza dalla persona e ordinamento geografico
+La ricerca usa la posizione corrente solo dopo consenso esplicito. La distanza di ogni punto vendita è calcolata rispetto alla posizione autorizzata; se il GPS è negato o non disponibile, l'utente può usare una località/centro mappa manuale e l'interfaccia deve dichiarare l'origine alternativa. L'utente può ordinare per distanza o prezzo mantenendo entrambi i valori visibili. La distanza in linea d'aria deve essere distinta dalla distanza stradale; distanza su percorso e tempo di percorrenza possono essere mostrati solo tramite un provider di routing.
+
+### FND-014 — Immagine del punto vendita
+La lista risultati e la scheda del negozio mostrano una miniatura o logo dell'insegna/punto vendita quando disponibile e autorizzato. L'immagine deve provenire da una fonte con diritti verificati; in assenza di URL o autorizzazione si mostra un avatar neutro. Teresia non scarica né conserva localmente immagini non autorizzate.
+
 ### FND-012 — Confronto e ordinamento sulla mappa
 L'utente può ordinare i risultati per prezzo più basso, distanza o pertinenza e applicare filtri per raggio, insegna e disponibilità del prodotto. La selezione di un marker apre una scheda sintetica del punto vendita con prezzo e condizioni; da lì si accede al dettaglio dell'offerta e alle indicazioni per raggiungere il negozio. Il confronto deve normalizzare il prezzo per kg/litro/pezzo solo quando quantità e unità sono interpretabili. Prezzi e offerte confrontati devono riferirsi a prodotti/varianti equivalenti.
 
@@ -111,8 +117,8 @@ In una fase operativa dedicata, amministratori autorizzati potranno vedere stato
 
 - L'utente può impostare una zona senza concedere il GPS.
 - La ricerca di un prodotto conduce a una mappa con i punti vendita pertinenti e i prezzi verificati disponibili.
-- L'utente può confrontare i punti vendita e ordinare per prezzo e distanza.
-- La selezione di un marker mostra prezzo, formato, condizioni, validità e fonte disponibili.
+- L'utente può confrontare i punti vendita e ordinare per prezzo e distanza; ogni risultato mostra distanza e prezzo insieme. La distanza lineare è etichettata come tale, mentre percorso e tempo sono mostrati solo con provider routing.
+- La selezione di un marker mostra prezzo, formato, condizioni, validità, fonte, distanza e miniatura/logo autorizzato disponibili.
 - I punti vendita restituiti rispettano il raggio scelto.
 - Le offerte mostrate provengono da una richiesta live alla fonte/provider autorizzato e riportano fonte e istante di verifica.
 - Le offerte scadute non appaiono tra quelle attive quando la fonte fornisce dati sufficienti per verificarne la validità.
