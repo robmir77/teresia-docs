@@ -141,3 +141,5 @@
 - Configurati in Render DB_USERNAME e DATABASE_JDBC_URL. Il trasferimento automatico di DB_PASSWORD dal connettore Neon al connettore Render è stato bloccato dai controlli di sicurezza; il segreto va inserito manualmente nella sezione Environment del servizio Render. Non è stato scritto nel repository o nei log.
 - Prima build Render avviata con deploy dep-dcop7aavcj2c7398b670; non dichiarata LIVE finché password, deploy e health check non sono verificati.
 - Testbook: OPS-003 superato; OPS-004 bloccato in attesa del segreto e della verifica runtime.
+
+- Verifica successiva Render: la build Docker/Maven è terminata con BUILD SUCCESS, ma il primo avvio Quarkus è fallito perché il deploy era partito prima del salvataggio di DB_USERNAME e DATABASE_JDBC_URL; i log riportano datasource disattivato per URL non impostato. Le variabili non segrete sono ora salvate per i deploy successivi; completare DB_PASSWORD nel Dashboard e ridistribuire.
