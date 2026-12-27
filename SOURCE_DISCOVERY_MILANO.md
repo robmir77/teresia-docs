@@ -18,6 +18,11 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 | Lidl | Store locator e pagine volantini; volantini correnti e futuri collegati al negozio selezionato | Verifica copertura punti vendita e disponibilità di dati riutilizzabili | Da verificare |
 | MD | Pagine ufficiali dei singoli punti vendita milanesi con offerte in corso e volantini scaricabili; pagina elenco negozi | Verifica copertura per negozio e possibilità di feed/licenza | Da verificare |
 | ALDI | Store locator ufficiale con punti vendita milanesi e pagina offerte settimanali; alcune offerte possono variare per negozio | Verifica quali offerte sono nazionali/locali e disponibilità di dati riutilizzabili | Da verificare |
+| Conad | Ricerca ufficiale per indirizzo/CAP; il negozio selezionato espone volantini, offerte e servizi | Verifica negozi Conad/affiliati presenti nell'area e titolarità della fonte locale | Da verificare |
+| Eurospin | Pagina volantini con selezione negozio; schede ufficiali di punti vendita milanesi espongono volantini con periodi di validità | Verifica copertura territoriale, varianti locali e accesso strutturato | Da verificare |
+| PAM Panorama | Pagina volantini con selezione negozio; schede di più punti vendita milanesi espongono offerte/volantini locali | Verifica copertura negozi, condizioni delle offerte e accesso strutturato | Da verificare |
+| Tigros | Sito ufficiale con ricerca punti vendita e volantini; documenti promozionali indicano negozi/territori e condizioni TIGROS Card | Verifica copertura effettiva in area metropolitana e distinzione tra promozioni locali e generali | Da verificare |
+| Coop (operatore locale da identificare) | Portale ufficiale con ricerca negozio e accesso alle offerte; non è ancora accertato quale cooperativa gestisca i negozi candidati a Milano | Identificare operatore territoriale, punti vendita e titolarità/diritti dei contenuti | Da verificare |
 
 ### Riferimenti ufficiali consultati
 
@@ -31,6 +36,16 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 - MD, punto vendita di via Rubens 8, Milano: https://www.mdspa.it/punti-vendita/Lombardia/MI-Milano/151-Milano/
 - ALDI, punto vendita di via Valtellina 29, Milano: https://www.aldi.it/punti-vendita-e-orari-di-apertura/l/Milano/Via-Valtellina-29/H355
 - ALDI, offerte settimanali: https://www.aldi.it/offerte-settimanali/offerte-di-questa-settimana
+- Conad, ricerca negozi e volantini: https://www.conad.it/ricerca-negozi
+- Eurospin, pagina volantini e selezione negozio: https://www.eurospin.com/it-it/volantino/
+- Eurospin, punto vendita Milano via Fabrizio de Andrè: https://www.eurospin.com/it-it/punti-vendita/milano-via-fabrizio-de-andre/
+- Eurospin, punto vendita Milano via Mecenate: https://www.eurospin.com/it-it/punti-vendita/milano-via-mecenate/
+- PAM, pagina volantini e selezione negozio: https://www.pampanorama.it/volantini
+- PAM, punto vendita Milano Tibaldi: https://www.pampanorama.it/negozi/milano-tibaldi
+- PAM, punto vendita Milano Porta Ticinese: https://www.pampanorama.it/negozi/milano-cso-porta-ticinese
+- Tigros, sito ufficiale e ricerca punti vendita: https://www.tigros.it/
+- Tigros, esempio di volantino PDF con offerte e condizioni TIGROS Card: https://www.tigros.it/p/wp-content/uploads/2026/11/Tigros_Promo24_1-32_LOW.pdf
+- Coop, portale ufficiale ricerca negozi e offerte: https://www.coop.it/
 
 ## 3. Piste secondarie
 
@@ -42,8 +57,11 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 1. Le pagine ufficiali confermano la presenza di offerte digitali e contenuti localizzati per alcuni punti vendita milanesi.
 2. La granularità varia: alcune promozioni sono legate al negozio, altre possono essere nazionali o territoriali.
 3. Per Esselunga sono esplicitate condizioni riservate ai titolari di carta e disponibilità fino a esaurimento scorte; Teresia dovrà mostrare queste condizioni quando applicabili.
-4. Le date e i contenuti dei volantini cambiano frequentemente: serve una strategia di aggiornamento e verifica della scadenza.
-5. Le pagine pubbliche non costituiscono prova di licenza per scraping, estrazione sistematica, copia di immagini/testi o redistribuzione in Teresia.
+4. Per Tigros i volantini possono includere condizioni TIGROS Card e differenze tra punti vendita/territori; il modello dati dovrà rappresentare condizioni e applicabilità senza appiattirle.
+5. Conad, PAM ed Eurospin espongono flussi di ricerca/selezione del negozio prima di mostrare volantini o offerte: è un indizio utile per progettare il legame offerta-punto vendita, non una prova di API pubblica.
+6. Per Coop non basta il marchio nazionale: occorre identificare la cooperativa/gestore territoriale e il soggetto che controlla i dati.
+7. Le date e i contenuti dei volantini cambiano frequentemente: serve una strategia di aggiornamento e verifica della scadenza.
+8. Le pagine pubbliche non costituiscono prova di licenza per scraping, estrazione sistematica, copia di immagini/testi o redistribuzione in Teresia.
 
 ## 5. Checklist G1 per ogni fonte
 
@@ -59,12 +77,13 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 
 ## 6. Prossimi passi
 
-1. Contattare Esselunga, Carrefour e Lidl tramite i canali ufficiali per chiedere disponibilità di feed/API o condizioni di partnership.
-2. Contattare Qberg per una valutazione commerciale comparativa, senza assumere che il servizio consenta la redistribuzione consumer.
-3. Estendere la mappatura alle insegne rilevanti per Milano e hinterland (ad esempio Coop Lombardia, Conad, Eurospin, Pam e Tigros), verificando una per una le fonti ufficiali.
-4. Definire un perimetro iniziale di comuni e punti vendita solo dopo aver misurato copertura e diritti.
-5. Non avviare crawler, scraping o ingestion automatizzata finché il gate G1 non è superato.
+1. Completare l'identificazione dell'operatore Coop locale e dei negozi effettivamente presenti nell'area.
+2. Estendere la mappatura ai comuni dell'hinterland e registrare punti vendita campione per ogni insegna.
+3. Contattare le insegne tramite canali ufficiali per chiedere disponibilità di feed/API, licenze o condizioni di partnership.
+4. Contattare Qberg per una valutazione commerciale comparativa, senza assumere che il servizio consenta la redistribuzione consumer.
+5. Definire il perimetro iniziale di comuni e punti vendita solo dopo aver misurato copertura e diritti.
+6. Non avviare crawler, scraping o ingestion automatizzata finché il gate G1 non è superato.
 
 ## 7. Esito della ricognizione
 
-Esistono almeno cinque fonti ufficiali con contenuti promozionali o pagine di offerta localizzate consultabili per Milano (Esselunga, Carrefour, Lidl, MD e ALDI). La fattibilità di riuso dei dati rimane **non verificata**. G1 resta aperto e bloccante.
+Sono state individuate dieci piste di fonte ufficiali o di marchio per il pilot (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop). Per alcune sono state verificate anche schede di singoli negozi milanesi; per Coop resta da identificare l'operatore locale. La fattibilità di riuso dei dati rimane **non verificata**. G1 resta aperto e bloccante.
