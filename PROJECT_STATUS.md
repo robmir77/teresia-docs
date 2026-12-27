@@ -107,3 +107,13 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Mobile CI run 52185738724 superata; verifica su device ancora da acquisire.
 - Asset finali icona/splash non ancora separati né integrati in Expo.
 - Avanzamento complessivo progetto invariato: **35%**.
+
+
+### Design system — aggiornamento tranche
+
+- Avanzamento visuale: **50%**.
+- Componenti condivisi `ActionButton`, `BrandMark`, `StatusTag` aggiunti e usati nella schermata principale.
+- Accessibilità base dei pulsanti implementata.
+- Mobile CI per i commit `3066f81` / `2c6e186` in stato queued al momento della verifica; esito da acquisire.
+- Icona PNG e splash screen native non ancora integrate; non dichiarare l'asset vettoriale o il componente BrandMark come launcher icon.
+- Avanzamento complessivo Teresia invariato: **35%**.
