@@ -246,3 +246,12 @@
 
 
 - Mobile CI run `52186654519` completata con esito `success` sui commit della tranche ChoiceChip: TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze produzione superati. Test visivi e touch su dispositivo restano aperti.
+
+
+## 2026-12-28 — Schede risultati e feedback inline
+
+- Aggiunti `StoreResultCard` e `InlineStatus` a `src/components/ui.tsx`.
+- Integrate schede condivise in lista catalogo negozi e risultati prezzi; mantenuti dati, distanze, prezzo e selezione, senza alterare API o logica di ricerca.
+- Uniformato feedback loading e stato informativo/empty con componente accessibile e live region.
+- Commit: `ca92b865871654d9819db62c8c6a28b0f390a864`, `3ccfb0a8131a54d2a403767377579dec363ec630`, `ee1ac09271d1e0912f442d23f67b8225f801f2a8`.
+- CI da verificare; test visivi e touch su device restano aperti.
