@@ -12,3 +12,11 @@
 - Pubblicati README, Product Vision, PRD, Architecture, Master Plan, Project Status, Testbook e Decision Log.
 - Nessuna implementazione applicativa o infrastruttura è stata avviata.
 - Prossimo focus: discovery delle fonti dati, validazione del PRD e definizione del pilot geografico/insegne.
+
+
+## 2026-12-27 — Definizione area del pilot
+
+- Confermata Milano e hinterland come area geografica del primo pilot.
+- Aggiornati PRD, Master Plan, Project Status e Decision Log.
+- La delimitazione dei comuni e delle insegne resta subordinata alla verifica della copertura delle fonti e dei relativi diritti.
+- Prossimo focus: discovery documentata delle fonti ufficiali/partner e matrice di copertura; nessuna acquisizione automatizzata avviata.
