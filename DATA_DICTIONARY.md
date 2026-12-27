@@ -1,0 +1,63 @@
+# Teresia — Data Dictionary MVP
+
+- Versione: 0.1
+- Stato: modello concettuale; da tradurre in schema SQL e DTO dopo ADR tecnologiche e gate fonti
+- Principio: i dati commerciali delle offerte sono transitori e non persistiti.
+
+## Entità persistenti ammesse
+
+| Entità | Scopo | Campi concettuali | Note |
+|---|---|---|---|
+| Retailer | Insegna/operatore commerciale | id, name, brandName, status, website | Distinguere brand commerciale e società/operatore quando necessario. |
+| Store | Punto vendita fisico | id, retailerId, name, address, municipality, postalCode, latitude, longitude, status, sourceRef | Coordinate e indirizzo devono avere provenienza e qualità note. |
+| DataSource | Fonte autorizzata | id, name, owner, accessMode, termsReference, rightsStatus, enabled, rateLimitProfile | Nessuna fonte abilitata finché diritti e modalità non sono verificati. |
+| SourceCoverage | Copertura dichiarata/validata | id, dataSourceId, retailerId, geographicScope, storeRefs, verifiedAt, coverageNotes | Memorizza metadati di copertura, non contenuti di offerte. |
+| SourceAdapterConfig | Configurazione tecnica | id, dataSourceId, base configuration reference, timeout, limits, secret reference, enabled | Segreti solo in secret manager/env; mai in chiaro nel DB o log. |
+| User | Account, se previsto | id, identity reference, createdAt, status | Minimizzare dati personali. |
+| UserPreference | Preferenze utente | id, userId, radius, preferredSort, locationMode | Non salvare coordinate precise senza necessità e consenso. |
+| UserFavorite | Preferiti | id, userId, storeId o stable product/source reference | Non copiare prezzi, payload o snapshot di offerte. |
+| SourceHealthEvent | Telemetria tecnica minimizzata | id, sourceId, checkedAt, latencyMs, statusCodeClass, outcome | No payload commerciale completo, query personale o segreti. |
+
+## Modelli transitori — mai persistiti
+
+| DTO | Campi concettuali | Regole |
+|---|---|---|
+| ProductQuery | queryText, selectedProductRef, brand, category, package/variant, location, radius, sort, filters | La query vive nella richiesta; non viene archiviata come offerta. |
+| ProductMatch | externalProductRef, name, brand, variant, quantity, unit, matchConfidence | Il riferimento esterno può essere opaco; non assumere equivalenza in base al solo nome. |
+| OfferResult | sourceId, externalOfferId, productMatch, promotionalPrice, regularPrice, currency, validFrom, validTo, conditions, applicability, checkedAt, sourceUpdatedAt, sourceUrl | Solo in memoria e nella risposta HTTP. |
+| StoreOfferResult | storeRef, retailer, storeName, address, latitude, longitude, distanceMeters, offerResult, comparability | Il marker mappa si basa su questo DTO. |
+| PriceComparison | comparisonGroup, unitPrice, unit, rank, comparisonStatus, exclusionReason | Rank solo tra prodotti/formati e condizioni comparabili. |
+| SourceQueryStatus | sourceId, status, checkedAt, latencyMs, resultCount, errorCode, coverageNote | Stato fonte e completezza visibili al client; niente payload d'errore sensibile. |
+| LiveMapResponse | requestId, checkedAt, querySummary, searchArea, sort, results, sourceStatuses, completeness | Una risposta per richiesta; nessuno snapshot persistente. |
+
+## Regole di integrità e confronto
+
+1. Retailer e Store sono distinti; un'insegna può avere molti punti vendita e operatori differenti.
+2. L'applicabilità di un'offerta a un negozio deve essere esplicita o dichiarata incerta.
+3. Due prezzi sono confrontabili solo se prodotto, variante, quantità e unità sono compatibili.
+4. Prezzo confezione e prezzo unitario normalizzato sono campi distinti.
+5. Coupon, carte fedeltà, quantità minime, limiti e date sono condizioni strutturate, non testo da omettere.
+6. checkedAt è l'istante in cui Teresia ha interrogato la fonte; sourceUpdatedAt è l'aggiornamento dichiarato dalla fonte. Non confonderli.
+7. Risultati parziali e fonti indisponibili devono essere rappresentati esplicitamente.
+8. Le risposte live non vengono scritte in DB, cache persistente, analytics con payload, crash report o log.
+9. Le metriche possono conservare conteggi, latenza e codici di esito minimizzati senza identificativi commerciali o contenuto dell'offerta.
+10. La cancellazione della risposta dalla memoria applicativa avviene al termine della richiesta secondo il normale ciclo di vita del processo.
+
+## API candidate per il primo verticale
+
+### GET /api/v1/stores/nearby
+Ricerca punti vendita per lat, lon, radiusKm e filtri opzionali.
+
+### GET /api/v1/offers/map
+Parametri candidati: query, lat, lon, radiusKm, sort, retailer, limit.
+
+Risposta concettuale:
+- requestId, checkedAt, querySummary, searchArea;
+- results[]: store, productMatch, price, unitPrice, validity, conditions, source, checkedAt, comparability;
+- sourceStatuses[]: stato, latenza, esito, copertura e motivo di incompletezza.
+
+La response schema OpenAPI definitiva dovrà precisare tipi, nullabilità, paginazione, error model, limiti e identificativi stabili. Gli endpoint sono candidati e non devono essere considerati contratti già implementati.
+
+## Esclusioni esplicite dallo schema persistente
+
+Non creare tabelle Offer, CurrentOffer, Flyer, OfferSnapshot, OfferObservation o PriceObservation per conservare le promozioni correnti/storiche. Non salvare payload live in JSONB, object storage, analytics o cache persistente. Qualsiasi eccezione richiede ADR esplicita e revisione del requisito di prodotto.
