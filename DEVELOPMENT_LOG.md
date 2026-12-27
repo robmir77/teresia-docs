@@ -212,3 +212,13 @@
 - Il risultato generato è un mockup di presentazione, non un asset app pronto: icona quadrata pulita, varianti adaptive Android/iOS e splash screen devono ancora essere esportate e verificate separatamente.
 - Nuova attività da pianificare: definire un design system coerente per tutte le schermate prima di applicare modifiche diffuse alla UI.
 - Nessuna modifica al codice mobile, nessun asset integrato e nessuna variazione delle percentuali di avanzamento in questa tranche.
+
+
+## 2026-12-28 — Prima tranche design system Teresia
+
+- Estesa la specifica `VISUAL_IDENTITY.md` con palette, tipografia, spaziatura, raggi, componenti, regole UX e accessibilità.
+- Aggiunto `src/theme/tokens.ts` nel mobile con token colore, spaziatura, raggi e tipografia (commit `dd23fe8`).
+- Applicata la palette condivisa alla schermata map-first in `App.tsx` (commit UI `637c4ac`, correzione riferimenti token `e17d295`).
+- Modifiche limitate alla presentazione; logica API, geolocalizzazione, ricerca, ordinamento e selezione lasciate invariate.
+- Avanzamento visuale preliminare 40%; da verificare CI e rendering nativo prima di aumentare la percentuale.
+- Asset launcher/splash separati, component library, accessibilità completa e restyling globale restano aperti.
