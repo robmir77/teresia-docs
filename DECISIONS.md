@@ -43,3 +43,11 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Contesto: la scelta influenza costi, query geografiche, deploy e manutenzione.
 - Alternative: da valutare sulla base di requisiti, disponibilità e costi.
 - Decisione: non fissare un provider prima della fase di fondazioni tecniche.
+
+
+## ADR-007 — Area geografica del primo pilot
+
+- Stato: Accettata
+- Contesto: la discovery delle fonti e la validazione del prodotto richiedono un territorio concreto.
+- Decisione: il primo pilot di Teresia sarà focalizzato su Milano e hinterland.
+- Conseguenze: la discovery dovrà definire i comuni inclusi e misurare la copertura reale per insegna, punto vendita e fonte. La scelta dell'area non implica che i dati siano già disponibili o che tutte le catene siano coperte.
