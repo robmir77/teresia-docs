@@ -10,21 +10,21 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 |---|---|---|---|
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | In corso |
 | TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | In corso |
-| TER-02 | Specifiche di dominio e UX | Flussi, wireframe, modello dati, tassonomia, regole prezzo/offerta | Da avviare |
-| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, database, API contract, osservabilità | Da avviare |
+| TER-02 | Specifiche di dominio e UX | Flussi, wireframe, modello dati, tassonomia, regole prezzo/offerta live | Da avviare |
+| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, database metadati, API contract, osservabilità | Da avviare |
 | TER-04 | Verticale punti vendita | Ricerca località, geocoding, punti vendita vicini e dettaglio | Da avviare |
-| TER-05 | Verticale offerte | Ingestion autorizzata, normalizzazione, catalogo offerte, ricerca e filtri | Da avviare |
-| TER-06 | Preferiti e personalizzazione | Account se necessario, preferiti, impostazioni e privacy | Da avviare |
-| TER-07 | Qualità e amministrazione | Monitor fonti/importazioni, segnalazioni, riconciliazione | Da avviare |
-| TER-08 | Comparatore prezzi | Identità prodotto, formati, unità e confronto tra negozi | Evoluzione |
+| TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri; nessun catalogo locale di offerte | Da avviare |
+| TER-06 | Preferiti e personalizzazione | Account se necessario, preferiti, impostazioni e privacy; riferimenti alle offerte senza snapshot | Da avviare |
+| TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione tecnica | Da avviare |
+| TER-08 | Comparatore prezzi | Identità prodotto, formati, unità e confronto tra risultati live di più negozi | Evoluzione |
 | TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | Da avviare |
 | TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | Da avviare |
 
 ## Gate di avanzamento
 
 - G0 — Specifiche: requisiti e questioni bloccanti approvati.
-- G1 — Fonti: fonti autorizzate e copertura minima del pilot documentate.
-- G2 — Contratti: modello dati e API approvati.
+- G1 — Fonti: fonti autorizzate per interrogazione live e copertura minima del pilot documentate.
+- G2 — Contratti: modello dati persistente/transitorio e API approvati.
 - G3 — CI: build e test automatici backend/mobile verdi.
 - G4 — Runtime: deploy di validazione, health check e log verificati.
 - G5 — E2E: flussi reali superati e registrati nel Testbook.
@@ -43,8 +43,9 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 ## Prossima tranche
 
 1. Mappare insegne e punti vendita nell'area metropolitana di Milano e comuni limitrofi, distinguendo copertura verificata da ipotesi.
-2. Individuare fonti ufficiali/partner e verificare condizioni d'uso, licenze e modalità di accesso.
-3. Costruire una matrice fonte × insegna × copertura × freschezza × diritti.
-4. Solo dopo G1, definire il perimetro MVP e dettagliare UX, modello dati e API.
+2. Individuare fonti ufficiali/partner e verificare condizioni d'uso, licenze, modalità di accesso live, rate limit e SLA.
+3. Costruire una matrice fonte × insegna × copertura × freschezza × diritti × modalità di interrogazione.
+4. Definire i contratti dei risultati transitori e dei soli metadati persistenti.
+5. Solo dopo G1, completare UX, modello dati e API e avviare le integrazioni.
 
-Non implementare crawler o importatori prima del gate G1.
+Non implementare crawler, interrogazioni automatizzate o adapter verso fonti non autorizzate prima del gate G1.
