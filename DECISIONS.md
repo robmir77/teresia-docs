@@ -83,3 +83,13 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Decisione: backend Quarkus 3.40 LTS su Java 21; mobile Expo SDK 58 / React Native 0.88; mappa tramite react-native-maps (Apple Maps su iOS e Google Maps su Android con chiave Android protetta e limitata). Le prime route API sono fail-closed e restituiscono 503 finché non sono configurati catalogo punti vendita e fonti live autorizzate. Il client non memorizza offerte.
 - Conseguenze: il prototipo può essere compilato e verificato senza dati commerciali; per il rilascio Android occorre configurare una chiave Google Maps con restrizioni su package e firma. Provider di geocoding e costi/termini cartografici restano da qualificare prima del pilot.
 - Alternative: MapLibre con provider tile dedicato; rinviato per ridurre la complessità del primo prototipo, da rivalutare prima del pilot se costi o requisiti di portabilità lo richiedono.
+
+
+## ADR-012 — Modello geografico del catalogo punti vendita
+
+- Stato: Accettata (scelta tecnologica); provider/hosting da qualificare
+- Contesto: Teresia deve mantenere un'anagrafica stabile dei retailer e dei singoli negozi e cercare i negozi entro un raggio geografico senza archiviare offerte o prezzi.
+- Decisione: adottare PostgreSQL come modello relazionale e PostGIS come estensione geografica. Le coordinate WGS84 (latitudine/longitudine) sono la fonte leggibile e interoperabile; le query di prossimità usano `geography(Point, 4326)` e indice GiST. Il provider gestito (Neon, Render PostgreSQL o altro) resta aperto fino alla verifica di costi, connessione dal servizio backend, backup, region, estensioni e limiti.
+- Integrità: retailer/insegna, operatore legale e store fisico sono concetti distinti. Un negozio non è pubblicabile come verificato senza indirizzo e coordinate con provenienza; immagini/loghi richiedono un riferimento ai diritti. Nessun seed dimostrativo o coordinate inventate.
+- Conseguenze: migrazioni versionate; query ST_DWithin e ordinamento per distanza; import catalogo solo da fonti lecite/accordi o inserimento manuale verificato. Le offerte rimangono transitorie secondo ADR-008.
+- Alternative: database relazionale senza estensione geografica (calcolo applicativo), scartato come soluzione primaria per il catalogo; motore geospaziale separato, non necessario per l'MVP.
