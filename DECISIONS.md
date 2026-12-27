@@ -39,10 +39,11 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 
 ## ADR-006 — Database, hosting, mappe e geocoding
 
-- Stato: Aperta
+- Stato: Parzialmente accettata
 - Contesto: la scelta influenza costi, query geografiche, deploy e manutenzione.
-- Alternative: da valutare sulla base di requisiti, disponibilità e costi.
-- Decisione: non fissare un provider prima della fase di fondazioni tecniche.
+- Decisione: per l'ambiente dedicato Fase 1 usare Neon PostgreSQL 17 + PostGIS in AWS eu-central-1 e Render Web Service in Frankfurt per il backend Quarkus Java 21. Repository e deploy su main; piano Render Free per il pilot tecnico iniziale.
+- Conseguenze: la connessione DB usa TLS e credenziali riservate in variabili ambiente Render. La compatibilità geografica PostGIS 3.5.7 è stata verificata. Il piano Free può sospendere il servizio dopo inattività e non è una configurazione di produzione; prima del pilot commerciale rivalutare piano, backup, retention, costi e osservabilità.
+- Restano aperte: provider mappe, geocoding, routing, copertura e diritti delle fonti retail.
 
 ## ADR-007 — Area geografica del primo pilot
 
@@ -87,9 +88,9 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 
 ## ADR-012 — Modello geografico del catalogo punti vendita
 
-- Stato: Accettata (scelta tecnologica); provider/hosting da qualificare
+- Stato: Accettata (scelta tecnologica e provider Fase 1)
 - Contesto: Teresia deve mantenere un'anagrafica stabile dei retailer e dei singoli negozi e cercare i negozi entro un raggio geografico senza archiviare offerte o prezzi.
-- Decisione: adottare PostgreSQL come modello relazionale e PostGIS come estensione geografica. Le coordinate WGS84 (latitudine/longitudine) sono la fonte leggibile e interoperabile; le query di prossimità usano `geography(Point, 4326)` e indice GiST. Il provider gestito (Neon, Render PostgreSQL o altro) resta aperto fino alla verifica di costi, connessione dal servizio backend, backup, region, estensioni e limiti.
+- Decisione: adottare PostgreSQL come modello relazionale e PostGIS come estensione geografica. Le coordinate WGS84 (latitudine/longitudine) sono la fonte leggibile e interoperabile; le query di prossimità usano `geography(Point, 4326)` e indice GiST. Per l'ambiente dedicato Fase 1 il provider è Neon PostgreSQL 17 in AWS eu-central-1; PostGIS 3.5.7 è stato installato e verificato. Il backend è ospitato su Render Frankfurt. Backup/retention e verifica end-to-end della connettività restano da completare.
 - Integrità: retailer/insegna, operatore legale e store fisico sono concetti distinti. Un negozio non è pubblicabile come verificato senza indirizzo e coordinate con provenienza; immagini/loghi richiedono un riferimento ai diritti. Nessun seed dimostrativo o coordinate inventate.
 - Conseguenze: migrazioni versionate; query ST_DWithin e ordinamento per distanza; import catalogo solo da fonti lecite/accordi o inserimento manuale verificato. Le offerte rimangono transitorie secondo ADR-008.
 - Alternative: database relazionale senza estensione geografica (calcolo applicativo), scartato come soluzione primaria per il catalogo; motore geospaziale separato, non necessario per l'MVP.
