@@ -129,3 +129,5 @@
 
 - Backend CI run 52181870792 completata con esito success: compilazione Quarkus, migrazione PostGIS/Flyway e test di integrazione catalogo superati sul commit 809832a. Il primo tentativo aveva evidenziato una route duplicata; la logica è stata integrata nella risorsa StoresResource esistente e la duplicazione rimossa.
 - Aggiunto un ulteriore test per il filtro insegna (commit ec00aa3); la relativa CI deve ancora concludersi. Il success CI 52181870792 non include questo test aggiuntivo.
+
+- Backend CI run 52182018520 completata con esito success sul commit ec00aa3: build Maven, migrazione PostGIS/Flyway e test d'integrazione per nearby, dettaglio, validazione coordinate, filtro insegna e fonti non approvate superati. API-007/008/009/010/011/012 aggiornati a Superato nel Testbook.
