@@ -104,3 +104,12 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Conseguenze: prima di approvare il provider occorre testare copertura e precisione su un campione di indirizzi autorizzati, verificare la licenza effettiva di memorizzazione/visualizzazione, attribution, rate limit, SLA, costi e segreti server-side. Nessuna API key o dato geocodificato viene aggiunto in questa fase.
 - Alternative considerate: Google Maps Platform (forte integrazione SDK ma restrizioni SEE su uso/caching dei contenuti geocoding/routing); Mapbox (buone quote Maps/Directions, ma Permanent Geocoding senza free tier e con limiti di redistribuzione); MapTiler (tile provider commerciale, ma richiede piano Flex per uso commerciale secondo pricing pubblicato).
 - Evidenze: `MAP_PROVIDER_EVALUATION.md` con fonti ufficiali e limiti della ricognizione.
+
+
+## ADR-014 — Direzione visiva iniziale di Teresia
+
+- Stato: Accettata come direzione creativa; implementazione tecnica da completare.
+- Contesto: l'app necessita di un'identità riconoscibile e di una UI coerente tra tutte le schermate.
+- Decisione: adottare uno stile fresco e giocoso. Il concept approvato usa un carrello della spesa integrato con un pin geografico, palette blu navy/verde/arancione/bianco e wordmark Teresia. La splash screen riprende lo stesso linguaggio visivo e lo slogan “Trova. Confronta. Risparmia.”.
+- Conseguenze: il concept generato resta il riferimento creativo. Prima dell'integrazione occorre produrre asset separati e adatti alle specifiche Android/iOS. Prima di uniformare le schermate occorre definire e approvare un design system completo (token, tipografia, spaziature, componenti, stati, accessibilità e regole responsive).
+- Limiti: il mockup composito generato non è l'icona finale pronta per il bundle e non prova l'avvenuta integrazione nell'app.
