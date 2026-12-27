@@ -1,6 +1,6 @@
 # Teresia — Project Status
 
-- Data baseline: 2026-12-27
+- Data baseline: 2026-12-27 (aggiornato dopo deploy runtime)
 - Tranche attiva: TER-03 / TER-04 — fondazioni e catalogo punti vendita
 - Prodotto: Teresia
 - Mercato iniziale: Italia
@@ -22,9 +22,9 @@
 | Requisiti prodotto e API | PRD, flussi, dizionario dati e OpenAPI catalogo estesa; validazione tooling e allineamento implementazione ancora necessari | In corso |
 | Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
 | UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
-| Backend Quarkus | Catalogo PostGIS, migrazione Flyway e repository aggiunti; API esistente collegata al catalogo; CI backend run 52182018520 superata; Dockerfile Java 21 aggiunto; servizio Render creato, deploy e segreti DB da completare | In corso |
+| Backend Quarkus | API catalogo PostGIS e test CI superati; servizio Render LIVE; connessione Neon PostgreSQL 17 e Flyway V1 verificate; nessun dato negozio caricato | In corso |
 | Mobile Expo | Scaffold Expo SDK 58 su main; mappa, ricerca, posizione e chiamata API implementate; build non ancora eseguita | In corso |
-| CI/CD e ambienti | Backend Maven verify superato; mobile TypeScript, Expo Doctor, export Android e audit dipendenze superati su main; build nativa non ancora eseguita; Neon creato e Render deploy in verifica | In corso |
+| CI/CD e ambienti | Backend CI run 52182525451 superata; mobile CI run 52180577761 superata; Neon PostGIS e Render LIVE verificati; build nativa non ancora eseguita; backup/retention e monitoraggio da completare | In corso |
 | Testbook | Test per freschezza live e non persistenza aggiunti; non eseguiti | In corso |
 
 ## Fatti verificati
@@ -55,10 +55,10 @@
 ## Decisioni tecniche della tranche
 
 - PostgreSQL + PostGIS adottati come modello DB per anagrafiche e query geografiche (ADR-012); Neon selezionato e istanza dedicata creata in AWS eu-central-1.
-- Creato servizio Render teresia-backend in Frankfurt, collegato al repository teresia-backend su main, piano Free e auto-deploy attivo. Dockerfile Java 21 aggiunto al commit 8113d6d.
+- Creato servizio Render teresia-backend in Frankfurt, collegato al repository teresia-backend su main, piano Free e auto-deploy attivo. Dockerfile Java 21 aggiunto al commit 8113d6d; backend CI run 52182525451 superata.
 - Database Neon teresia-fase1, PostgreSQL 17, database teresia, ruolo teresia_app; PostGIS 3.5.7 installato e verificato. Project ID late-star-34855323.
-- Render ha DB_USERNAME e DATABASE_JDBC_URL salvati; DB_PASSWORD deve essere inserita manualmente nel Dashboard. La build Docker/Maven è riuscita, ma il primo avvio è fallito perché il deploy era partito prima del salvataggio delle variabili e Quarkus non ha trovato la JDBC URL. Il prossimo deploy dovrà avvenire dopo l'inserimento della password.
-- Nessun catalogo di negozi reali viene caricato senza fonte e coordinate verificabili. Nessun dato di esempio deve essere confuso con dati di produzione.
+- Render ha DB_USERNAME, DATABASE_JDBC_URL e DB_PASSWORD configurati. Dopo il reset della password del ruolo teresia_app, il deploy dep-dcopcbkipgvc7389t340 è terminato con successo e il servizio è LIVE. I log confermano connessione a PostgreSQL 17.12, Flyway V1 applicata e Quarkus 3.40.2.1 avviato in profilo prod; il precedente deploy fallito per variabili mancanti è superato.
+- Verificato lo schema Neon: PostGIS 3.5.7, migrazione V1, indice GiST su stores.location e indici di supporto presenti. Conteggi correnti: 0 retailer, 0 operatori, 0 negozi, 0 fonti. Nessun dato di esempio o reale è stato caricato.
 - Geocoding e routing restano decisioni separate: il primo attribuisce coordinate a un indirizzo, il secondo calcola percorso e tempi.
 
 ## Rischi e blocchi
@@ -71,10 +71,11 @@
 
 ## Prossime attività
 
-1. Completare DB_PASSWORD su Render e verificare deploy, Flyway e health check.
-2. Verificare connettività Render → Neon e query PostGIS dal backend.
-3. Configurare backup/retention e limiti di spesa degli ambienti.
-4. Definire pipeline di caricamento del catalogo senza scraping non autorizzato.
+1. Eseguire smoke test HTTP runtime su health e API nearby/detail; registrare status code e payload nel Testbook.
+2. Collegare il mobile alle API catalogo e validare il flusso map-first con catalogo vuoto e, successivamente, con record verificati.
+3. Selezionare provider mappa/geocoding/routing dopo confronto tecnico, commerciale e privacy.
+4. Configurare backup/retention, limiti di spesa e monitoraggio del pilot.
+5. Qualificare fonti retail e ottenere autorizzazioni prima di qualsiasi interrogazione live o caricamento catalogo.
 
 1. Validare il PRD e le priorità dell'MVP.
 2. Identificare fonti ufficiali/partner che consentano interrogazione live e verificare le condizioni d'uso.
