@@ -27,6 +27,7 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 - [Flussi UX map-first](UX_FLOWS.md)
 - [Dizionario dati](DATA_DICTIONARY.md)
 - [Contratto API preliminare OpenAPI](openapi/teresia-v1.yaml)
+- [ADR-011 — Fondazioni e mappa](DECISIONS.md#adr-011--fondazioni-mobile-e-backend-per-il-primo-prototipo)
 
 ## Principi di lavoro
 
