@@ -18,7 +18,7 @@
 |---|---|---:|
 | Repository GitHub | Creati, inizialmente vuoti | 100% |
 | Documentazione baseline | Prima stesura pubblicata; aggiornata la decisione sulle offerte live | In corso |
-| Requisiti prodotto | Draft; requisito live e non persistenza formalizzati | In corso |
+| Requisiti prodotto e API | PRD, flussi, dizionario dati e OpenAPI preliminare pubblicati; da validare | In corso |
 | Fonti dati e diritti | Dieci piste mappate; modalità di accesso live, operatori locali e diritti ancora da verificare | 0% |
 | UX e flussi map-first | Flussi primari e stati UX documentati in UX_FLOWS.md; prototipo e validazione ancora da fare | In corso |
 | Backend Quarkus | Non avviato; bootstrap consentito dopo contratto API preliminare | 0% |
@@ -38,6 +38,7 @@
 - Definita ADR-009: la funzione primaria è ricerca prodotto con risultati su mappa, marker prezzo per punto vendita e confronto per prezzo/distanza. La UX è map-first; non è ancora implementata.
 
 - Creati UX_FLOWS.md e DATA_DICTIONARY.md: flusso principale map-first e modello persistente/transitorio formalizzati a livello concettuale; non sono ancora implementati.
+- Pubblicato openapi/teresia-v1.yaml con contratto preliminare per ricerca live su mappa e punti vendita vicini; non ancora implementato né validato con tooling OpenAPI.
 
 ## Rischi e blocchi
 
@@ -52,5 +53,5 @@
 1. Validare il PRD e le priorità dell'MVP.
 2. Identificare fonti ufficiali/partner che consentano interrogazione live e verificare le condizioni d'uso.
 3. Definire comuni, insegne e copertura effettiva del pilot Milano e hinterland.
-4. Validare flussi UX e modello dati; definire provider mappa/geocoding e OpenAPI.
+4. Validare flussi UX, modello dati e OpenAPI; definire provider mappa/geocoding e database metadati.
 5. Avviare bootstrap backend/mobile e CI su main; integrazioni commerciali subordinate a G1.
