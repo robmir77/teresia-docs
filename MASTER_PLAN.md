@@ -11,8 +11,8 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | In corso |
 | TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | In corso |
 | TER-02 | Specifiche di dominio e UX | Flusso map-first ricerca prodotto → mappa prezzi → scheda negozio/dettaglio, wireframe, modello dati e regole di confronto live | In corso |
-| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, database metadati, API contract, osservabilità | In corso |
-| TER-04 | Verticale punti vendita | Ricerca località, geocoding, punti vendita vicini e dettaglio | Da avviare |
+| TER-03 | Fondazioni tecniche | Setup Expo/Quarkus, CI, configurazioni, PostgreSQL/PostGIS, API catalogo e osservabilità | In corso |
+| TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | In corso |
 | TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri; nessun catalogo locale di offerte | Da avviare |
 | TER-06 | Preferiti e personalizzazione | Account se necessario, preferiti, impostazioni e privacy; riferimenti alle offerte senza snapshot | Da avviare |
 | TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione tecnica | Da avviare |
@@ -39,6 +39,14 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 - I test manuali non interrompono ogni tranche; i controlli automatici e la CI restano parte del ciclo.
 - Nessun ambiente o dato di produzione viene creato o modificato senza una decisione esplicita.
 - Le percentuali saranno calcolate per deliverable verificati, non per codice scritto.
+
+## Tranche attiva — TER-03 / TER-04
+
+1. Formalizzare PostgreSQL + PostGIS come motore dati geografico; mantenere aperta la scelta del provider gestito fino alla comparazione dei vincoli.
+2. Definire schema relazionale retailer/store, provenienza coordinate, verifica indirizzo e diritti immagine.
+3. Implementare migrazioni versionate, repository e API nearby/detail con query geospaziale e test automatici.
+4. Definire la pipeline di caricamento catalogo da fonti autorizzate o inserimento verificato; nessun seed inventato e nessuno scraping.
+5. Qualificare provider di geocoding e routing, separando geocoding (coordinate) da routing (percorso/ETA).
 
 ## Prossima tranche
 
