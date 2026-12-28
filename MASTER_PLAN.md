@@ -143,3 +143,11 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 **Test differiti:** VIS-003/004/005, OPS-007 e campagna E2E restano nel Testbook come Da eseguire a fine Fase 1. Nessuna percentuale viene aumentata senza evidenza di completamento.
 
 **Sequenza di sviluppo successiva:** completare catalogo e dettaglio negozio lato mobile; completare contratto e gestione errori della ricerca; sviluppare l'architettura adapter provider-neutral senza abilitare fonti non autorizzate; proseguire la qualificazione G1 in parallelo; completare asset identità visiva e configurazione release candidate.
+
+### Tranche catalogo mobile — 28 dicembre 2026
+
+- Alla selezione di un negozio da marker, callout o lista, il mobile richiede `GET /api/v1/stores/{storeId}`.
+- Il dettaglio mostra telefono e sito solo se restituiti dal backend; se la richiesta fallisce, la scheda riepilogativa resta utilizzabile.
+- Le richieste dettaglio sono protette da un contatore di selezione: risposte tardive di un negozio precedente non sovrascrivono la selezione corrente.
+- Nessun dato di contatto viene inventato e il dettaglio resta limitato ai campi realmente forniti dall'API.
+- Test di navigazione/dettaglio e casi di risposta fuori ordine sono rinviati alla campagna finale di Fase 1.
