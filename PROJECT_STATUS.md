@@ -412,3 +412,10 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Commits: `1cb32d51a8da86a11c2080faa0a0ac1105e25850` and safety fix `68ce7b107bcd46c0d2ec9e02bdce629c0111dadc`. Render deploy `dep-dcp3camt77fs73a6ce1g` is LIVE (28/12/2026 10:16:04Z). Startup logs confirm HTTP 200 and `plan=free`, with 7 Italian retailer records.
 - Verified Free coverage: Esselunga, Lidl, Aldi included; Iperal, Conad, Carrefour and Coop excluded. This does not activate the source or public offers endpoint.
 - Next: qualify upstream retailer terms for the three included retailers, then implement the shopper-initiated adapter and map-safe location policy.
+
+
+### AZ Labs — upstream rights gate (28/12/2026)
+
+- Free account coverage probe is verified: Esselunga, Lidl and Aldi included; four other listed retailers excluded. SRC-001 Superato, SRC-006 Superato.
+- Upstream rights are not cleared. AZ Labs expressly does not grant retailer rights. Esselunga's official app listing states that reproduction/publication/distribution of original content requires written consent; no sufficient downstream redistribution permission was found for Lidl or ALDI in this preliminary check.
+- Therefore SRC-002 product search is intentionally blocked (no credit spent), SRC-003 is blocked pending written permissions/adequate licences, and the live-source global gate remains OFF. No prices are exposed.
