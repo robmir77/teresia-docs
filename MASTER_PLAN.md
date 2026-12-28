@@ -13,7 +13,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-02 | Specifiche di dominio e UX | Flusso map-first, modello dati, API e regole confronto live | **75%** | Flussi UX, dizionario dati e OpenAPI preliminare pubblicati; allineamento completo e validazione tooling ancora aperti |
 | TER-03 | Fondazioni tecniche | Expo/Quarkus, CI, PostgreSQL/PostGIS, API catalogo, runtime e osservabilità | **85%** | CI backend/mobile verde, Neon/PostGIS operativo, Render LIVE e Flyway V1 verificata; backup, monitoraggio e smoke test HTTP da completare |
 | TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **60%** | DS49 acquisito; 8.004 candidati in staging e 4 Carrefour Express verificati/attivi nel catalogo PostGIS; copertura restante, verifica HTTP/mobile e attribuzione UI ancora aperte |
-| TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri | **0%** | Non avviata: dipende dal gate G1 e dai diritti sulle fonti |
+| TER-05 | Teresia Price Engine | Connettori proprietari per retailer, product matching, normalizzazione, provenienza, applicabilità geografica e ricerca live | **5%** | Contratto adapter/orchestratore esistenti; primo matcher deterministico GTIN/attributi aggiunto su main; CI in verifica; nessun connettore prezzi autorizzato, G1 ancora bloccante |
 | TER-06 | Preferiti e personalizzazione | Preferiti, impostazioni e privacy; eventuale account Fase 2 | **0%** | Non avviata; registrazione esclusa dalla Fase 1 |
 | TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione | **0%** | Non avviata |
 | TER-08 | Comparatore prezzi | Confronto live sulla mappa per prodotto equivalente, prezzo unitario, distanza e condizioni | **10%** | Fondazioni di normalizzazione e proiezione prezzo unitario, UI mobile e ordinamento omogeneo implementati e CI verificata; confronto live subordinato a TER-05/G1 |
@@ -371,3 +371,26 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 ### Gate G1 — stop condition after Free coverage verification (28/12/2026)
 
 The AZ Labs Free plan technically covers Esselunga, Lidl and Aldi, but AZ Labs does not grant upstream retailer rights. Preliminary official-source review found an explicit written-consent requirement for Esselunga content; redistribution rights for Lidl and ALDI remain unverified. Do not spend a product-search credit or enable the adapter until rights are cleared. Next action is retailer authorization or a different provider/source with documented downstream rights. `teresia.sources.live.enabled=false` remains mandatory.
+
+
+## Decisione di prodotto — Teresia Price Engine (28/12/2026)
+
+Teresia costruisce e possiede il proprio motore di raccolta autorizzata, normalizzazione, matching e ricerca. Nessun aggregatore esterno è una dipendenza core. I fornitori terzi possono essere solo sorgenti opzionali e sostituibili, dopo verifica dei diritti downstream.
+
+Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registrata come ADR-016 in `DECISIONS.md`.
+
+### Tranche attiva TER-05
+
+1. Contratto adapter e orchestratore provider-neutral già presenti; mantenere il gate globale fail-closed.
+2. Costruire catalogo prodotto canonico e matching conservativo: GTIN esatto; in assenza di GTIN, nome + marca + quantità/unità normalizzate; nessun merge fuzzy automatico.
+3. Completare modello di prezzo/offerta con provenienza, validità, loyalty, canale e ambito geografico.
+4. Separare i connettori per retailer dal dominio Teresia; nessuna dipendenza obbligatoria da aggregatori.
+5. Qualificare e integrare la prima fonte diretta solo dopo autorizzazione documentata.
+6. Mantenere ADR-008: prezzi/offerte live non persistiti per default; ogni deroga richiede licenza esplicita e nuova decisione.
+
+### Sequenza immediata
+
+- Completato primo componente `ProductIdentityMatcher` nel backend (commit `223f8ca6eec8c23cca9bdd430a9761758f613157`): GTIN esatto, fallback attributi forti e conflitti espliciti.
+- CI backend run `52275387210` in verifica al momento dell'aggiornamento; DAT-007 resta Da eseguire fino a esito CI.
+- Prossimo: catalogo/prodotto canonico e DTO di provenienza; poi policy di source registry e primo connettore autorizzato.
+- G1 resta indipendente dal completamento tecnico: nessuna fonte viene interrogata prima dell'autorizzazione.

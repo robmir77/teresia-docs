@@ -1,7 +1,7 @@
 # Teresia — Project Status
 
 - Data baseline: 2026-12-27; ultimo aggiornamento: 2026-12-28
-- Tranche attiva: TER-03 / TER-04 / TER-08 — fondazioni, catalogo e comparatore prezzi unitari
+- Tranche attiva: TER-05 — Teresia Price Engine proprietario; in parallelo TER-03 / TER-04 / TER-08
 - Prodotto: Teresia
 - Mercato iniziale: Italia
 - Pilot geografico scelto: Milano e hinterland
@@ -13,7 +13,7 @@
 
 ## Stato generale
 
-Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e allineate a MASTER_PLAN.md. Sono stime di completamento, non metriche di utilizzo o copertura commerciale.
+Percentuali aggiornate al 2026-12-28 sulla base dei deliverable verificati e allineate a MASTER_PLAN.md. Sono stime di completamento, non metriche di utilizzo o copertura commerciale.
 
 | Area | Stato | Avanzamento |
 |---|---|---:|
@@ -26,7 +26,7 @@ Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e all
 | CI/CD e ambienti | CI backend/mobile verde, Neon e Render LIVE; build nativa, backup/retention e monitoraggio da completare | **85%** |
 | Testbook e qualità | Casi API/catalogo e operativi registrati; smoke test HTTP, device, E2E e campagna completa ancora da eseguire | **30%** |
 
-**Avanzamento complessivo indicativo: 36%**, calcolato come media semplice delle fasi principali nel MASTER_PLAN (TER-00…TER-07, TER-09 e TER-10; TER-08 è trasversale e non viene conteggiata due volte).
+**Avanzamento complessivo indicativo: 38%**, calcolato come media semplice delle fasi principali nel MASTER_PLAN (TER-00…TER-07, TER-09 e TER-10; TER-08 è trasversale e non viene conteggiata due volte).
 
 ## Fatti verificati
 
@@ -419,3 +419,14 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Free account coverage probe is verified: Esselunga, Lidl and Aldi included; four other listed retailers excluded. SRC-001 Superato, SRC-006 Superato.
 - Upstream rights are not cleared. AZ Labs expressly does not grant retailer rights. Esselunga's official app listing states that reproduction/publication/distribution of original content requires written consent; no sufficient downstream redistribution permission was found for Lidl or ALDI in this preliminary check.
 - Therefore SRC-002 product search is intentionally blocked (no credit spent), SRC-003 is blocked pending written permissions/adequate licences, and the live-source global gate remains OFF. No prices are exposed.
+
+
+## Teresia Price Engine — decisione e prima implementazione (28/12/2026)
+
+- Decisione di prodotto: Teresia sviluppa e possiede motore, modello prodotto, matching, normalizzazione, ricerca e API. Non si adotta un aggregatore esterno come dipendenza core; eventuali feed terzi sono ingressi opzionali e sostituibili.
+- Specifica canonica: `PRICE_ENGINE_ARCHITECTURE.md`; decisione ADR-016.
+- Backend: commit `223f8ca6eec8c23cca9bdd430a9761758f613157` aggiunge `ProductIdentityMatcher` e test JUnit.
+- Matching: GTIN/EAN identico per corrispondenza esatta; in assenza di GTIN, nome, marca e quantità/unità normalizzate devono coincidere. GTIN diversi, marche/formati discordanti e dati incompleti non producono merge automatico. Nessun fuzzy matching.
+- CI backend run `52275387210` avviata; esito da acquisire. DAT-007 resta Da eseguire fino a CI verde.
+- Il matcher è una fondazione di dominio, non abilita prezzi live né persistenza. `teresia.sources.live.enabled=false`; nessun adapter prezzi attivo; G1 resta bloccante.
+- Avanzamento TER-05 **5%** per il primo deliverable di matching su main; avanzamento complessivo **38%**. Nessun deploy Render richiesto per questa libreria pura e nessuna modifica runtime.

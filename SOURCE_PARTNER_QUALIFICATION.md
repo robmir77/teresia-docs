@@ -153,3 +153,19 @@ La copertura Free è limitata a Esselunga, Lidl e Aldi, ma la disponibilità tec
 - **ALDI:** le pagine ufficiali espongono volantini e promozioni e precisano che disponibilità e validità possono variare per punto vendita; non è stata individuata in questa verifica una licenza che autorizzi Teresia a redistribuire il feed. Stato: non verificato, quindi bloccato.
 
 **Decisione tecnica:** non eseguire la ricerca prodotto `latte` e non consumare crediti finché il gate upstream non è risolto. Non abilitare l'adapter e mantenere `teresia.sources.live.enabled=false`. Percorso prioritario: richiesta di autorizzazione scritta ai retailer oppure selezione di una fonte che documenti diritti downstream sufficienti. La prova tecnica AZ Labs resta utile ma non abilita la pubblicazione.
+
+
+## Decisione architetturale Teresia — fonte vs motore (28/12/2026)
+
+Il prodotto non dipenderà da un aggregatore prezzi esterno. Teresia svilupperà e manterrà:
+- modello prodotto canonico e matching;
+- normalizzazione prezzo/promozione/condizioni;
+- motore di ricerca, ranking e applicabilità geografica;
+- API e presentazione mobile;
+- connettori interni specifici per ogni retailer/operatore.
+
+Le fonti devono comunque autorizzare il canale di accesso e gli usi previsti. La strategia preferita è l'integrazione diretta con retailer, cooperative o operatori; feed professionali di terzi sono ammessi solo come input opzionali, sostituibili e con diritti downstream espliciti. La tecnologia proprietaria non rende lecito acquisire contenuti senza autorizzazione.
+
+Non sviluppare scraping generico, crawler non autorizzati o bypass di protezioni. Il gate G1 resta chiuso finché non sono documentati titolarità, autorizzazioni, copertura, granularità negozio, freschezza, costi, retention e diritti di visualizzazione.
+
+Per l'architettura tecnica fare riferimento a `PRICE_ENGINE_ARCHITECTURE.md`.

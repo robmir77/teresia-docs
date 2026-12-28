@@ -125,3 +125,16 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Confini: questa ADR riguarda solo il rendering della mappa. Geocoding e routing restano separati secondo ADR-013; non viene introdotto alcun servizio di geocodifica.
 - Evidenza implementativa: teresia-mobile/main commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea`; CI e verifica device da completare con MOB-011.
 - Fonti: https://maplibre.org/maplibre-react-native/docs/setup/expo/ ; https://openfreemap.org/ ; https://openfreemap.org/tos/ .
+
+
+## ADR-016 — Teresia Price Engine proprietario
+
+- Stato: Accettata.
+- Contesto: l'obiettivo originario di Teresia è offrire ricerca e confronto prezzi tramite un servizio sviluppato e controllato dal progetto, evitando una dipendenza strutturale da aggregatori esterni.
+- Decisione: Teresia possiede il dominio prodotto, il matching, la normalizzazione prezzi/offerte, il motore di ricerca e ranking, le API e i connettori retailer. Ogni insegna/operatore avrà un adapter interno separato dietro un contratto provider-neutral. Aggregatori o fornitori terzi, se mai utilizzati, sono solo sorgenti opzionali e sostituibili, non il motore centrale.
+- Acquisizione: sono ammessi solo canali autorizzati (API/feed/accordi/export o import manuale con diritti adeguati). Nessuno scraping generico, bypass di protezioni o riutilizzo automatico di contenuti pubblici senza licenza.
+- Matching: GTIN/EAN esatto; in assenza di GTIN, fallback deterministico su nome, marca e quantità/unità normalizzate. Nessun merge fuzzy automatico; conflitti e dati incompleti restano irrisolti.
+- Prezzi: mantenere ADR-008 come default Fase 1, con risultati live/transitori e senza persistenza locale. Ogni futura cache o archiviazione richiede diritti specifici e una nuova decisione.
+- Geografia: una quotazione viene associata a un negozio fisico solo con identificativo e applicabilità di filiale esatti e verificati; prezzi online/CAP/nazionali non sono mappati a una filiale.
+- Conseguenze: il gate G1 resta obbligatorio per ciascuna fonte e ciascun uso. La presenza di una chiave o un endpoint tecnicamente accessibile non costituisce autorizzazione. Il motore può progredire indipendentemente dal completamento commerciale dei connettori.
+- Riferimento: `PRICE_ENGINE_ARCHITECTURE.md`; primo componente `ProductIdentityMatcher` nel backend commit `223f8ca6eec8c23cca9bdd430a9761758f613157`.

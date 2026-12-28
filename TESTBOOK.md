@@ -365,3 +365,12 @@ Le coordinate salvate sono quelle del link Google Maps “Calcola il percorso”
 
 
 | SRC-006 | AZ Labs account retailer coverage probe | `AZLABS_API_KEY` configured on Render Validation | Observe backend startup logs after deployment; verify HTTP 200 retailer directory, plan name and exact `includedInPlan` flags | Only zero-credit `/stores?country=it` called; no API key or raw payload logged; plan coverage recorded | Superato | Render deploy `dep-dcp3camt77fs73a6ce1g` LIVE; `plan=free`; included: Esselunga, Lidl, Aldi; excluded: Iperal, Conad, Carrefour, Coop |
+
+
+## Teresia Price Engine — matching identità prodotto (28/12/2026)
+
+| ID | Area | Prerequisiti / scenario | Passi | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| DAT-007 | Matching deterministico identità prodotto | Backend commit `223f8ca6eec8c23cca9bdd430a9761758f613157`; JUnit `ProductIdentityMatcherTest` | Eseguire CI backend; verificare GTIN identico, GTIN discordante, fallback nome+marca+quantità con unità equivalenti, conflitto marca/formato, dati insufficienti e GTIN invalido | Match solo su GTIN esatto o attributi forti completi; nessun merge su solo nome o su GTIN conflittuale; unità equivalenti normalizzate correttamente | Da eseguire | Commit `223f8ca6`; Backend CI run `52275387210` in verifica al momento dell'aggiornamento |
+
+Nota: DAT-007 verifica solo la logica di identità in memoria. Non dimostra ancora catalogo persistente, matching su dati reali, qualità EAN delle fonti o integrazione con offerte/store. I test manuali e la campagna E2E restano consolidati alla fine della Fase 1.

@@ -550,3 +550,15 @@
 - Reviewed official retailer legal/offer pages after verifying AZ Labs Free coverage. Esselunga's official app listing states that copying, publishing or distributing its original content requires written consent. Lidl and ALDI public pages describe their offer content but do not establish a downstream redistribution licence for Teresia.
 - AZ Labs terms do not grant rights from retailers. As a result no `latte` product query was issued and no search credit was consumed.
 - SRC-001 and SRC-006 Superato. SRC-002 and SRC-003 Bloccato pending written authorization or a provider with adequate documented rights. Global live source gate remains OFF.
+
+
+## 2026-12-28 — Decisione e avvio Teresia Price Engine proprietario
+
+- Confermata la direzione originaria del prodotto: Teresia possiede il proprio motore di raccolta autorizzata, normalizzazione, matching, ranking e ricerca. Nessun aggregatore esterno è una dipendenza core; eventuali provider terzi possono essere solo fonti opzionali e sostituibili.
+- Creato `PRICE_ENGINE_ARCHITECTURE.md` con moduli, flusso di ricerca, schema concettuale, regole geografiche, provenance, sicurezza e roadmap.
+- Registrata ADR-016 in `DECISIONS.md`.
+- Backend commit `223f8ca6eec8c23cca9bdd430a9761758f613157`: aggiunti `ProductIdentityMatcher` e test JUnit.
+- Matching conservativo: GTIN identico; in assenza di GTIN, nome, marca e quantità/unità normalizzate; GTIN discordanti e attributi conflittuali non vengono uniti. Nessun fuzzy matching automatico.
+- CI backend run `52275387210` in verifica al momento della registrazione; DAT-007 non è ancora marcato Superato.
+- Nessun adapter retailer prezzi attivato, nessuna query commerciale eseguita, nessun prezzo persistito, nessun deploy. Il global gate `teresia.sources.live.enabled=false` resta OFF e G1 resta bloccante.
+- TER-05 avviata al 5%; avanzamento complessivo resta 38% secondo il calcolo del Master Plan.
