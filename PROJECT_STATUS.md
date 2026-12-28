@@ -367,3 +367,13 @@ Tutti e quattro sono `ACTIVE`, associati al retailer Carrefour e alla fonte DS49
 
 Verifica Neon: 4 stores totali/attivi; 8.004 candidati in staging, 4 ACCEPTED e 8.000 PENDING_REVIEW. La query PostGIS per un raggio di 5 km da Piazza Duomo restituisce i quattro negozi con distanze 1,25 / 1,41 / 2,77 / 3,09 km. La route HTTP pubblica e il test su device devono ancora essere verificati.
 - TER-04 aggiornato al 60%; avanzamento complessivo 38%. TER-01 25%; G1 offerte live ancora aperto.
+
+
+## Cartografia mobile senza Google Billing — 2026-12-28
+
+- Mobile `main` aggiornato al commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea`: MapLibre React Native 11.5.2 + OpenFreeMap Positron.
+- Rimossi `react-native-maps`, il plugin Google Maps Android e la dipendenza da `GOOGLE_MAPS_ANDROID_API_KEY`; app config ora richiede soltanto `EXPO_PUBLIC_API_BASE_URL`.
+- Mantenute le API backend e le funzionalità di ricerca negozi/prezzi, marker, selezione e posizione del dispositivo. In caso di errore della cartografia, l'elenco risultati resta disponibile e viene mostrato un messaggio.
+- OpenFreeMap pubblico dichiara servizio gratuito, uso commerciale consentito, nessuna API key/registrazione e nessun limite pubblicato di richieste/visualizzazioni. Servizio best-effort senza SLA e senza garanzia di continuità: la gratuità del provider non garantisce gratuità dell'intero prodotto o dell'infrastruttura.
+- La CI mobile e la build APK nativa sono ancora da verificare. Expo Go non è supportato da MapLibre: usare `npx expo prebuild --platform android` e una build Gradle.
+- Test manuale MOB-011 da eseguire sul dispositivo. Percentuali complessive invariate: TER-01 25%, TER-04 60%, progetto 38%.

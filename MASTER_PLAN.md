@@ -337,3 +337,13 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - La query PostGIS equivalente a nearby su raggio 5 km dal centro di Milano restituisce quattro negozi con distanze 1,25–3,09 km.
 - 8.000 candidati restano PENDING_REVIEW; nessuna promozione automatica. Test HTTP esterno e verifica su device ancora aperti.
 - Avanzamento complessivo indicativo **38%**; G1 offerte live resta separato e non superato.
+
+
+## 2026-12-28 — Cartografia gratuita MapLibre + OpenFreeMap
+
+- Decisione di rendering mappa: sostituire `react-native-maps` / Google Maps Android con `@maplibre/maplibre-react-native` e stile vettoriale Positron da OpenFreeMap (`https://tiles.openfreemap.org/styles/positron`).
+- Mobile commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea` su `main`: rimosso il plugin Google Maps e la variabile `GOOGLE_MAPS_ANDROID_API_KEY`; aggiunto il plugin MapLibre; mantenuti Expo Location, backend API, catalogo, marker negozi/prezzi, selezione e distanze; aggiunto messaggio di fallback in caso di mancato caricamento cartografico.
+- Nessun account Google Billing, carta o API key richiesti per la cartografia OpenFreeMap pubblica. Il servizio dichiara uso commerciale consentito e nessun limite pubblicato di richieste/visualizzazioni; è però best-effort, senza SLA e senza garanzia di continuità. Non equivale a costo zero per l'intera infrastruttura Teresia.
+- MapLibre è codice nativo: Expo Go non è supportato; occorre rigenerare Android con Expo Prebuild ed eseguire una nuova build APK.
+- CI mobile sul commit: da verificare. Test su dispositivo della mappa, marker, geolocalizzazione e fallback: MOB-011, Da eseguire.
+- Percentuali TER-01 25%, TER-04 60% e avanzamento complessivo 38% invariati fino a CI e verifica su device. Nessuna promozione Production.

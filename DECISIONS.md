@@ -113,3 +113,15 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Decisione: adottare uno stile fresco e giocoso. Il concept approvato usa un carrello della spesa integrato con un pin geografico, palette blu navy/verde/arancione/bianco e wordmark Teresia. La splash screen riprende lo stesso linguaggio visivo e lo slogan “Trova. Confronta. Risparmia.”.
 - Conseguenze: il concept generato resta il riferimento creativo. Prima dell'integrazione occorre produrre asset separati e adatti alle specifiche Android/iOS. Prima di uniformare le schermate occorre definire e approvare un design system completo (token, tipografia, spaziature, componenti, stati, accessibilità e regole responsive).
 - Limiti: il mockup composito generato non è l'icona finale pronta per il bundle e non prova l'avvenuta integrazione nell'app.
+
+
+## ADR-015 — Rendering cartografico gratuito per il pilot Teresia
+
+- Stato: Accettata per Fase 1/pilot tecnico; soggetta a verifica su dispositivo e monitoraggio disponibilità.
+- Contesto: l'utente ha richiesto di non attivare Google Billing e di non introdurre costi cartografici obbligatori. Il prototipo utilizzava `react-native-maps` con Google Maps SDK Android e chiave API.
+- Decisione: sostituire il rendering con `@maplibre/maplibre-react-native` 11.5.2 e usare l'istanza pubblica OpenFreeMap con stile Positron (`https://tiles.openfreemap.org/styles/positron`). Rimuovere la dipendenza da `GOOGLE_MAPS_ANDROID_API_KEY` e il plugin `react-native-maps`. Mantenere Expo Location per il consenso/recupero posizione e le API backend/PostGIS esistenti per negozi e distanze.
+- Costi e termini: OpenFreeMap dichiara istanza pubblica gratuita, nessun limite pubblicato a richieste/visualizzazioni, uso commerciale consentito e nessuna API key/registrazione; il servizio è as-is, best-effort, senza SLA né garanzia di continuità. Questa ADR non garantisce costo zero per hosting, database, geocoding, routing o altri componenti Teresia.
+- Conseguenze tecniche: MapLibre contiene codice nativo e non funziona in Expo Go; è necessario rigenerare il progetto Android con Expo Prebuild e compilare un nuovo APK. Attribution viene gestita da MapLibre. La UI deve mantenere utilizzabile l'elenco anche se il servizio cartografico non è raggiungibile.
+- Confini: questa ADR riguarda solo il rendering della mappa. Geocoding e routing restano separati secondo ADR-013; non viene introdotto alcun servizio di geocodifica.
+- Evidenza implementativa: teresia-mobile/main commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea`; CI e verifica device da completare con MOB-011.
+- Fonti: https://maplibre.org/maplibre-react-native/docs/setup/expo/ ; https://openfreemap.org/ ; https://openfreemap.org/tos/ .

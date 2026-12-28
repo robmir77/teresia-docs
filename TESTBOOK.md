@@ -329,7 +329,7 @@ Registro esecuzioni:
 | ID | Area | Prerequisiti / scenario | Passi automatici | Risultato atteso | Stato | Evidenza |
 |---|---|---|---|---|---|---|
 | CAT-009 | Promozione controllata candidati a catalogo | DS49 candidate; pagina ufficiale Carrefour attiva e indirizzo corrispondente; coordinate dal link mappa ufficiale | Riconciliare retailer; promuovere 4 record in stores; eseguire query PostGIS nearby equivalente | Quattro store ACTIVE associati a Carrefour e fonte approvata; distanza calcolata; nessun logo non autorizzato | Superato | Neon SQL 28/12/2026; 4 stores; 4 candidates ACCEPTED; coordinate ufficiali store locator; query PostGIS 5 km |
-| CAT-010 | Smoke test HTTP nearby con catalogo reale | Render Validation LIVE; quattro store attivi | Chiamare GET /api/v1/stores/nearby?lat=45.4642&lon=9.1900&radiusKm=5 | HTTP 200 con quattro store e distanze coerenti con query DB | Da eseguire | Route HTTP non raggiungibile dagli strumenti di verifica di questa sessione; da eseguire da browser/app |
+| CAT-010 | Smoke test HTTP nearby con catalogo reale | Render Validation LIVE; quattro store attivi | Chiamare GET /api/v1/stores/nearby?lat=45.4642&lon=9.1900&radiusKm=5 | HTTP 200 con quattro store e distanze coerenti con query DB | Superato | Risposta HTTP reale fornita dall'utente il 28/12/2026: Via Fontana 1.246 m; Via Cosseria 1.413 m; Via Giovanni da Milano 2.774 m; Viale Gran Sasso 3.089 m; coordinate e locationVerifiedAt presenti; distanceType=straight_line |
 
 Fonti ufficiali di verifica:
 - Carrefour Express Via Cosseria 1: https://www.carrefour.it/punti-vendita/carrefour-express-milano-via-cosseria-n1-5298.html
@@ -338,3 +338,10 @@ Fonti ufficiali di verifica:
 - Carrefour Express Viale Gran Sasso 3: https://www.carrefour.it/punti-vendita/carrefour-express-milano-viale-gran-sasso-3-5252.html
 
 Le coordinate salvate sono quelle del link Google Maps “Calcola il percorso” delle pagine ufficiali, non un'approssimazione generata. Il campo di accuratezza metrica resta NULL perché Carrefour non dichiara un raggio di precisione.
+
+
+## Cartografia MapLibre / OpenFreeMap — 2026-12-28
+
+| ID | Area | Prerequisiti / scenario | Passi | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| MOB-011 | Mappa nativa MapLibre e cartografia OpenFreeMap | APK Android rigenerato dopo il commit mobile `6af9c5fe`; connessione Internet; backend Validation disponibile | Installare APK; aprire la schermata; verificare rendering e attribution; spostare/zoomare la mappa; caricare Negozi; selezionare marker e card; concedere/negare posizione e riprovare; ripetere con rete disattivata/riattivata | Stile Positron visibile; marker negozi/prezzi interattivi; centro mappa aggiornato dopo pan; posizione utente visibile solo dopo consenso; API e distanze invariate; in errore tile messaggio chiaro e lista ancora consultabile; nessuna chiave Google richiesta | Da eseguire | Implementazione mobile su main commit 6af9c5fe; CI e prova device da verificare |

@@ -73,3 +73,32 @@ Nessuna registrazione, API key o richiesta API è stata effettuata. La prova tec
 - Valutazione aggiornata: Geoapify è il candidato raccomandato per un PoC limitato di geocoding/autocomplete, non ancora approvato per integrazione. Prima del PoC: esaminare DPA e sub-responsabili, finalità/categorie dati, retention, endpoint, attribuzione, limiti e gestione della chiave.
 - Fonti ufficiali: https://www.geoapify.com/pricing/ ; https://apidocs.geoapify.com/docs/geocoding/ ; https://www.geoapify.com/maps-geocoding-routing-apis-gdpr-compliant-application/ ; https://www.geoapify.com/terms-and-conditions/ . Consultate il 28 dicembre 2026.
 - Nessun account o API key creato e nessuna chiamata effettuata.
+
+
+## Addendum 2026-12-28 — MapLibre + OpenFreeMap per rendering Fase 1
+
+### Decisione tecnica per il pilot
+
+- Rendering mobile: `@maplibre/maplibre-react-native` 11.5.2, licenza MIT, nativo Android/iOS e compatibile con React Native >=0.80 secondo la documentazione del progetto.
+- Tile/style: OpenFreeMap pubblico, stile Positron: `https://tiles.openfreemap.org/styles/positron`.
+- La pagina ufficiale OpenFreeMap dichiara istanza pubblica gratuita, nessun limite pubblicato a visualizzazioni/richieste, nessuna registrazione/API key/cookie e uso commerciale consentito. Attribution MapLibre/OpenMapTiles/OpenStreetMap gestita dal renderer.
+- Limiti: servizio pubblico as-is/best-effort, nessun SLA o supporto personalizzato, nessuna garanzia di disponibilità o continuità; i termini possono cambiare. Non è una garanzia di costo zero per backend, database, geocoding o l'intero prodotto.
+- Nessuna chiamata a Google Maps Platform e nessuna fatturazione Google attivata. Nessuna API key Google richiesta dalla build mobile dopo il commit di migrazione.
+- Il servizio pubblico OSM standard `tile.openstreetmap.org` non viene usato come fallback: resta soggetto a policy separata e restrittiva.
+
+### Stato implementazione
+
+- Mobile `main` commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea`: MapLibre plugin Expo, rimozione `react-native-maps`/Google key, marker negozi/prezzi e posizione, centro mappa aggiornato, messaggio di errore cartografia.
+- Necessaria nuova build nativa Android; Expo Go non supportato.
+- CI e verifica su dispositivo ancora da eseguire; Testbook MOB-011 aperto.
+
+### Fonti ufficiali
+
+- MapLibre Expo setup: https://maplibre.org/maplibre-react-native/docs/setup/expo/
+- MapLibre getting started: https://maplibre.org/maplibre-react-native/docs/setup/getting-started/
+- MapLibre API Map/Camera/Marker: https://maplibre.org/maplibre-react-native/docs/components/map/ ; https://maplibre.org/maplibre-react-native/docs/components/camera/ ; https://maplibre.org/maplibre-react-native/docs/components/annotations/marker/
+- OpenFreeMap: https://openfreemap.org/
+- OpenFreeMap quick start: https://openfreemap.org/quick_start/
+- OpenFreeMap ToS (19/12/2026): https://openfreemap.org/tos/
+
+Questa scelta riguarda esclusivamente il rendering della cartografia. Geocoding e routing restano separati e continuano a richiedere qualificazione specifica; nessun nuovo provider di geocoding è stato attivato.

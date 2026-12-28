@@ -508,3 +508,14 @@
 - Verifica SQL PostGIS equivalente alla nearby per 5 km da Piazza Duomo: quattro risultati ordinati a 1,25 / 1,41 / 2,77 / 3,09 km. Totale DB: 4 stores ACTIVE.
 - Smoke test HTTP esterno e prova su device non eseguiti dagli strumenti disponibili; CAT-010 resta Da eseguire.
 - TER-04 passa al 60%; progetto complessivo 38%.
+
+
+## 2026-12-28 — Sostituzione Google Maps con MapLibre e OpenFreeMap
+
+- L'utente ha esplicitato il vincolo di non attivare Google Billing e di evitare spese cartografiche.
+- Verificata la documentazione ufficiale MapLibre: supporto React Native >=0.80 e setup Expo tramite config plugin; il modulo richiede codice nativo e una nuova build, non funziona in Expo Go.
+- Verificata la documentazione/ToS OpenFreeMap: istanza pubblica dichiarata gratuita, senza limiti pubblicati di richieste/visualizzazioni, senza API key/registrazione; uso commerciale consentito; attribution automatica con MapLibre; servizio best-effort, senza SLA e fornito as-is.
+- Mobile commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea` su main: dependency MapLibre 11.5.2, config plugin, stile Positron, rimozione react-native-maps e Google Maps key, marker nativi MapLibre, gestione centro mappa, marker posizione utente tramite Expo Location, stato errore cartografia e aggiornamento README/.env.example.
+- La logica backend, i contratti REST, i dati catalogo, il calcolo distanze e la UX ricerca non sono stati modificati.
+- CI GitHub Actions e test APK/device non ancora confermati al momento della registrazione. MOB-011 aperto. Non dichiarare la build pronta finché la CI non è conclusa e il codice non è stato controllato.
+- Nessun Google Billing o metodo di pagamento attivato. La gratuità riguarda la cartografia pubblica, non i costi complessivi di hosting/database; OpenFreeMap non fornisce SLA e può modificare/discontinuare il servizio.
