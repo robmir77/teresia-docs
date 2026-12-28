@@ -177,3 +177,10 @@ Modifiche da coprire nella campagna:
 
 - I test automatici sono stati aggiunti ma non ancora dichiarati superati: esito CI da acquisire.
 - L'orchestratore non è esposto dall'endpoint e non attiva alcuna fonte; G1 resta aperto.
+
+
+### Nuovi casi — validazione payload offerta
+
+| ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
+|---|---|---|---|---|---|---|
+| API-018 | Validazione payload offerta | Record Offer normalizzato | Costruire payload con identità/prezzo/valuta/EAN/date validi e casi malformati | Payload coerenti accettati; prezzo negativo, valuta/EAN non validi e intervallo invertito rifiutati | Da eseguire | Backend `d589aaf`; test `43b7506`; CI da acquisire |
