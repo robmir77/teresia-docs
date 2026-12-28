@@ -115,3 +115,15 @@ Ultimo aggiornamento dataset indicato: **03/12/2026**.
 - **Offerte e prezzi:** la licenza del dataset DS49 non autorizza contenuti promozionali dei retailer; G1 offerte resta separato.
 - **Immagini/loghi:** nessun diritto acquisito tramite questo dataset; fallback neutro.
 - **Stato tecnico:** fonte registrata su Neon come APPROVED per il catalogo; CSV non ancora scaricato né importato. Cinque retailer master creati; nessun negozio attivato.
+
+
+### Accesso programmatico ufficiale (CKAN Data API) — verifica 28/12/2026
+
+La scheda della risorsa espone la Data API CKAN del portale:
+- Root API: `https://dati.comune.milano.it/api/3/action/`
+- Azione di ricerca: `datastore_search`
+- Azione SQL: `datastore_search_sql`
+- Resource ID: `95ef10f2-c825-451d-aa3d-6ff4ed7fd267`
+- Esempio ufficiale documentato: `https://dati.comune.milano.it/api/3/action/datastore_search?resource_id=95ef10f2-c825-451d-aa3d-6ff4ed7fd267&limit=5`
+
+Questa è una modalità di accesso documentata dal portale, ma in questa sessione le richieste HTTP/API non sono risultate raggiungibili dall'ambiente di esecuzione. Il CSV non è quindi considerato acquisito. Per procedere all'import occorre avere il file CSV originale o un export completo della DataStore API; non basta un campione di cinque righe. I record saranno filtrati e verificati prima dell'attivazione.
