@@ -191,3 +191,12 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Backend CI run **52247178309** sul commit `d03b7b975ff55ae29557671e7eaf58509d02809f` completata con esito **success**. Mobile CI run **52248014089** sul commit `cd03f4031e3f4579b07040baac65779f5fca3153` ancora **in progress**; nessuna dichiarazione di CI mobile superata finché il workflow non termina.
 
 - Mobile CI run **52248014089** sul commit `cd03f4031e3f4579b07040baac65779f5fca3153` completata con esito **success**. La correzione del badge è quindi coperta dai controlli automatici; VIS-005 e il nuovo controllo di stato restano da verificare manualmente a fine Fase 1.
+
+
+### Aggiornamento — 28 dicembre 2026, ricerca robusta e adapter
+
+- Mobile commit 1b4e7bd3cd4e7d178d1ad1c99f7f38d14a4b0c92: errori della ricerca offerte distinti per codice applicativo/rete; mostrati codice e request ID backend quando disponibili. L'assenza di fonti autorizzate è esplicitata come gate G1 aperto.
+- Backend commit be5a2c2ce2591baa56501332c59e9baac3c48689: creato OfferSourceAdapter provider-neutral con criteri di ricerca, risposta fonte e campi normalizzati per offerte/prezzi/validità/condizioni/provenienza.
+- Nessun provider implementato o attivato; nessun payload commerciale richiesto o persistito. L'endpoint /api/v1/offers/map continua a rispondere fail-closed 503 senza fonti autorizzate.
+- Backend CI run 52248626893 in stato queued al controllo. Mobile CI dell'ultimo commit non ancora restituita dal controllo; da acquisire.
+- Test manuali restano Da eseguire nella campagna finale. Percentuali prudenti invariate: progetto 35%, design system 55%.
