@@ -672,3 +672,14 @@
 - Analisi web preliminare: l'URL `/q/search?q=latte` è una pagina web di ricerca. Le analisi indipendenti disponibili descrivono il sito come SSR Nuxt, ma la struttura effettiva non è ancora verificata su fixture autorizzata. Non si introduce scraping o dipendenza da provider terzi.
 - Nessuna chiamata al sito, nessun dato acquisito e nessun deploy richiesto per la sola discovery.
 - Prossimo step: ricevere/archiviare comunicazione scritta e fixture HTML autorizzata, poi implementare parser e adapter diretto Lidl con test.
+
+
+## 2026-12-28 — Lidl JSON endpoint e adapter preliminare
+
+- Il project owner ha fornito la route diretta `www.lidl.it/q/api/search` con locale/assortment IT, fetchsize 48, offset e versione 2.1.0.
+- Il confronto con implementazioni pubbliche indipendenti cross-country ha identificato il contratto preliminare `items[].gridbox.data`, EAN in `gridbox.meta.ean`, prezzi in `data.price` e copertura `numFound`/`offset`. Riferimenti: `fwhite2104/drinks-tracker`, `Brueggy/koerb`, `jgalea/grocery-cli`.
+- Creati parser e adapter Java; chiamata diretta Lidl, Accept `application/mindshift.search+json`, parametri IT, max 48 risultati e pacing 1 secondo. Nessun aggregatore terzo.
+- Creati test parser su fixture sintetiche. Non è stato possibile acquisire una risposta HTTP live italiana dall'ambiente di lavoro (DNS esterno non disponibile); DAT-031 resta bloccato.
+- Il catalogo è considerato nazionale e non viene associato a negozi. Prezzo precedente non esposto nella mappa finché il DTO non supporta un campo dedicato.
+- Nessuna chiamata live effettuata; fonte in Neon resta disabilitata/PENDING, nessun grant PRICE APPROVED, gate globale live OFF.
+- CI e deploy sono da confermare sul commit finale.
