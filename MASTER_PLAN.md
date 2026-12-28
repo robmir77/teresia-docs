@@ -247,3 +247,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - **Correzione stato deploy:** Render ha completato il deploy automatico dep-dcp1jba9lscs73di3p00 sul commit backend 9483997 con stato **LIVE** alle 08:12:56Z. È stato avviato dal trigger automatico new_commit, non da un comando di deploy manuale. Il runtime è quindi aggiornato in Validation; non è stata effettuata alcuna promozione Production. La verifica HTTP applicativa degli endpoint resta separata e non è stata eseguita.
+
+
+- **Ultima verifica mobile:** dopo il commit di rifinitura etichette 82df858efa126c4e0edcf33c9d5ced4a946d6a2c, Mobile CI run **52254641618** completata con esito **success** (TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze). La campagna manuale MOB-008 resta aperta.
