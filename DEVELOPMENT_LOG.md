@@ -485,3 +485,15 @@
 - Introdotta migration backend V2 `store_import_candidates` per conservare i record in staging, con raw_record, fonte, data snapshot, flag qualità e stato PENDING_REVIEW. La tabella è separata da stores e non ha esposizione pubblica.
 - Backend CI run 52264968732: success. Render deploy Validation dep-dcp2jp15efls73fhm6v0 avviato automaticamente sul commit 8b004ffd; completamento da verificare.
 - Nessun record ancora promosso al catalogo pubblico; nessuna percentuale aumentata.
+
+
+## 2026-12-28 — DS49 staging import completato
+
+- Render Validation deploy `dep-dcp2jp15efls73fhm6v0` sul commit backend `8b004ffd5b6ae95e8f0635ae2d381369da0b4264` terminato LIVE alle 09:22:11Z.
+- Backend CI run `52264968732` conclusa success.
+- Verificata su Neon la migration V2 e creata la tabella `store_import_candidates`, separata dal catalogo pubblico.
+- Importati 8.004 record con settore Alimentare/Alimentare ittico in 17 batch; tutti 8.004 PENDING_REVIEW. Import idempotente su chiave source_id/source_ref.
+- Distribuzione: 14 ATECO supermercati, 161 ATECO minimarkets tra i candidati alimentari, 7.829 altri record alimentari. 7.884 coordinate convertite in geography PostGIS, 120 mancanti. Flag di qualità conservano anomalie; raw_record conserva tutte le 18 colonne.
+- Query ST_Distance eseguita con successo sui candidati; verifica sample ha evidenziato anche una farmacia con classificazione settore alimentare, correttamente marcata SPECIAL_CATEGORY e MIXED_SECTOR per revisione.
+- Conteggio catalogo pubblico `stores=0` confermato dopo l'import: nessuna attività non verificata è visibile su nearby.
+- TER-04 passa al 55%, avanzamento complessivo 37%. CAT-005, CAT-006 e CAT-008 Superati; CAT-003, CAT-004 e CAT-007 ancora aperti.
