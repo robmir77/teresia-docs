@@ -584,3 +584,11 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - Il catalogo attualmente contiene quattro Carrefour Express verificati nell'area Milano. Non vengono aggiunti ALDI H371 o altri negozi finché coordinate e applicabilità non sono documentate.
 - Stato prodotto: la demo può dimostrare mappa, ricerca negozi, filtri e dettaglio dei punti vendita verificati. La ricerca prezzi live resta correttamente indisponibile fino al superamento di G1; non mostra dati fittizi.
 - TER-05 resta 12%, avanzamento complessivo 38%. Non si aumenta la percentuale sulla sola presenza del test o del codice in attesa di CI.
+
+
+### Verifica Mobile CI — avvio demo map-first (28/12/2026)
+
+- Mobile CI run 52285218405 sul commit 8c964f91ec54c9c48cab24b7dc678518e1e65674 completata con esito SUCCESS.
+- Il controllo automatico include TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze di produzione.
+- DAT-042 resta Da eseguire per la verifica su build Android nativa e device: la CI non esegue Gradle assembleRelease né installa l'app su smartphone.
+- La nuova schermata iniziale carica il catalogo negozi solo quando EXPO_PUBLIC_API_BASE_URL è configurato; il test su device deve confermare risposta backend, marker, lista e comportamento di errore.
