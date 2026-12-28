@@ -197,3 +197,13 @@ Modifiche da coprire nella campagna:
 | API-021 | Comparatore | Prezzo confezione + prezzo unitario | Fornire prezzo confezione e quantità netta esplicita (es. 500 g, 750 ml) | Conserva il prezzo confezione e calcola €/kg o €/l | Da verificare in CI |
 | API-022 | Comparatore | Confronto unità compatibili | Confrontare g/kg, ml/l, conteggi, m/cm e m² | Normalizza nella stessa unità di riferimento; non confronta dimensioni o valute diverse | Da verificare in CI |
 | API-023 | Comparatore | Quantità sconosciuta | Omettere quantità o fornire unità ambigua | Prezzo confezione disponibile, prezzo unitario non disponibile; nessuna stima | Da verificare in CI |
+
+
+### Nuovi casi — quantità confezione, prezzo unitario e UI
+
+| ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
+|---|---|---|---|---|---|---|
+| API-024 | Modello offerta | OfferSourceAdapter aggiornato | Creare un'offerta con prezzo confezione, quantità netta e unità esplicite; verificare la normalizzazione | Prezzo confezione invariato e prezzo unitario calcolato nella dimensione di riferimento corretta | Da eseguire | Backend 51766ef; test fb44442/8f2471f; CI più recente da acquisire |
+| API-025 | Prezzo quotato da fonte | Fonte di test con denominatore esplicito (es. 0,149 €/100 ml) | Normalizzare il prezzo quotato senza inventare la quantità confezione | Conversione a €/l corretta; denominatore assente o non supportato non confrontabile | Da eseguire | Backend 51766ef; test fb44442; CI da acquisire |
+| API-026 | Integrità quantità confezione | Payload Offer | Omettere una sola tra quantità e unità oppure fornire quantità nulla/negativa | Payload incoerente rifiutato; nessun prezzo unitario stimato | Da eseguire | Test fb44442/8f2471f; CI da acquisire |
+| MOB-008 | Prezzo confezione e unitario | Risposta API con packageQuantity/packageUnit e unitAmount/unit | Verificare scheda selezionata e card risultati con e senza quantità; provare ordinamento unitario su unità/valute omogenee ed eterogenee | Prezzo confezione sempre visibile; quantità e prezzo unitario mostrati solo se disponibili; ranking non confronta unità o valute differenti | Da eseguire | Mobile b70e7d6/28eac26; CI da acquisire; device test finale |
