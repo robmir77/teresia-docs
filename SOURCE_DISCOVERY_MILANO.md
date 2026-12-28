@@ -127,3 +127,14 @@ La scheda della risorsa espone la Data API CKAN del portale:
 - Esempio ufficiale documentato: `https://dati.comune.milano.it/api/3/action/datastore_search?resource_id=95ef10f2-c825-451d-aa3d-6ff4ed7fd267&limit=5`
 
 Questa è una modalità di accesso documentata dal portale, ma in questa sessione le richieste HTTP/API non sono risultate raggiungibili dall'ambiente di esecuzione. Il CSV non è quindi considerato acquisito. Per procedere all'import occorre avere il file CSV originale o un export completo della DataStore API; non basta un campione di cinque righe. I record saranno filtrati e verificati prima dell'attivazione.
+
+
+## Fonte complementare per medie e grandi strutture — Regione Lombardia 2026
+
+- Pagina ufficiale: https://www.regione.lombardia.it/attivita-produttive-imprese/commercio/commercio-al-dettaglio-in-sede-fissa/consistenza-commercio-al-dettaglio-sede-fissa
+- Rilevazione: 30/06/2026, decreto D.D.U.O. 12 ottobre 2026 n. 13384.
+- Archivio ZIP pubblicato: https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/11-attivita-produttive-imprese/01-commercio/01-commercio-al-dettaglio-in-sede-fissa/red-consistenza-commercio-al-dettaglio-sede-fissa/allegati/Rilevaz_OssCom_30062026.zip
+- La Regione dichiara che il pacchetto contiene anagrafiche di medie e grandi strutture, incluse denominazione, indirizzo e superfici alimentari/non alimentari; per gli esercizi di vicinato il dettaglio anagrafico è integrativo e può essere parziale.
+- Qualità geospaziale: la Regione specifica che le coordinate delle grandi strutture sono georeferenziate puntualmente, mentre per esercizi di vicinato e medie strutture la georeferenziazione è massiva/automatica. Non trattare quindi tutte le coordinate come equivalenti.
+- Il download ZIP non è riuscito nell'ambiente di questa sessione; nessun record è stato importato. La fonte è identificata come candidata ufficiale complementare, non ancora acquisita né riconciliata con i retailer.
+- Regola d'import: medie/grandi strutture alimentari possono diventare candidati solo dopo parsing del pacchetto, verifica indirizzo, classificazione alimentare, insegna/operatore e controllo puntuale delle coordinate; stato iniziale PENDING_VERIFICATION finché non completati i controlli.
