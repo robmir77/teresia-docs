@@ -472,3 +472,12 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Configurazione ALDI_SEARCH_URL e ALDI_SERVICE_POINT con default disabled; nessuna chiamata ALDI eseguita dal backend, nessun prezzo persistito, global gate teresia.sources.live.enabled=false invariato.
 - Backend CI run 52283545708 sul commit 5cc0086 completata SUCCESS (job verify); Render deploy dep-dcp49obki81s73aqcfcg sullo stesso commit LIVE il 2026-12-28 alle 11:18:28Z. I log confermano avvio Quarkus 3.40.2.1, validazione di 6 migrazioni Flyway e schema DB aggiornato. Questo valida build e deploy, non abilita la fonte: gate globale OFF, ALDI PENDING/disabilitata e nessun prezzo acquisito.
 - TER-05 resta al 12% e overall al 38%: adapter iniziale e fixture sono deliverable parziali, mentre G1, autorizzazione scritta, paginazione, store mapping e prova runtime restano aperti.
+
+
+### Evidenza ufficiale service point H371 — 28/12/2026
+
+- La ricerca sul locator ufficiale ALDI ha identificato il percorso store `/Milano/Via-Cenisio-11/H371`: ALDI Via Cenisio 11, 20154 Milano. Fonte ufficiale: https://www.aldi.it/punti-vendita-e-orari-di-apertura/l/Milano/Via-Cenisio-11/H371
+- Il codice `H371` coincide quindi con l'identificativo del punto vendita ALDI di Via Cenisio 11, Milano. La corrispondenza tra il codice e la filiale è verificata dal locator ufficiale; non è ancora una prova sufficiente che il payload del product-search-suggestion sia prezzo specifico per quella filiale o che ogni prodotto sia fisicamente disponibile.
+- Il retailer ALDI è già presente in Neon come `brand_key=aldi`, ID `006b55fe-6233-4675-aeb5-e1562042b43b`, ACTIVE; `logo_rights_status=NOT_AVAILABLE`. Non usare logo ALDI finché non autorizzato.
+- Non esiste ancora un record in `stores` per Via Cenisio 11. Le coordinate reperite da directory terze non sono state considerate coordinate verificate e non sono state inserite. Nessuna riga negozio creata, nessuna offerta associata.
+- Prossimo gate geografico: acquisire coordinate affidabili e verificare la semantica del campo `servicePoint` con ALDI; poi creare il record negozio con provenienza e accuratezza documentate. La fonte prezzi rimane PENDING/disabilitata e il gate globale OFF.
