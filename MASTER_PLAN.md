@@ -438,6 +438,6 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - L'adapter usa solo l'endpoint configurato, filtra localmente la pagina ricevuta e segnala partial quando il catalogo è troncato. Ricerca testuale lato provider e paginazione restano da qualificare.
 - Neon Validation: fonte Esselunga registrata ma `enabled=false`, `rights_status=PENDING`, 0 grant PRICE approvati.
 - Corretto il rights check per gli adapter con retailer scope: una ricerca generale verifica il grant del retailer posseduto dall'adapter, senza richiedere un grant source-wide.
-- CI iniziale ha rilevato l'endpoint config vuoto non compatibile con il converter SmallRye; corretto con sentinel `disabled`. CI sul commit finale in attesa.
+- CI iniziale ha rilevato l'endpoint config vuoto non compatibile con il converter SmallRye; corretto con sentinel `disabled`. CI finale superata: run `52280997164`, 53/53 test, BUILD SUCCESS. Render deploy del commit `7961e94` in build; nessuna attivazione live.
 - Gate globale live OFF; nessun endpoint chiamato dal backend; nessuna offerta mostrata o persistita. Nessun deploy di produzione.
 - TER-05 resta al 12% e overall al 38% finché CI, deploy Validation, paginazione/ricerca e autorizzazione documentale non sono verificati.
