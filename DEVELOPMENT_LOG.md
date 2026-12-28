@@ -609,3 +609,13 @@
 - CI backend run 52278666623 ancora in corso al momento dell'aggiornamento. Non dichiarare i test superati prima dell'esito.
 - Render deploy V5 in coda dietro un precedente deploy ancora in aggiornamento; nessuna conferma di applicazione Flyway.
 - La policy non è ancora integrata nell'orchestrator; non è stato attivato alcun adapter né il gate offerte. Nessuna raccolta commerciale live eseguita.
+
+
+## 2026-12-28 — Enforcement runtime autorizzazioni fonte
+
+- Backend commit `b2cdeafba476b6a82b09d8522c26f4de1fe68fde`: aggiunti SourceRightsChecker e SourceRightsAuthorizer con lettura del registro PostgreSQL prima dell'invocazione adapter.
+- Le ricerche filtrate richiedono un grant valido per ciascun retailer; le ricerche non filtrate richiedono un grant source-wide. Sono verificati FETCH e DISPLAY, categoria PRICE, territorio IT e finalità PRIVATE_TEST configurabile.
+- Migration V6 introduce `catalog_sources.source_key` univoca e nullable; nessuna fonte preesistente viene mappata automaticamente.
+- Commit test `01845e5626a5a1332b409808f185ff345931d5ab`: test PostgreSQL dell'autorizzatore e test di blocco dell'adapter in caso di diniego.
+- CI run `52279151656` in corso al momento della registrazione. Render Validation resta in coda per un precedente deploy ancora bloccato; V5/V6 non risultano applicate su Neon.
+- Nessuna fonte prezzi abilitata, nessun adapter commerciale attivo, nessuna query o raccolta live eseguita.
