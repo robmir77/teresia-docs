@@ -508,3 +508,13 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Backend CI run `52280997164` sul commit `7961e94ffdbf5090fa262ce44abfa0c46c83c88a`: 53 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS.
 - I test dedicati Esselunga (4) e rights scope orchestrator (7) passano.
 - Deploy Render Validation `dep-dcp42nmt77fs73a6oti0` è in build; attesa stato LIVE e smoke health.
+
+
+### Lidl Italia — discovery 28/12/2026
+
+- Fonte registrata in Neon Validation: `lidl`, ID `2c71cf0c-8040-4815-8955-f3c20470d6c9`, `enabled=false`, `rights_status=PENDING`, 0 grant PRICE APPROVED.
+- Endpoint comunicato: `https://www.lidl.it/q/search?q=latte`.
+- Proprietà backend aggiunta: `teresia.sources.lidl.search-url`, default `disabled`.
+- Il link è una route web; il formato risposta non è stato ancora acquisito e validato. Le fonti tecniche indipendenti suggeriscono una pagina SSR Nuxt, ma non costituiscono contratto ufficiale né sono usate come provider.
+- Nessuna chiamata live, nessuna offerta acquisita, nessun adapter operativo.
+- Bloccanti: fixture HTML autorizzata, verifica paginazione/prezzi/validità, scope geografico e archiviazione della comunicazione scritta Lidl.
