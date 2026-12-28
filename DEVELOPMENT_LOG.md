@@ -578,3 +578,13 @@
 - Il probe è stato corretto con `Optional<String>`: senza credenziale registra uno skip e non effettua chiamate; con credenziale continua a usare il solo endpoint retailer-directory a zero crediti.
 - Commit backend `28f675c57aa4e05c994887839cb06d9f324cce64`; CI run `52275996209` queued/in attesa.
 - Aggiunto OPS-008 al Testbook. Il gate prezzi resta OFF e nessuna query prodotto viene eseguita.
+
+
+### Verifica CI — Teresia Price Engine foundation — 28/12/2026
+
+- Backend CI run `52275996209` sul commit `28f675c57aa4e05c994887839cb06d9f324cce64`: **success**.
+- Maven: **37 test, 0 failure, 0 error, 0 skipped**; build success.
+- `ProductIdentityMatcherTest`: 7/7 superati, inclusi GTIN esatto, check digit, conflitto GTIN, fallback attributi forti e unità equivalenti.
+- La suite `@QuarkusTest` si avvia senza `AZLABS_API_KEY`; OPS-008 superato. Il probe opzionale salta senza credenziale e non chiama la rete.
+- DAT-007 e OPS-008 marcati Superato. TER-05 resta al 5%: è una prima fondazione di dominio, non un motore prezzi live completo.
+- Render Validation autodeploy del commit `28f675c` in corso al momento della verifica; nessuna modifica al gate offerte, nessun prezzo attivo.
