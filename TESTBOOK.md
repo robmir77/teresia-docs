@@ -351,3 +351,14 @@ Le coordinate salvate sono quelle del link Google Maps “Calcola il percorso”
 
 - Mobile CI run **52268883228**, commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea`: **Superato** per installazione dipendenze, TypeScript, Expo Doctor, export Android e audit dipendenze production.
 - La CI non ha eseguito il build Gradle nativo. MOB-011 resta Da eseguire fino alla build APK e alla prova su dispositivo: rendering, attribution, pan/zoom, marker, posizione, gestione errore/rete.
+
+
+## G1 — Qualificazione AZ Labs Grocery API (2026-12-28)
+
+| ID | Area | Prerequisiti / scenario | Passi | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| SRC-001 | Quota gratuita e copertura Italia | Account AZ Labs Free senza metodo di pagamento | Creare la chiave Free; leggere `/api/v1/grocery/stores?country=it` e `/usage`; registrare store inclusi, aree postali, capacità e quote senza eseguire upgrade | Tre store Free e relative limitazioni identificate; nessuna spesa; credenziali conservate solo come secret Render | Bloccato | Documentazione pubblica dichiara 250 req/mese, 50/giorno e tre store flagship; chiave non ancora creata |
+| SRC-002 | Ricerca reale shopper-initiated | SRC-001 completato; retailer terms preliminarmente verificati | Eseguire una singola ricerca `latte` via backend/API di prova; esaminare risposta e header; non persistere payload/prezzi | Risposta live con sourceKind, priceChannel, locationStatus, priceLocation, observedAt, fetchedAt, cacheStatus, attribuzione e URL retailer; quota contabilizzata; nessun dato di esempio trattato come live | Bloccato | Nessuna chiave o chiamata live disponibile |
+| SRC-003 | Diritti upstream per retailer | Risultati SRC-002 disponibili | Verificare termini e restrizioni di ciascuna insegna effettivamente restituita e ogni licenza open-data applicabile | Per ogni retailer esiste evidenza che consente la visualizzazione prevista; contenuti non autorizzati esclusi | Da eseguire | AZ Labs dichiara di non avere accordi upstream e di non poter concedere i diritti dei retailer |
+| SRC-004 | Corrispondenza geografica | SRC-002 completato | Confrontare priceLocation/locationStatus/priceChannel e identificativi retailer con store Teresia verificati | Prezzo associato a una filiale solo se la corrispondenza è esatta e documentata; altrimenti mostrato come prezzo online/di zona o escluso dalla mappa negozi | Da eseguire | La documentazione distingue prezzi online, zona postale e filiale; mapping non ancora dimostrato |
+| SRC-005 | Freschezza e non persistenza | Adapter implementato e testato | Verificare timestamp, cache provider, header no-store e assenza di persistenza lato Teresia | Nessun archivio prezzi locale; attribuzione, timestamp e link preservati; dati scaduti/di osservazione non confusi con offerte attuali | Da eseguire | Requisiti ricavati dalla documentazione provider; implementazione non avviata |
