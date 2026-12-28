@@ -570,3 +570,11 @@
 - Correzioni successive: commit `5422d59b2424fc45bc75d7298befa28584ada852` e `2ad0a25745e0b3376e38b2a91024fbabc97e6686`.
 - Rafforzata la validazione GTIN: oltre al formato (8, 12, 13 o 14 cifre), viene verificata la cifra di controllo. Test aggiornati con GTIN validi e caso di check digit errato.
 - Commit corrente `08cd48f268308b856ef9154e620ca08c1955dc3e`; CI finale run `52275784927` queued/in attesa. DAT-007 resta Da eseguire fino al completamento con esito success.
+
+
+### Hardening configurazione opzionale AZ Labs — 28/12/2026
+
+- La run backend `52275784927` ha eseguito tutti i 7 test di `ProductIdentityMatcherTest` con esito success, ma la suite globale è fallita perché il probe AZ Labs impediva l'avvio Quarkus quando `AZLABS_API_KEY` non era presente nell'ambiente CI.
+- Il probe è stato corretto con `Optional<String>`: senza credenziale registra uno skip e non effettua chiamate; con credenziale continua a usare il solo endpoint retailer-directory a zero crediti.
+- Commit backend `28f675c57aa4e05c994887839cb06d9f324cce64`; CI run `52275996209` queued/in attesa.
+- Aggiunto OPS-008 al Testbook. Il gate prezzi resta OFF e nessuna query prodotto viene eseguita.

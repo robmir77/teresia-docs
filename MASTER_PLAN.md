@@ -391,6 +391,6 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 ### Sequenza immediata
 
 - Completato primo componente `ProductIdentityMatcher` nel backend (commit `08cd48f268308b856ef9154e620ca08c1955dc3e`): GTIN esatto, fallback attributi forti e conflitti espliciti.
-- CI iniziale run `52275387210` ha rilevato errori di compilazione negli accessor del nuovo matcher; corretti nei commit successivi. CI finale run `52275784927` sul commit `08cd48f268308b856ef9154e620ca08c1955dc3e` queued/in attesa; DAT-007 resta Da eseguire fino a esito verde.
+- Le CI iniziali hanno individuato e corretto due problemi: accessor del matcher e credenziale AZ Labs resa obbligatoria in ambiente test. Il matcher ha completato i propri 7 test JUnit (run `52275784927`), ma la run complessiva è fallita sull'avvio Quarkus per la configurazione AZ Labs. Fix: `AZLABS_API_KEY` ora è `Optional` e il probe salta in sicurezza quando assente (commit `28f675c57aa4e05c994887839cb06d9f324cce64`). CI finale run `52275996209` queued/in attesa; DAT-007 e OPS-008 restano Da eseguire fino a esito verde.
 - Prossimo: catalogo/prodotto canonico e DTO di provenienza; poi policy di source registry e primo connettore autorizzato.
 - G1 resta indipendente dal completamento tecnico: nessuna fonte viene interrogata prima dell'autorizzazione.

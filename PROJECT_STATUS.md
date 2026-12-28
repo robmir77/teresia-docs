@@ -427,6 +427,6 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Specifica canonica: `PRICE_ENGINE_ARCHITECTURE.md`; decisione ADR-016.
 - Backend: commit `08cd48f268308b856ef9154e620ca08c1955dc3e` aggiunge `ProductIdentityMatcher` e test JUnit.
 - Matching: GTIN/EAN identico per corrispondenza esatta; in assenza di GTIN, nome, marca e quantità/unità normalizzate devono coincidere. GTIN diversi, marche/formati discordanti e dati incompleti non producono merge automatico. Nessun fuzzy matching.
-- CI iniziale run `52275387210` ha rilevato errori di compilazione sugli accessor; correzioni applicate fino al commit `08cd48f268308b856ef9154e620ca08c1955dc3e`. CI finale run `52275784927` queued/in attesa; DAT-007 resta Da eseguire.
+- Le CI iniziali hanno evidenziato errori di accessor e una configurazione obbligatoria AZ Labs che impediva l'avvio Quarkus senza chiave. I 7 test del matcher sono passati; la run complessiva `52275784927` è fallita per il probe. Fix applicato: `AZLABS_API_KEY` in `Optional`, con skip se assente, commit `28f675c57aa4e05c994887839cb06d9f324cce64`. CI run `52275996209` queued; DAT-007 e OPS-008 Da eseguire.
 - Il matcher è una fondazione di dominio, non abilita prezzi live né persistenza. `teresia.sources.live.enabled=false`; nessun adapter prezzi attivo; G1 resta bloccante.
 - Avanzamento TER-05 **5%** per il primo deliverable di matching su main; avanzamento complessivo **38%**. Nessun deploy Render richiesto per questa libreria pura e nessuna modifica runtime.

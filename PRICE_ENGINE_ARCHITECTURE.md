@@ -141,5 +141,5 @@ Un campo sconosciuto resta null/unknown: non si deducono filiale, prezzo a scaff
 - Contratto `OfferSourceAdapter`, orchestratore multi-fonte, gate globale e normalizzazione prezzo unitario già presenti nel backend.
 - `ProductIdentityMatcher` introdotto come primo componente proprietario (commit `08cd48f268308b856ef9154e620ca08c1955dc3e`); valida anche il check digit GTIN e usa GTIN esatto o attributi completi e normalizzati, senza fuzzy matching. CI finale ancora in attesa.
 - Nessun connettore retailer prezzi è ancora abilitato.
-- AZ Labs resta soltanto un probe di copertura catalogo gratuito; non è il motore Teresia e non vengono interrogati prezzi.
+- AZ Labs resta soltanto un probe opzionale di copertura catalogo gratuito; la credenziale è opzionale e, se assente, il probe viene saltato senza bloccare il backend. Non è il motore Teresia e non vengono interrogati prezzi.
 - `teresia.sources.live.enabled=false`; G1 non superato.
