@@ -628,5 +628,5 @@
 - OfferSearchOrchestratorTest 6/6: il controllo del registro avviene prima dell'adapter; un diniego impedisce l'invocazione.
 - SourceRightsPolicyTest 6/6. DAT-011, DAT-012 e DAT-014 Superato.
 - Aggiunto un ulteriore test DB negativo nel commit `2ea4043cc911e444155fb0c2d28c3a562c5c16d2` per verificare che PostgreSQL rifiuti APPROVED senza conferma upstream ed evidenza. CI run `52279376685` in corso.
-- TER-05 aggiornato all'12%; progetto complessivo indicativo 38%.
+- TER-05 aggiornato al 12%; progetto complessivo indicativo 38%.
 - Render Validation: build/deploy del commit `01845e5` in corso; `d850e4c` terminato `update_failed`; commit `2ea4043` in coda. Nessuna conferma di applicazione V5/V6 su Neon.
