@@ -304,3 +304,11 @@
 - Mobile commit `6030cb1457d3ca27b0a81529b92726554d347574`: input ricerca limitato a 160 caratteri, autocorrezione disabilitata e hint per screen reader; controlli raggio con label accessibili e stato selezionato.
 - Aggiornati Master Plan, Project Status e Testbook; test manuali differiti a fine Fase 1.
 - Percentuali invariate (35% complessivo, 55% design system); G1 resta aperto.
+
+
+## 2026-12-28 — Correttezza dello stato live in mobile
+
+- Rilevata un'incoerenza UX: il badge della ricerca prezzi mostrava sempre "LIVE", anche quando il backend restituiva 503 perché non esistono ancora fonti commerciali autorizzate.
+- Corretto in mobile: "LIVE" viene mostrato solo quando una risposta valida contiene il timestamp `checkedAt`; in caso contrario viene mostrato "NON DISPONIBILE". Il catalogo continua a mostrare "CATALOGO".
+- Commit mobile: `cd03f4031e3f4579b07040baac65779f5fca3153`.
+- Nessun dato, fonte o prezzo simulato aggiunto. CI da verificare; test manuale differito alla campagna finale.
