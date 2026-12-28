@@ -189,3 +189,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Il contratto non è collegato a un provider, non è registrato/invocato dal runtime e non abilita interrogazioni. Il fail-closed 503 resta invariato finché G1 non è superato.
 - CI backend avviata (run 52248626893 queued). La CI mobile per l'ultimo commit non è ancora comparsa nei risultati consultati; da acquisire senza dichiararla superata.
 - Test manuali invariati: rinviati alla campagna finale. Percentuali invariate (progetto 35%, design system 55%).
+
+
+- CI mobile acquisita: run 52248640601 sul commit 1b4e7bd3cd4e7d178d1ad1c99f7f38d14a4b0c92 conclusa con esito success. CI backend aggiornata: run 52248759994 sul commit c37a71a0b8a2dd23625938a9f8546b720541f7ae queued; include i test di immutabilità del contratto adapter.
