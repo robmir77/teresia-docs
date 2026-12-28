@@ -730,3 +730,10 @@
 - Retailer ALDI esistente in Neon: 006b55fe-6233-4675-aeb5-e1562042b43b, brand_key aldi, ACTIVE; logo rights NOT_AVAILABLE.
 - Nessun record store è stato inserito: le coordinate disponibili da fonti directory non sono considerate sufficientemente affidabili per valorizzare location_verified_at. Nessuna offerta viene mappata.
 - La relazione codice H371 -> filiale è verificata; restano da verificare che servicePoint nel feed prezzi applichi effettivamente i prezzi a quella filiale e le coordinate geografiche verificate.
+
+
+### Test ALDI rights gate — 28/12/2026
+
+- Aggiunto test specifico `aldiSourceRequiresAldiScopedGrantBeforeAnyEndpointInvocation` per verificare lo scope `aldi` inviato al rights checker e l'assenza di invocazione adapter in caso di grant negato.
+- Backend CI run 52284359673 SUCCESS sul commit aa7a143ad76a9029699ef90b17484f3441ed86da.
+- Nessuna chiamata HTTP ALDI eseguita; test completamente isolato. DAT-039 Superato per il denial gate.
