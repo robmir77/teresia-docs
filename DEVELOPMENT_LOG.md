@@ -652,3 +652,12 @@
 - Neon Validation: catalog_sources Esselunga registrata con ID `2ae77614-4b8d-4571-9a24-f3adaef63870`, `enabled=false`, `rights_status=PENDING`; query conferma 0 grant PRICE APPROVED.
 - CI ha identificato e isolato un problema di startup Quarkus dovuto a proprietà endpoint stringa vuota. Fix con sentinel `disabled` pushato; run sul commit `7961e94` pending.
 - Non è stata eseguita alcuna chiamata all'endpoint Esselunga; nessun dato è stato raccolto o memorizzato. Il connettore non può ancora produrre risultati mappa perché manca l'identità di filiale.
+
+
+## 2026-12-28 — CI Esselunga superata
+
+- Corretto il problema di avvio Quarkus causato dalla proprietà endpoint vuota: default non vuoto `disabled` sia nel codice sia in application.properties.
+- CI backend run `52280997164` sul commit `7961e94ffdbf5090fa262ce44abfa0c46c83c88a`: **53 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS**.
+- 4 test parser Esselunga e 7 test orchestratore/rights scope superati.
+- DAT-020, DAT-021 e DAT-022 marcati Superato. DAT-015 (scope scritto), DAT-017 (search/paginazione upstream), DAT-018 (applicabilità geografica) e DAT-019 (test live protetto da grant) restano aperti.
+- Render Validation deploy `dep-dcp42nmt77fs73a6oti0` in build; attesa LIVE e smoke health. Il gate globale resta OFF e il grant Esselunga resta PENDING.
