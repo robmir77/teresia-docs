@@ -235,3 +235,12 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Il prezzo confezione resta sempre visibile. Se quantità o denominatore mancano, l'app mostra che il prezzo unitario non è disponibile e non lo stima.
 - La REST API non è ancora collegata all'orchestratore e resta fail-closed HTTP 503; G1 è ancora aperto. Nessun provider attivato, nessun deploy.
 - CI backend/mobile della tranche da verificare prima di aggiornare gli esiti automatici. Test manuali e device restano differiti alla campagna finale. Percentuali complessive invariate fino a CI verificata.
+
+
+### Verifica CI e delivery della tranche prezzi unitari — 28 dicembre 2026
+
+- Backend CI run 52254260099 sul commit 948399744d4800b02cbfac8053dfe6fa5d409540: success. Compilazione e suite Maven completate; inclusi i test UnitPriceNormalizerTest e OfferSourceAdapterTest.
+- Mobile CI run 52254318336 sul commit fbce6e1fea851e425a814af14a805110e8a9c6ec: success. TypeScript, Expo Doctor, Android JavaScript export e production dependency audit superati.
+- I casi automatici API-019…API-026 possono essere marcati Superato; MOB-008 resta Da eseguire per la verifica manuale su dispositivo e con payload API reali.
+- Verificato che Render teresia-backend ha autoDeploy=yes su main: il push backend ha avviato automaticamente il deploy dep-dcp1jba9lscs73di3p00 (trigger new_commit). Non è stato lanciato un deploy manuale; al controllo il deploy era ancora update_in_progress. Questo comportamento automatico va disabilitato dal Dashboard prima delle prossime tranche che non devono essere distribuite.
+- Nessun provider commerciale è stato attivato. L'endpoint offerte resta fail-closed 503 finché G1 non è superato. Nessun dato retail è stato acquisito. Percentuali invariate.
