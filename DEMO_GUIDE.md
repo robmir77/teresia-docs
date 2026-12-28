@@ -24,6 +24,10 @@ adb install -r .\app\build\outputs\apk\release\app-release.apk
 
 If Android reports that the app is already installed, the `-r` option reinstalls the APK while retaining app data where Android permits it.
 
+## Download APK built by GitHub Actions
+
+The Mobile CI workflow now embeds the Validation backend URL and uploads the release APK as the artifact `teresia-android-release` (retention 14 days). Open the [Mobile CI run](https://github.com/robmir77/teresia-mobile/actions/runs/52290886906), wait for a successful conclusion, then download the artifact from the Artifacts section and extract `app-release.apk`.
+
 ## Demo flow
 
 1. Open Teresia with an internet connection.
@@ -41,7 +45,7 @@ If Android reports that the app is already installed, the `-r` option reinstalls
 - Distance currently means straight-line distance, not driving/walking route distance.
 - No prices are fabricated or seeded. The live price endpoint remains fail-closed (HTTP 503) while source rights are pending.
 - Esselunga, Lidl and ALDI remain disabled/PENDING in the source registry. ALDI H371 identifies Via Cenisio 11, but it is not yet a verified Teresia store record and the feed's store-price applicability is not yet proven.
-- The map-first startup change passed Mobile CI run 52285218405. Run Expo prebuild before entering android because the native project is generated from app.config.ts and is not committed in the repository. A further CI update now adds Expo Android prebuild and Gradle assembleRelease (commit d4dd12745768ae32fc49a13eeacb4a37ad483cec; run 52285800196 queued). Backend CI run 52285187418 passed 63/63 tests, including the PostgreSQL rights integration test; Render deploy dep-dcp4eog2206s73bl72gg is LIVE with Flyway schema v6 up to date. Native Android assembly and device verification remain manual Testbook item DAT-042.
+- The map-first startup change passed Mobile CI run 52285218405. The Android native release build passed in run 52285909360. Run 52290886906 adds an APK artifact upload and embeds the Validation backend URL; wait for its success before downloading that APK. Run Expo prebuild before entering android because the native project is generated from app.config.ts and is not committed in the repository. A further CI update now adds Expo Android prebuild and Gradle assembleRelease (commit d4dd12745768ae32fc49a13eeacb4a37ad483cec; run 52285800196 queued). Backend CI run 52285187418 passed 63/63 tests, including the PostgreSQL rights integration test; Render deploy dep-dcp4eog2206s73bl72gg is LIVE with Flyway schema v6 up to date. Native Android assembly and device verification remain manual Testbook item DAT-042.
 
 ## Backend and database
 
