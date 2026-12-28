@@ -374,3 +374,12 @@
 - La UI continua a distinguere il prezzo confezione dal prezzo unitario e non calcola valori quando la quantità non è esplicita.
 - L'endpoint REST non è ancora collegato all'orchestratore: resta 503 fail-closed in assenza di fonti autorizzate. G1 aperto, nessun provider live e nessun deploy.
 - CI backend e mobile da verificare; test manuali su dispositivo differiti alla campagna finale.
+
+
+## 2026-12-28 — Verifica CI e delivery della tranche prezzi unitari
+
+- Backend CI run 52254260099 sul commit 948399744d4800b02cbfac8053dfe6fa5d409540: success; compilazione e test automatici superati.
+- Mobile CI run 52254318336 sul commit fbce6e1fea851e425a814af14a805110e8a9c6ec: success; TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze superati.
+- Corrette le regressioni emerse nelle prime CI: riferimento variabile nel test dei liquidi, argomenti dei test Offer e stile mancante nella scheda prezzo unitario. Le run correttive finali sono quelle sopra indicate.
+- Render teresia-backend ha autoDeploy=yes su main. Il push backend ha avviato automaticamente dep-dcp1jba9lscs73di3p00 (trigger new_commit), non richiesto manualmente; il deploy risultava ancora update_in_progress al controllo. L'auto-deploy va disabilitato dal Dashboard prima delle prossime modifiche che non devono essere distribuite.
+- I test manuali su dispositivo restano differiti; G1 resta aperto, nessuna fonte autorizzata o attivata, nessun prezzo demo.
