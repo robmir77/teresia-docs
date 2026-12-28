@@ -241,7 +241,7 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 - Backend CI run 52254260099 sul commit 948399744d4800b02cbfac8053dfe6fa5d409540: success. Compilazione e suite Maven completate; inclusi i test UnitPriceNormalizerTest e OfferSourceAdapterTest.
 - Mobile CI run 52254318336 sul commit fbce6e1fea851e425a814af14a805110e8a9c6ec: success. TypeScript, Expo Doctor, Android JavaScript export e production dependency audit superati.
-- I casi automatici API-019…API-026 possono essere marcati Superato; MOB-008 resta Da eseguire per la verifica manuale su dispositivo e con payload API reali.
+- I casi automatici API-019…API-026 possono essere marcati Superato; MOB-009 resta Da eseguire per la verifica manuale su dispositivo e con payload API reali.
 - Verificato che Render teresia-backend ha autoDeploy=yes su main: il push backend ha avviato automaticamente il deploy dep-dcp1jba9lscs73di3p00 (trigger new_commit). Non è stato lanciato un deploy manuale; il deploy è poi terminato LIVE in Validation alle 08:12:56Z (correzione riportata sotto). Questo comportamento automatico va disabilitato dal Dashboard prima delle prossime tranche che non devono essere distribuite.
 - Nessun provider commerciale è stato attivato. L'endpoint offerte resta fail-closed 503 finché G1 non è superato. Nessun dato retail è stato acquisito. Percentuali invariate.
 
