@@ -149,3 +149,5 @@ Modifiche da coprire nella campagna:
 - Stato: **Da eseguire** nella campagna manuale finale. CI del commit mobile `cd03f4031e3f4579b07040baac65779f5fca3153` da acquisire.
 
 - Registro CI aggiornato: backend run **52247178309** / commit `d03b7b9` — **Superato**. Mobile run **52248014089** / commit `cd03f40` — **In corso**, non conteggiata come superata. La verifica manuale del badge resta Da eseguire nella campagna finale.
+
+- Chiusura CI: mobile run **52248014089** / commit `cd03f40` — **Superato** (workflow verify completato success). Il caso manuale relativo alla distinzione LIVE/NON DISPONIBILE resta **Da eseguire**.
