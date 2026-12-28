@@ -337,3 +337,10 @@
 - Backend commit test `627232b10c756b1879ee9a59473813f90926b1e0`: test su gate chiuso, assenza autorizzazione, fonte fallita e mismatch di provenienza.
 - L'orchestratore non è collegato a CDI né all'endpoint REST; la configurazione live resta disabilitata e la API pubblica continua a rispondere 503 in assenza di fonti autorizzate.
 - CI del commit `627232b` da acquisire. Nessun deploy effettuato.
+
+
+## 2026-12-28 — Validazione del payload offerta
+
+- Backend commit `d589aaf`: aggiunte invarianti al record Offer: source offer ID, retailer e prodotto obbligatori; prezzo non negativo; currency a tre lettere maiuscole; EAN/GTIN 8, 12, 13 o 14 cifre; fine validità successiva all'inizio.
+- Backend test commit `43b7506`: test di accettazione payload valido e rifiuto di prezzo negativo, valuta errata, EAN malformato e date invertite.
+- CI del commit `43b7506` da acquisire; nessun esito anticipato. Il gate G1 resta chiuso e nessuna fonte viene interrogata.
