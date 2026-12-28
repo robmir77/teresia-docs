@@ -156,6 +156,7 @@ components:
             packageUnit: { type: string, nullable: true, description: Unità esplicita della quantità netta (g, kg, ml, l, pz, m, m2); nessuna unità viene dedotta dal nome commerciale. }
         price:
           type: object
+          required: [amount, currency]
           properties:
             amount: { type: number, minimum: 0 }
             currency: { type: string, example: EUR }
