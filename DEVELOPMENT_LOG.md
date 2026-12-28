@@ -598,3 +598,14 @@
 - Backend commit corrente `651a6efa63f58b14ebf2166befe59bd6f44010ff`; CI run `52276896227` **success**, 39 test, 0 failure/error. ProductCatalogSchemaTest 2/2, ProductIdentityMatcherTest 7/7.
 - Render Validation autodeploy per V4 ancora in coda/in aggiornamento al momento della registrazione; DAT-009 resta Da eseguire fino a verifica Flyway v4 e stato LIVE.
 - Nessun prodotto importato; nessun prezzo persistito; nessun adapter retailer prezzi abilitato.
+
+
+## 2026-12-28 — Registro granulare dei diritti delle fonti
+
+- Backend commit 46367a23f73df43befa3b535e0aa5487483a2271 su main.
+- Migration V5 introduce source_data_rights: scope per fonte, retailer e categoria dati (catalogo negozi/prodotti, prezzi, promozioni, immagini prodotto, loghi e immagini negozio); operazioni, territori, finalità, conferma separata diritti provider/upstream, evidenza, versione termini, validità e revisore.
+- Constraint DB impedisce lo stato APPROVED se mancano le prove o una delle due conferme dei diritti.
+- SourceRightsPolicy valuta le autorizzazioni in modo fail-closed; test JUnit coprono approvazione, stato, upstream, prove, scadenza, categoria, retailer, operazione, finalità e territorio.
+- CI backend run 52278666623 ancora in corso al momento dell'aggiornamento. Non dichiarare i test superati prima dell'esito.
+- Render deploy V5 in coda dietro un precedente deploy ancora in aggiornamento; nessuna conferma di applicazione Flyway.
+- La policy non è ancora integrata nell'orchestrator; non è stato attivato alcun adapter né il gate offerte. Nessuna raccolta commerciale live eseguita.
