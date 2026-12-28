@@ -124,3 +124,12 @@ Modifiche da coprire nella campagna:
 - Se il dettaglio restituisce errore o timeout, il riepilogo resta visibile e utilizzabile.
 - Se l'utente seleziona rapidamente negozi diversi, una risposta lenta del negozio precedente non deve sostituire i dettagli del negozio corrente.
 - Stato attuale di tutti i casi: **Da eseguire** nella campagna finale Fase 1.
+
+### Casi da eseguire nella campagna finale — filtro insegna
+
+- Le opzioni di filtro sono ricavate esclusivamente dalle insegne presenti nella risposta catalogo.
+- Il filtro "Tutte" ripristina marker e lista completi.
+- La selezione di una singola insegna filtra contemporaneamente marker mappa e risultati lista.
+- Cambiando insegna, la scheda del negozio precedentemente selezionato viene chiusa e le risposte dettaglio obsolete non devono riaprire contenuti non pertinenti.
+- Con zero o una sola insegna, i filtri non devono mostrare opzioni inutili.
+- Stato: **Da eseguire** nella campagna finale.
