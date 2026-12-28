@@ -493,3 +493,6 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 - La prima esecuzione del nuovo step Android CI (run 52285800196) è fallita prima dell'installazione dipendenze: android-actions/setup-android@v3 ha invocato il vecchio package SDK 'tools', non più disponibile con il cmdline-tools preinstallato sul runner.
 - Correzione applicata sul mobile main commit 2085bb9ae23c13bebd18b3095737caa8ecbbe53f: rimosso lo step incompatibile e mantenuto l'SDK Android preinstallato nel runner GitHub, con JDK 17.
 - La nuova run sul commit correttivo deve ancora essere acquisita; MOB-012 resta Da eseguire. Non si dichiara superata la build Gradle.
+
+
+| MOB-013 | APK release scaricabile da CI | Mobile CI run 52290886906 | Attendere esito SUCCESS; scaricare artifact teresia-android-release; estrarre app-release.apk e installare su Android | APK presente, backend Validation incorporato, app si apre e carica negozi verificati | Da eseguire | Workflow commit 6b4908f390b4676a8ac30a92125de2c95e20f2b4; artifact upload retention 14 giorni |
