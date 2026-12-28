@@ -394,3 +394,13 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Le CI iniziali hanno individuato e corretto due problemi: accessor del matcher e credenziale AZ Labs resa obbligatoria in ambiente test. Il matcher ha completato i propri 7 test JUnit (run `52275784927`), ma la run complessiva è fallita sull'avvio Quarkus per la configurazione AZ Labs. Fix: `AZLABS_API_KEY` ora è `Optional` e il probe salta in sicurezza quando assente (commit `28f675c57aa4e05c994887839cb06d9f324cce64`). CI backend run `52275996209` sul commit `28f675c57aa4e05c994887839cb06d9f324cce64` completata con esito success: 37 test, 0 failure/error; `ProductIdentityMatcherTest` 7/7. DAT-008 e OPS-008 Superati.
 - Prossimo: catalogo/prodotto canonico e DTO di provenienza; poi policy di source registry e primo connettore autorizzato.
 - G1 resta indipendente dal completamento tecnico: nessuna fonte viene interrogata prima dell'autorizzazione.
+
+
+## Tranche parallela — autorizzazioni retailer (28/12/2026)
+
+- Attività avviata senza modificare le percentuali delle fasi tecniche: identificazione dei canali ufficiali e richiesta di instradamento ai team Digital/Data Partnerships/Legal.
+- Esselunga: modulo partnership ufficiale individuato; le richieste non stampa non vanno inviate all'ufficio stampa.
+- Lidl: Direzione Generale, centralino e PEC societaria verificati; ottenere il referente business prima dell'invio.
+- ALDI: sede e PEC societaria verificate; chiedere il referente Digital/Commercial Partnerships tramite canale di instradamento.
+- Prossimo gate: inviare richieste personalizzate ai destinatari competenti, registrando evidenza di invio. Nessun contatto è stato ancora effettuato.
+- Il gate fonti resta deny-by-default; nessuna raccolta commerciale non autorizzata. La sperimentazione privata non equivale a licenza d'uso.
