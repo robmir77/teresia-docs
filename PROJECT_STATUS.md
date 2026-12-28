@@ -264,3 +264,5 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Non collegata ancora all'endpoint pubblico; /api/v1/offers/map resta 503 fail-closed. Nessun provider attivato, nessuna persistenza, nessun deploy Production.
 
 - API-027: Backend CI run 52255002761 sul commit fa48925 Superata; proiezione REST mantiene prezzo confezione e restituisce prezzo unitario normalizzato solo quando supportato. Endpoint pubblico ancora non collegato.
+
+- Secondo deploy automatico Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 completato **LIVE** alle 08:17:31Z. Nessun deploy Production; il DTO è distribuito ma non è collegato all'endpoint live offerte. G1 aperto e smoke test HTTP applicativi ancora da eseguire.
