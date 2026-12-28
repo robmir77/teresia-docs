@@ -100,3 +100,15 @@ The DS49 administrative dataset is ingested first into the non-public `store_imp
 - All imported rows start at `PENDING_REVIEW`; quality flags record missing coordinates/CAP/ATECO/brand, mixed/special sectors and shared addresses/coordinates.
 - Staging has no public API and is not queried by nearby or offer search. Only reviewed and reconciled candidates may be promoted to `stores`, with verified retailer/operator association and location evidence.
 - DS49 attribution must be shown wherever derived catalog records are exposed. Its license does not grant rights to retailer logos, images, offers or prices.
+
+
+### Promozione controllata a catalogo
+
+Un candidato può essere promosso a `stores` solo dopo:
+1. corrispondenza esatta dell'indirizzo con il localizzatore ufficiale dell'insegna;
+2. evidenza che il punto vendita è attivo (scheda corrente, orari o volantini attivi);
+3. associazione retailer verificata;
+4. coordinate controllate con il link mappa del localizzatore o altra fonte autorizzata;
+5. registrazione della fonte di verifica, data e note di revisione.
+
+Se la fonte non dichiara un'accuratezza metrica, `coordinate_accuracy_meters` deve restare NULL; non assegnare un valore arbitrario. Conservare il riferimento alla pagina ufficiale nel campo `website` e la decisione nel record di staging. Nessuna immagine/logo viene abilitata senza diritti separati.
