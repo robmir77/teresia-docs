@@ -227,3 +227,6 @@ Modifiche da coprire nella campagna:
 - API-027: test automatici OfferPriceViewTest Superati nella Backend CI run 52255002761 (commit fa48925). La verifica riguarda la proiezione DTO, non l'invocazione dell'endpoint pubblico.
 
 - OPS: deploy automatico Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 terminato LIVE. Non considerare questo come test dell'endpoint offerte: G1 è ancora aperto e la route resta 503; smoke test HTTP diretti da eseguire.
+
+
+| API-028 | Orchestrazione fonti | Adapter mock configurati/non configurati/autorizzati e adapter con risposta parziale/errore | Eseguire la ricerca con gate OFF e ON, verificando la diagnostica per fonte | Gate OFF non invoca adapter; non configurati/non autorizzati esclusi; latenza, timestamp e conteggio registrati per le fonti interrogate; errore isolato e risultato complessivo partial; dettagli interni non esposti | Da eseguire | Backend commit 4f72dcb; CI 52256242122 in corso |
