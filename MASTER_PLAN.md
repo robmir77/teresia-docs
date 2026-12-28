@@ -359,3 +359,10 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - L'API distingue prezzo online, promozione, osservazione, prezzo loyalty, localizzazione, data di rilevazione e attribuzione. È quindi tecnicamente promettente per il modello provider-neutral già implementato.
 - Limite decisivo: AZ Labs dichiara di non avere accordi con i retailer e di non poter concedere i relativi diritti. La responsabilità delle condizioni upstream resta a Teresia. Inoltre un prezzo online/CAP/nazionale non può essere associato a una filiale fisica senza prova di corrispondenza.
 - Nessuna chiave creata, nessuna chiamata API eseguita, nessuna spesa o fonte abilitata. TER-01 resta 25%; TER-05 resta 0%; G1 non superato. Il prossimo step è prova gratuita shopper-initiated, verifica dei tre store Free e dei termini upstream, senza caching persistente.
+
+
+### AZ Labs — account coverage verified (28/12/2026)
+
+- Render Validation deploy `dep-dcp3camt77fs73a6ce1g` LIVE; zero-credit retailer catalog probe returned HTTP 200, plan `free`, 7 Italian retailers.
+- Included in current Free account: Esselunga, Lidl, Aldi. Not included: Iperal, Conad, Carrefour, Coop.
+- No product search performed and no credits consumed. The provider remains disabled for public offers until upstream retailer rights and geographic precision are qualified. G1 is still open; do not map online/CAP/national prices to physical branches.
