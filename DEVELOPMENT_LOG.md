@@ -466,3 +466,12 @@
 - Il download del CSV non è riuscito nell'ambiente di esecuzione; nessun import massivo è stato avviato. Nessun indirizzo/coordinate/store inventato.
 - CAT-001 e CAT-002 superati; CAT-003 e CAT-004 restano da eseguire.
 - TER-01 passa al 25%; TER-04 resta 50%; avanzamento complessivo indicativo arrotondato al 36%. G1 offerte live non cambia.
+
+
+## 2026-12-28 — Verifica runtime e accesso DataStore DS49
+
+- Verificato nuovamente lo stato Neon: fonte DS49 APPROVED/enabled, cinque retailer ACTIVE, zero operatori e zero negozi. I loghi restano non disponibili per assenza di diritti verificati.
+- Registrato nel Testbook il controllo eseguito dall'utente: `/q/health` UP con database UP; nearby su coordinate centrali di Milano restituisce `items: []`, coerente con stores=0; coordinate mancanti/non valide vengono rifiutate.
+- La scheda risorsa DS49 documenta anche il CKAN Data API: `datastore_search` e `datastore_search_sql`, con resource_id `95ef10f2-c825-451d-aa3d-6ff4ed7fd267`. La documentazione pubblica mostra la query di esempio con `limit=5`.
+- Tentato il recupero del CSV dalla URL ufficiale: il download non è riuscito nell'ambiente disponibile; anche le richieste HTTP dirette non hanno avuto accesso di rete/DNS. Non sono stati importati dati parziali o non verificati.
+- Prossimo blocco circoscritto: ottenere il CSV ufficiale (o una risposta esportata dalla DataStore API) per filtrare e validare record alimentari, insegna, indirizzo e coordinate prima dell'import. Nessun aumento percentuale finché CAT-003 non produce record verificati.
