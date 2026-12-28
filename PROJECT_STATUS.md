@@ -179,3 +179,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Stato G1: **aperto**. Nessuna fonte live autorizzata; endpoint offerte continua a restituire 503 in modo fail-closed.
 - Test manuali tutti rinviati a fine Fase 1; CI automatica resta attiva.
 - Percentuali prudentemente invariate: progetto **35%**, design system **55%**.
+
+
+### Aggiornamento — 28 dicembre 2026, correttezza stato offerte
+
+- Mobile commit `cd03f4031e3f4579b07040baac65779f5fca3153`: il badge della schermata offerte non mostra più "LIVE" quando la richiesta è fallita o non è disponibile. "LIVE" compare solo dopo una risposta valida che fornisce `checkedAt`; altrimenti viene mostrato "NON DISPONIBILE". La modalità catalogo conserva il badge "CATALOGO".
+- La modifica evita di comunicare all'utente una disponibilità live che il backend non può ancora garantire (G1 aperto).
+- CI del commit appena pubblicato: da verificare. Test manuali rinviati alla campagna finale.
+- Percentuali invariate: progetto **35%**, design system **55%**.
