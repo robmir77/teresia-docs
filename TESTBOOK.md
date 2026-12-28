@@ -162,3 +162,6 @@ Modifiche da coprire nella campagna:
 
 - La CI automatica del backend era queued al momento dell'aggiornamento; la CI mobile non era ancora reperibile per il commit indicato. Nessun caso viene marcato Superato senza esito.
 - MOB-008 e API-014 sono inclusi nella campagna finale/controllo CI; non avviare test manuali intermedi.
+
+- MOB-008: controlli automatici mobile coperti dalla Mobile CI run 52248640601 (success) sul commit 1b4e7bd; il caso manuale resta Da eseguire nella campagna finale.
+- API-014: aggiunto OfferSourceAdapterTest con verifiche di copia difensiva/immutabilità di filtri e offerte. Backend CI run 52248759994 è queued sul commit c37a71a; caso non ancora Superato.
