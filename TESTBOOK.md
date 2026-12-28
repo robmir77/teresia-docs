@@ -216,3 +216,10 @@ Modifiche da coprire nella campagna:
 - OPS: Render deploy dep-dcp1jba9lscs73di3p00 sul commit 9483997 terminato LIVE in Validation tramite auto-deploy. Questo non chiude gli smoke test HTTP: /q/health e gli endpoint applicativi non sono stati verificati direttamente in questa tranche. Non è stato eseguito alcun deploy Production.
 
 - MOB-009: Mobile CI run 52254641618 sul commit 82df858 Superata; include TypeScript, Expo Doctor, Android JS export e audit dipendenze. Il test manuale su device e con una risposta API reale resta Da eseguire.
+
+
+### Nuovo caso — proiezione REST del prezzo
+
+| ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
+|---|---|---|---|---|---|---|
+| API-027 | DTO prezzo REST | OfferPriceView e OfferSourceAdapter disponibili | Proiettare offerte con quantità confezione, denominatore fonte esplicito e dati insufficienti | Prezzo confezione/currency sempre mantenuti; unitAmount/unit normalizzati solo se supportati; campi null se non confrontabile | Da eseguire | Backend commit fa48925; CI 52255002761 in attesa |
