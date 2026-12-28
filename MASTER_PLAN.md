@@ -129,3 +129,17 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 4. **Qualificare G1**: contattare/valutare provider e fonti ufficiali, completare matrice diritti/costi/copertura/freschezza/modalità live. Nessun adapter o scraping prima dell'autorizzazione.
 5. **Solo dopo G1**: avviare TER-05 motore offerte live e collegare il comparatore; mantenere l'esperienza Fase 1 senza account.
 6. **Preparare qualità operativa**: backup/retention, monitoraggio, limiti di spesa e test E2E; nessuna promozione in produzione prima di G6.
+
+### Tranche sviluppo continuo — 28 dicembre 2026
+
+**Vincolo operativo aggiornato:** i test manuali e la campagna integrata vengono consolidati alla fine della Fase 1. La CI automatica resta attiva sui commit, ma non si interrompe la sequenza di implementazione per attendere i test manuali.
+
+- Mobile: barra di ricerca portata su layout verticale (campo a larghezza piena e azioni affiancate) per evitare compressione dei pulsanti sui dispositivi stretti.
+- Mobile: pannello risultati reso scorrevole con altezza massima, mantenendo la mappa visibile e accessibile.
+- Mobile: etichette e hint di accessibilità aggiunti ai controlli riutilizzabili e alle schede risultato.
+- Backend: validazione ricerca offerte allineata al contratto OpenAPI: query 2–160 caratteri, coordinate/raggio finite e nei limiti, ordinamento ammesso, massimo 20 filtri retailer e limite 1–100.
+- Ricerca offerte live resta fail-closed con HTTP 503 finché G1 non autorizza e configura fonti commerciali; nessun dato simulato.
+
+**Test differiti:** VIS-003/004/005, OPS-007 e campagna E2E restano nel Testbook come Da eseguire a fine Fase 1. Nessuna percentuale viene aumentata senza evidenza di completamento.
+
+**Sequenza di sviluppo successiva:** completare catalogo e dettaglio negozio lato mobile; completare contratto e gestione errori della ricerca; sviluppare l'architettura adapter provider-neutral senza abilitare fonti non autorizzate; proseguire la qualificazione G1 in parallelo; completare asset identità visiva e configurazione release candidate.
