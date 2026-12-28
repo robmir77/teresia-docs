@@ -262,3 +262,5 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - La proiezione espone unitAmount/unit come €/kg, €/l, €/pz, €/m o €/m² solo quando la normalizzazione è possibile; altrimenti i campi restano null.
 - Test automatici aggiunti per quantità netta, denominatore quotato e dati mancanti. Backend CI run 52255002761 avviata, esito da acquisire.
 - Non collegata ancora all'endpoint pubblico; /api/v1/offers/map resta 503 fail-closed. Nessun provider attivato, nessuna persistenza, nessun deploy Production.
+
+- API-027: Backend CI run 52255002761 sul commit fa48925 Superata; proiezione REST mantiene prezzo confezione e restituisce prezzo unitario normalizzato solo quando supportato. Endpoint pubblico ancora non collegato.
