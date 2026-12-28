@@ -415,3 +415,6 @@
 - Rafforzato il gate globale: quando liveSourcesEnabled è false l'orchestratore non ispeziona né invoca gli adapter.
 - Aggiunti test per gate OFF, fonti non configurate/non autorizzate, errore parziale, identità fonte errata e risposta incompleta.
 - Commit backend 4f72dcb; CI run 52256242122 in corso. Nessun deploy richiesto manualmente; Render auto-deploy su main è ancora attivo e va gestito prima delle prossime modifiche non destinate a Validation.
+
+- Backend CI run 52256242122 sul commit 4f72dcb completata con esito success; job verify e tutti gli step verdi. API-028 registrato Superato.
+- Render Validation deploy dep-dcp1pc29lscs73dibabg avviato automaticamente dal commit (trigger new_commit), non manualmente; ancora update_in_progress al momento del controllo. Nessuna promozione Production.
