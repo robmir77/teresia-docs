@@ -210,3 +210,5 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Aggiunti test automatici (`627232b`) per impedire chiamate quando il gate è chiuso o la fonte non è autorizzata, e per gestire errori parziali e identità fonte non coerenti.
 - Codice non collegato all'API; `teresia.sources.live.enabled=false` e endpoint offerte invariato su 503 senza fonti autorizzate.
 - CI del commit test da acquisire; nessun esito dichiarato al momento dell'aggiornamento.
+
+- Hardening modello offerta: `OfferSourceAdapter.Offer` valida campi obbligatori, prezzo/valuta, EAN/GTIN e date di validità (`d589aaf`); test dedicati aggiunti (`43b7506`). CI in attesa di acquisizione. Nessuna fonte attivata.
