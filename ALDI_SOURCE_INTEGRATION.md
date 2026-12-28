@@ -85,8 +85,8 @@ Il provider endpoint non viene considerato autorizzazione sufficiente in assenza
 ## Testbook
 
 - DAT-033: registrazione fonte — Superato.
-- DAT-034: parser JSON su fixture — in attesa di CI.
-- DAT-035: semantica notForSale online-only — in attesa di CI.
+- DAT-034: parser JSON su fixture — Superato (Backend CI 52283545708 SUCCESS).
+- DAT-035: semantica notForSale online-only e flag assente unknown — Superato (Backend CI 52283545708 SUCCESS).
 - DAT-036: mapping servicePoint/store — Bloccato.
 - DAT-037: autorizzazione downstream documentata — Bloccato.
 - DAT-038: copertura e paginazione — Bloccato.
@@ -94,4 +94,4 @@ Il provider endpoint non viene considerato autorizzazione sufficiente in assenza
 
 ## Avanzamento
 
-TER-05 resta al 12%, avanzamento complessivo 38%. La presenza di codice parser/adapter non equivale a fonte autorizzata, deploy verificato o prezzi utilizzabili.
+Backend CI 52283545708 SUCCESS e Render deploy dep-dcp49obki81s73aqcfcg LIVE. Log startup confermano Quarkus 3.40.2.1 e Flyway schema version 6 validata. Neon source resta enabled=false/PENDING, grant PRICE APPROVED=0. Nessuna chiamata ALDI live effettuata. TER-05 resta al 12%, avanzamento complessivo 38%: codice, CI e deploy non equivalgono a fonte autorizzata o prezzi utilizzabili.
