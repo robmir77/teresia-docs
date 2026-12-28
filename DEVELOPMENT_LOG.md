@@ -383,3 +383,6 @@
 - Corrette le regressioni emerse nelle prime CI: riferimento variabile nel test dei liquidi, argomenti dei test Offer e stile mancante nella scheda prezzo unitario. Le run correttive finali sono quelle sopra indicate.
 - Render teresia-backend ha autoDeploy=yes su main. Il push backend ha avviato automaticamente dep-dcp1jba9lscs73di3p00 (trigger new_commit), non richiesto manualmente; il deploy risultava ancora update_in_progress al controllo. L'auto-deploy va disabilitato dal Dashboard prima delle prossime modifiche che non devono essere distribuite.
 - I test manuali su dispositivo restano differiti; G1 resta aperto, nessuna fonte autorizzata o attivata, nessun prezzo demo.
+
+
+- Aggiornamento deploy: Render ha terminato dep-dcp1jba9lscs73di3p00 con stato LIVE alle 08:12:56Z sul commit 9483997. L'evento è stato provocato dall'auto-deploy configurato su main, non da un deploy manuale. L'ambiente Validation è aggiornato; non è stata eseguita promozione Production. Restano da verificare direttamente gli endpoint HTTP e va disabilitato autoDeploy prima delle prossime tranche che non devono essere distribuite.
