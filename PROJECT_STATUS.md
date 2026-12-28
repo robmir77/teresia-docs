@@ -279,3 +279,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 - Backend CI run 52256242122 sul commit 4f72dcb: **success** (job verify e tutti gli step completati). Test automatici di diagnostica per fonte superati.
 - Deploy Render Validation dep-dcp1pc29lscs73dibabg avviato automaticamente da new_commit sul commit 4f72dcb; al momento di questo aggiornamento ancora update_in_progress. Nessun deploy manuale o Production.
+
+- Render Validation deploy dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato **LIVE** alle 08:25:45Z. Runtime: PostgreSQL 17.12 connesso, Flyway 1 migration validata, schema V1 up-to-date, Quarkus 3.40.2.1 avviato.
+- Due warning Vert.x BlockedThreadChecker hanno segnalato un blocco di circa 3 secondi su entrambi gli event-loop durante il bootstrap; non sono state trovate nuove occorrenze nella finestra successiva. Da monitorare, non equivale a un crash: Render ha marcato il deploy LIVE. Nessun test HTTP applicativo diretto eseguito.
