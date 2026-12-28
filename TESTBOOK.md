@@ -147,3 +147,5 @@ Modifiche da coprire nella campagna:
 - Aggiunta copertura alla campagna finale: senza risposta valida/ `checkedAt`, la schermata offerte deve mostrare "NON DISPONIBILE" e non "LIVE"; dopo una risposta valida con timestamp deve mostrare "LIVE".
 - In modalità negozi deve restare visibile "CATALOGO" indipendentemente dallo stato offerte.
 - Stato: **Da eseguire** nella campagna manuale finale. CI del commit mobile `cd03f4031e3f4579b07040baac65779f5fca3153` da acquisire.
+
+- Registro CI aggiornato: backend run **52247178309** / commit `d03b7b9` — **Superato**. Mobile run **52248014089** / commit `cd03f40` — **In corso**, non conteggiata come superata. La verifica manuale del badge resta Da eseguire nella campagna finale.
