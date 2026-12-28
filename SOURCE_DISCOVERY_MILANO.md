@@ -93,3 +93,25 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 ## 7. Esito della ricognizione
 
 Sono state individuate dieci piste di fonte ufficiali o di marchio per il pilot (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop). Per alcune sono state verificate anche schede di singoli negozi milanesi; per Coop resta da identificare l'operatore locale. La fattibilità di riuso dei dati rimane **non verificata**. G1 resta aperto e bloccante.
+
+## 2026-12-28 — Dataset open data Comune di Milano DS49
+
+**Fonte:** Comune di Milano, “Attività commerciali: esercizi di vicinato in sede fissa” (DS49).  
+Pagina dataset: https://dati.comune.milano.it/dataset/ds49-economia-esercizi-vicinato-sede-fissa  
+Risorsa CSV: https://dati.comune.milano.it/dataset/f6764e63-4a8c-46f0-9dc8-7a671e0a3950/resource/95ef10f2-c825-451d-aa3d-6ff4ed7fd267/download/ds49_commercio_esercizi_vicinato_sede_fissa.csv  
+Licenza dichiarata nella scheda risorsa: **Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)**.  
+Ultimo aggiornamento dataset indicato: **03/12/2026**.
+
+### Copertura e campi
+- Copertura geografica: Comune di Milano.
+- Oggetto: esercizi di vicinato con superficie di vendita non superiore a 250 m².
+- Campi utili: insegna, codice ATECO, settore merceologico, ubicazione/indirizzo, civico, CAP, superficie, coordinate LONG_X_4326 e LAT_Y_4326.
+- La scheda precisa che i dati amministrativi possono riflettere l'ultima comunicazione del titolare e non sono necessariamente omogenei/aggiornati alla stessa data.
+- Non è un censimento completo dei supermercati: medie e grandi strutture richiedono le rispettive fonti regionali; gli esercizi di vicinato vanno filtrati per settore alimentare e classificazione ATECO.
+
+### Valutazione Teresia
+- **Riutilizzo anagrafico:** qualificato in base alla licenza CC BY 4.0 pubblicata sulla risorsa, con obbligo di attribuzione.
+- **Attivazione del singolo store:** non automatica. Prima dell'esposizione occorre verificare che il record sia un esercizio alimentare pertinente, associare correttamente l'insegna, controllare indirizzo/coordinate e validare l'operatività.
+- **Offerte e prezzi:** la licenza del dataset DS49 non autorizza contenuti promozionali dei retailer; G1 offerte resta separato.
+- **Immagini/loghi:** nessun diritto acquisito tramite questo dataset; fallback neutro.
+- **Stato tecnico:** fonte registrata su Neon come APPROVED per il catalogo; CSV non ancora scaricato né importato. Cinque retailer master creati; nessun negozio attivato.
