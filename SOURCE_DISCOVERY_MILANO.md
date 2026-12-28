@@ -153,3 +153,19 @@ Il file contiene 28.387 record e 18 colonne. Il profilo estratto è:
 - Numerose righe condividono indirizzo normalizzato o coordinate; possono essere unità diverse nello stesso edificio, quindi la deduplicazione non può basarsi solo su civico o coordinate.
 
 **Decisione di qualità:** tutti i record candidati sono da considerare staging e non catalogo pubblico. La tabella `store_import_candidates` è introdotta dalla migration backend V2: conserva `raw_record`, fonte e data snapshot, coordinate facoltative, tipo candidato, stato `PENDING_REVIEW` e flag di qualità. Non ha route pubblica e non alimenta `/api/v1/stores/nearby`. Solo i record verificati e riconciliati saranno promossi alla tabella `stores`.
+
+
+## Import DS49 in staging — 28/12/2026
+
+Il backend Validation ha applicato la migration V2 `store_import_candidates`. Il CSV è stato filtrato per token di settore `Alimentare` o `Alimentare ittico` e importato in staging con il record originale JSONB, source_ref, snapshot date 03/12/2026, coordinate e flag di qualità.
+
+Conteggi verificati su Neon:
+- 8.004 candidati, tutti `PENDING_REVIEW`.
+- 14 `SUPERMARKET_ATECO`, 161 `MINIMARKET_ATECO`, 7.829 `FOOD_SECTOR`.
+- 7.884 con geografia PostGIS, 120 senza coordinate.
+- 2.854 con settore misto alimentare/non alimentare; 7.378 senza ATECO.
+- Nessun record promosso in `stores`; la ricerca pubblica resta vuota.
+
+La tabella di staging non è collegata a endpoint pubblici. I flag includono coordinate/CAP/ATECO/insegna mancanti, settori misti o speciali e condivisione di indirizzo/coordinate. La query PostGIS di distanza è stata eseguita con esito positivo su candidati con coordinate.
+
+**Prossimo gate:** revisione e riconciliazione. In particolare non associare automaticamente `di per di` o `gs` ai retailer seed; nessun record DS49 corrisponde in modo dimostrato a Esselunga, Carrefour, Conad, Coop o Tigros. La fonte DS49 resta limitata all'anagrafica, non a prezzi/offerte o immagini.
