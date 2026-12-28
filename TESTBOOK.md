@@ -441,3 +441,13 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 | DAT-026 | Contratto risposta Lidl | Fixture HTML autorizzata della route di ricerca | Analizzare payload prodotto, prezzo, promozione, EAN, immagini e paginazione | Parser basato su struttura reale verificata, senza inferenze | Bloccato | URL comunicato `/q/search?q=latte`; fixture non ancora acquisita |
 | DAT-027 | Scope geografico Lidl | Comunicazione Lidl e dati ufficiali | Verificare se prezzo è nazionale/regionale/per negozio | Nessuna associazione a store non dimostrata | Bloccato | La route di ricerca non fornisce ancora evidenza di store scope |
 | DAT-028 | Autorizzazione downstream Lidl | Comunicazione scritta Lidl archiviata | Verificare fetch/display/redistribuzione, immagini, retention e territorio | Grant DB PRICE/FETCH/DISPLAY approvato solo per scope esplicito | Bloccato | Consenso riferito dal project owner, documento da archiviare |
+
+
+### Lidl JSON adapter — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza |
+|---|---|---|---|---|---|---|
+| DAT-029 | Parser Lidl JSON | Fixture sintetica cross-country basata su struttura `gridbox` | Test nested data, EAN, prezzo, old price, base price, empty result, paginazione incompleta e URL safe | Parsing deterministico, nessun campo inventato | Da eseguire | `LidlSearchParserTest`; commit `c33dc820` |
+| DAT-030 | Adapter diretto Lidl | Fonte registrata ma grant non approvato; gate live OFF | Verificare che il bean resti bloccato dai gate e non effettui chiamate | Nessuna chiamata prima dell'autorizzazione; dominio ufficiale only | Da eseguire | `LidlOfferSourceAdapter`; commit `dc0239c8` |
+| DAT-031 | Schema Lidl Italia | Risposta live autorizzata / fixture del dominio IT | Confrontare `items[].gridbox.data`, EAN, price, numFound e offset con parser | Contratto italiano confermato o parser corretto | Bloccato | Evidenza disponibile solo da implementazioni cross-country; no live response |
+| DAT-032 | Scope geografico Lidl | Evidenza ufficiale Lidl | Verificare se prezzo nazionale/regionale/per negozio | Nessuna associazione a store non dimostrata | Bloccato | Nessuno storeId nella prima risposta/contratto disponibile |
