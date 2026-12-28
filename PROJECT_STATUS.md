@@ -202,3 +202,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Test manuali restano Da eseguire nella campagna finale. Percentuali prudenti invariate: progetto 35%, design system 55%.
 
 - Verifica CI: Mobile CI run 52248640601 sul commit 1b4e7bd è Superata. Backend CI run 52248759994 sul commit c37a71a è queued; nessun esito backend ancora dichiarato.
+
+
+### Orchestrazione offerte — 28 dicembre 2026
+
+- Aggiunto `OfferSearchOrchestrator` backend (`c8fd518`) con gate globale, controllo configurazione/autorizzazione per adapter, aggregazione multi-fonte e stati disponibile/parziale/non disponibile.
+- Aggiunti test automatici (`627232b`) per impedire chiamate quando il gate è chiuso o la fonte non è autorizzata, e per gestire errori parziali e identità fonte non coerenti.
+- Codice non collegato all'API; `teresia.sources.live.enabled=false` e endpoint offerte invariato su 503 senza fonti autorizzate.
+- CI del commit test da acquisire; nessun esito dichiarato al momento dell'aggiornamento.
