@@ -9,7 +9,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | ID | Fase | Contenuto | Avanzamento | Stato / evidenza sintetica |
 |---|---|---|---:|---|
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | **100%** | Completata: baseline e documenti canonici pubblicati su main |
-| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | **20%** | Dieci piste mappate; nessun feed, licenza o diritto d'interrogazione live ancora qualificato; G1 bloccante |
+| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | **25%** | Dieci piste mappate; dataset open data comunale Milano DS49 qualificato CC BY 4.0 per esercizi di vicinato; nessun feed, licenza o diritto d'interrogazione live ancora qualificato; G1 bloccante |
 | TER-02 | Specifiche di dominio e UX | Flusso map-first, modello dati, API e regole confronto live | **75%** | Flussi UX, dizionario dati e OpenAPI preliminare pubblicati; allineamento completo e validazione tooling ancora aperti |
 | TER-03 | Fondazioni tecniche | Expo/Quarkus, CI, PostgreSQL/PostGIS, API catalogo, runtime e osservabilità | **85%** | CI backend/mobile verde, Neon/PostGIS operativo, Render LIVE e Flyway V1 verificata; backup, monitoraggio e smoke test HTTP da completare |
 | TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **50%** | Schema/API PostGIS e test CI superati; consultazione mobile implementata e CI verde; catalogo vuoto, fonti/coordinate e test device ancora aperti |
@@ -20,7 +20,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | **20%** | CI e test automatici iniziali verdi; campagna E2E, sicurezza e device non eseguita |
 | TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | **0%** | Non avviata; nessun rilascio pilot autorizzato |
 
-**Avanzamento complessivo indicativo: 35%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
+**Avanzamento complessivo indicativo: 36%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
 
 ## Gate di avanzamento
 
@@ -311,3 +311,13 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.
+
+## 2026-12-28 — Prima qualificazione fonte e anagrafica retailer Milano
+
+- Individuato il dataset ufficiale del Comune di Milano DS49 – Attività commerciali: esercizi di vicinato in sede fissa, aggiornato al 03/12/2026 e distribuito in CSV con licenza CC BY 4.0.
+- Il dataset dichiara copertura Milano, esercizi di vicinato (superficie di vendita fino a 250 m²), insegna, settore merceologico, indirizzo/CAP e coordinate LONG_X_4326/LAT_Y_4326.
+- Limiti: archivio amministrativo non necessariamente omogeneo o aggiornato alla stessa data per ogni attività; non copre da solo medie/grandi strutture e non prova da solo che ogni record sia un supermercato attivo. I record vanno filtrati per settore/ATECO e verificati prima dell'attivazione.
+- Registrata in Neon la fonte catalogo DS49 con diritti APPROVED, modalità OPEN_DATA_CC_BY_4_0, abilitata e riferimento esplicito a dataset/licenza. Registrate cinque anagrafiche retailer: Esselunga, Carrefour, Conad, Coop e Tigros. Nessun logo è stato abilitato.
+- Verifica DB: 1 fonte e 5 retailer; 0 operatori e 0 negozi. Nessun negozio è stato inventato o attivato. La query nearby continua correttamente a restituire items: [] finché non vengono importati record verificati.
+- Download automatico del CSV non completato nell'ambiente di lavoro; non è stata eseguita alcuna importazione massiva. Il prossimo passo è acquisire il CSV ufficiale, filtrare solo esercizi alimentari pertinenti e verificare i record/coordinate.
+- TER-01 aggiornato al 25%; TER-04 resta 50% perché non esistono ancora negozi importati e verificati. Avanzamento complessivo arrotondato al 36%. G1 per offerte live resta separato e aperto.
