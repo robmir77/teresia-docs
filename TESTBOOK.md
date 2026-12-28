@@ -206,7 +206,7 @@ Modifiche da coprire nella campagna:
 | API-024 | Modello offerta | OfferSourceAdapter aggiornato | Creare un'offerta con prezzo confezione, quantità netta e unità esplicite; verificare la normalizzazione | Prezzo confezione invariato e prezzo unitario calcolato nella dimensione di riferimento corretta | Superato | Backend 51766ef; test fb44442/8f2471f; CI 52254260099 success |
 | API-025 | Prezzo quotato da fonte | Fonte di test con denominatore esplicito (es. 0,149 €/100 ml) | Normalizzare il prezzo quotato senza inventare la quantità confezione | Conversione a €/l corretta; denominatore assente o non supportato non confrontabile | Superato | Backend 51766ef; test fb44442; CI da acquisire |
 | API-026 | Integrità quantità confezione | Payload Offer | Omettere una sola tra quantità e unità oppure fornire quantità nulla/negativa | Payload incoerente rifiutato; nessun prezzo unitario stimato | Superato | Test fb44442/8f2471f; CI 52254260099 success |
-| MOB-008 | Prezzo confezione e unitario | Risposta API con packageQuantity/packageUnit e unitAmount/unit | Verificare scheda selezionata e card risultati con e senza quantità; provare ordinamento unitario su unità/valute omogenee ed eterogenee | Prezzo confezione sempre visibile; quantità e prezzo unitario mostrati solo se disponibili; ranking non confronta unità o valute differenti | Da eseguire | Mobile b70e7d6/28eac26/fbce6e1; Mobile CI 52254318336 success; device test finale |
+| MOB-008 | Prezzo confezione e unitario | Risposta API con packageQuantity/packageUnit e unitAmount/unit | Verificare scheda selezionata e card risultati con e senza quantità; provare ordinamento unitario su unità/valute omogenee ed eterogenee | Prezzo confezione sempre visibile; quantità e prezzo unitario mostrati solo se disponibili; ranking non confronta unità o valute differenti | Da eseguire | Mobile b70e7d6/28eac26/fbce6e1/82df858; Mobile CI 52254641618 success; device test finale |
 
 
 - API-019…API-026: test automatici backend Superati nella CI run 52254260099 (commit 9483997). I casi coprono normalizzazione da confezione, denominatore quotato, compatibilità e rifiuto quantità incoerenti.
@@ -214,3 +214,5 @@ Modifiche da coprire nella campagna:
 
 
 - OPS: Render deploy dep-dcp1jba9lscs73di3p00 sul commit 9483997 terminato LIVE in Validation tramite auto-deploy. Questo non chiude gli smoke test HTTP: /q/health e gli endpoint applicativi non sono stati verificati direttamente in questa tranche. Non è stato eseguito alcun deploy Production.
+
+- MOB-008: Mobile CI run 52254641618 sul commit 82df858 Superata; include TypeScript, Expo Doctor, Android JS export e audit dipendenze. Il test manuale su device e con una risposta API reale resta Da eseguire.
