@@ -696,3 +696,11 @@
 - Test CI run 52283193384 sul commit e91d2b8 queued al momento dell'aggiornamento; attendere esito. Deploy Render Validation non ancora dichiarato.
 - DAT-033 Superato per registrazione DB; DAT-034/035 in attesa CI; DAT-036/037/038 bloccati da evidenza retailer; DAT-039 da verificare in test runtime protetto.
 - TER-05 invariato al 12%, avanzamento complessivo 38%.
+
+
+### Correzione CI ALDI — 28/12/2026
+
+- La prima Backend CI run 52283193384 sul commit e91d2b8 ha rilevato una sola asserzione errata nel test: il campione con notForSale=false deve risultare acquistabile online. La logica adapter per il canale fisico non era il problema.
+- Corretto il test; aggiunta inoltre la distinzione tra flag notForSale esplicitamente presente e flag assente/unknown, per evitare inferenze sul canale online.
+- Commit correttivi backend: 74a5cc0 (asserzione) e 55b34f8/328f1ce7/91dcb36/5cc0086 (flag unknown e adapter). CI run 52283545708 sul commit 5cc0086 in progress; nessun esito success dichiarato.
+- Render deploy dep-dcp49obki81s73aqcfcg sul commit 5cc0086 queued. Global gate live OFF e fonte ALDI PENDING/disabilitata.
