@@ -19,6 +19,7 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 - [Architettura](ARCHITECTURE.md)
 - [Piano master](MASTER_PLAN.md)
 - [Stato progetto](PROJECT_STATUS.md)
+- [Guida demo Android](DEMO_GUIDE.md)
 - [Testbook](TESTBOOK.md)
 - [Registro decisioni](DECISIONS.md)
 - [Registro sviluppo](DEVELOPMENT_LOG.md)
@@ -45,4 +46,4 @@ L'idea nasce da Teresa. Il primo mercato di riferimento è l'Italia.
 
 ## Stato progetto
 
-La baseline documentale, gli scaffold backend/mobile e le prime API del catalogo PostGIS sono pubblicati su `main`. Il backend Quarkus è deployato su Render e collegato al database Neon; il flusso mobile di ricerca punti vendita vicini è implementato. Il catalogo è intenzionalmente vuoto finché non vengono verificate fonti e coordinate. Le offerte live restano disabilitate finché il gate G1 su diritti e canali di accesso non è superato. Lo stato puntuale e le attività aperte sono mantenuti in [PROJECT_STATUS.md](PROJECT_STATUS.md) e [MASTER_PLAN.md](MASTER_PLAN.md).
+La baseline documentale, gli scaffold backend/mobile e le prime API del catalogo PostGIS sono pubblicati su `main`. Il backend Quarkus è deployato su Render e collegato a Neon; il catalogo Validation contiene quattro Carrefour Express verificati a Milano e l'app mobile apre direttamente la mappa dei negozi. Le offerte live restano disabilitate finché il gate G1 su diritti downstream e applicabilità geografica non è superato. Per build e walkthrough della demo Android, vedere [DEMO_GUIDE.md](DEMO_GUIDE.md). Lo stato puntuale e le attività aperte sono mantenuti in [PROJECT_STATUS.md](PROJECT_STATUS.md) e [MASTER_PLAN.md](MASTER_PLAN.md).
