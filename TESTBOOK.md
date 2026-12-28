@@ -165,3 +165,15 @@ Modifiche da coprire nella campagna:
 
 - MOB-008: controlli automatici mobile coperti dalla Mobile CI run 52248640601 (success) sul commit 1b4e7bd; il caso manuale resta Da eseguire nella campagna finale.
 - API-014: aggiunto OfferSourceAdapterTest con verifiche di copia difensiva/immutabilità di filtri e offerte. Backend CI run 52248759994 è queued sul commit c37a71a; caso non ancora Superato.
+
+
+### Nuovi casi — orchestrazione multi-fonte
+
+| ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
+|---|---|---|---|---|---|---|
+| API-015 | Gate autorizzazione adapter | OfferSearchOrchestrator e adapter di test | Verificare gate globale disabilitato e adapter non autorizzato | Nessun adapter viene invocato e lo stato è UNAVAILABLE | Da eseguire | Backend `c8fd518`; test `627232b` |
+| API-016 | Risposta multi-fonte parziale | Due adapter autorizzati, uno fallisce | Eseguire orchestrazione con una fonte disponibile e una in errore | Risultati validi conservati, stato PARTIAL, timestamp e fonti riuscite valorizzati | Da eseguire | Backend `c8fd518`; test `627232b` |
+| API-017 | Integrità provenienza fonte | Adapter di test con sourceId incoerente | Restituire una risposta con sourceId diverso da quello dell'adapter | Risposta scartata, nessun risultato attribuito a fonte errata | Da eseguire | Backend `c8fd518`; test `627232b` |
+
+- I test automatici sono stati aggiunti ma non ancora dichiarati superati: esito CI da acquisire.
+- L'orchestratore non è esposto dall'endpoint e non attiva alcuna fonte; G1 resta aperto.
