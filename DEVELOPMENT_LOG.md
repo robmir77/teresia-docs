@@ -112,7 +112,7 @@
 - Formalizzata ADR-012: PostgreSQL + PostGIS per anagrafiche e ricerca geografica; il provider gestito resta da selezionare.
 - Esteso il modello Store con operatore locale, indirizzo normalizzato, coordinate WGS84, provenienza/verifica, accuratezza, stato e metadati diritti immagine.
 - Esteso il contratto OpenAPI con dettaglio store, filtro insegna e metadati geografici.
-- Aggiunti API-007/008/009 e DAT-007 al Testbook; tutti da eseguire. Nessun catalogo reale caricato e nessuna coordinata inventata.
+- Aggiunti API-007/008/009 e DAT-008 al Testbook; tutti da eseguire. Nessun catalogo reale caricato e nessuna coordinata inventata.
 - G1 resta aperto: nessuna interrogazione o acquisizione automatizzata di contenuti retail senza autorizzazione.
 
 
@@ -559,7 +559,7 @@
 - Registrata ADR-016 in `DECISIONS.md`.
 - Backend commit `08cd48f268308b856ef9154e620ca08c1955dc3e`: aggiunti `ProductIdentityMatcher` e test JUnit.
 - Matching conservativo: GTIN identico; in assenza di GTIN, nome, marca e quantità/unità normalizzate; GTIN discordanti e attributi conflittuali non vengono uniti. Nessun fuzzy matching automatico.
-- CI backend run `52275387210` in verifica al momento della registrazione; DAT-007 non è ancora marcato Superato.
+- CI backend run `52275387210` in verifica al momento della registrazione; DAT-008 non è ancora marcato Superato.
 - Nessun adapter retailer prezzi attivato, nessuna query commerciale eseguita, nessun prezzo persistito, nessun deploy. Il global gate `teresia.sources.live.enabled=false` resta OFF e G1 resta bloccante.
 - TER-05 avviata al 5%; avanzamento complessivo resta 38% secondo il calcolo del Master Plan.
 
@@ -569,7 +569,7 @@
 - La prima CI backend run `52275387210` ha trovato errori di compilazione relativi ai nomi degli accessor del record prodotto; non è stata dichiarata superata.
 - Correzioni successive: commit `5422d59b2424fc45bc75d7298befa28584ada852` e `2ad0a25745e0b3376e38b2a91024fbabc97e6686`.
 - Rafforzata la validazione GTIN: oltre al formato (8, 12, 13 o 14 cifre), viene verificata la cifra di controllo. Test aggiornati con GTIN validi e caso di check digit errato.
-- Commit corrente `08cd48f268308b856ef9154e620ca08c1955dc3e`; CI finale run `52275784927` queued/in attesa. DAT-007 resta Da eseguire fino al completamento con esito success.
+- Commit corrente `08cd48f268308b856ef9154e620ca08c1955dc3e`; CI finale run `52275784927` queued/in attesa. DAT-008 resta Da eseguire fino al completamento con esito success.
 
 
 ### Hardening configurazione opzionale AZ Labs — 28/12/2026
@@ -586,5 +586,5 @@
 - Maven: **37 test, 0 failure, 0 error, 0 skipped**; build success.
 - `ProductIdentityMatcherTest`: 7/7 superati, inclusi GTIN esatto, check digit, conflitto GTIN, fallback attributi forti e unità equivalenti.
 - La suite `@QuarkusTest` si avvia senza `AZLABS_API_KEY`; OPS-008 superato. Il probe opzionale salta senza credenziale e non chiama la rete.
-- DAT-007 e OPS-008 marcati Superato. TER-05 resta al 5%: è una prima fondazione di dominio, non un motore prezzi live completo.
+- DAT-008 e OPS-008 marcati Superato. TER-05 resta al 5%: è una prima fondazione di dominio, non un motore prezzi live completo.
 - Render Validation autodeploy del commit `28f675c` in corso al momento della verifica; nessuna modifica al gate offerte, nessun prezzo attivo.
