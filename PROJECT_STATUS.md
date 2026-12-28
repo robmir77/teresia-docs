@@ -481,7 +481,7 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - OfferSearchOrchestratorTest superato: un diniego del rights registry impedisce la chiamata all'adapter.
 - DAT-011, DAT-012 e DAT-014 marcati Superato. DAT-010 attende il test DB negativo aggiunto nel commit 2ea4043; DAT-013 attende deploy Validation.
 - TER-05 aggiornato al 12%; avanzamento complessivo indicativo resta 38% (arrotondamento del piano).
-- Render: deploy 01845e5 in build; deploy precedente d850e4 terminato update_failed. Il commit successivo 2ea4043 è in coda. Nessuna migrazione V5/V6 è ancora confermata su Neon.
+- Render: deploy 01845e5 in build; deploy precedente d850e4 terminato update_failed. Il commit successivo 2ea4043 è in coda. Le migrazioni V5/V6 sono state successivamente verificate su Neon Validation: `source_data_rights` e `catalog_sources.source_key` presenti.
 
 
 ## Aggiornamento 2026-12-28 — fonte Esselunga
@@ -492,3 +492,12 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - L'endpoint di catalogo campione restituisce campi prezzo e promozione, ma non un ID filiale. Le offerte non possono ancora essere associate a marker o punti vendita specifici.
 - Adapter Esselunga non implementato; nessuna chiamata automatica/prodotto live eseguita; `teresia.sources.live.enabled=false` invariato.
 - TER-05 resta 12%, avanzamento complessivo 38%. La tranche è in qualificazione tecnica e documentale, non in produzione.
+
+### Esselunga adapter — implementazione iniziale 28/12/2026
+
+- Backend main: parser `EsselungaDigitalGridParser`, adapter `EsselungaOfferSourceAdapter`, endpoint configurabile tramite `ESSELUNGA_DIGITAL_GRID_ENDPOINT` con default `disabled`.
+- Il connettore consuma esclusivamente l'endpoint fornito dal project owner; la ricerca del testo è per ora un filtro locale sulla pagina ricevuta, non una query upstream. `item_found > items ricevuti` genera risposta parziale.
+- Diritti adapter: `authorizationRetailerKey()=esselunga`; l'orchestratore restringe il controllo DB a Esselunga anche nelle ricerche non filtrate.
+- Neon Validation fonte `esselunga`: ID `2ae77614-4b8d-4571-9a24-f3adaef63870`, `enabled=false`, `rights_status=PENDING`, grant PRICE APPROVED = 0.
+- CI precedenti fallite solo all'avvio Quarkus perché config endpoint era stringa vuota; corretto usando sentinel non vuoto `disabled`. Run finale per commit `7961e94` in attesa.
+- Nessuna chiamata live; global gate `teresia.sources.live.enabled=false`; nessuna offerta persistita o associata a negozi.
