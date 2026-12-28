@@ -409,5 +409,6 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - The retailer-directory endpoint is documented as zero-credit. No product search, price payload, or paid endpoint is called by this probe.
 - Logs are sanitized to status, plan, retailer id/name and `includedInPlan`; the API key and raw response are never logged.
 - The global offer gate remains disabled; this probe does not authorize retailer content or expose prices.
-- Commits: `1cb32d51a8da86a11c2080faa0a0ac1105e25850` and safety fix `68ce7b107bcd46c0d2ec9e02bdce629c0111dadc`. Render build for the first commit was in progress at the time of this update; the follow-up commit is queued.
-- Next: verify deploy and inspect sanitized startup diagnostics; then implement the shopper-initiated adapter and map-safe location policy.
+- Commits: `1cb32d51a8da86a11c2080faa0a0ac1105e25850` and safety fix `68ce7b107bcd46c0d2ec9e02bdce629c0111dadc`. Render deploy `dep-dcp3camt77fs73a6ce1g` is LIVE (28/12/2026 10:16:04Z). Startup logs confirm HTTP 200 and `plan=free`, with 7 Italian retailer records.
+- Verified Free coverage: Esselunga, Lidl, Aldi included; Iperal, Conad, Carrefour and Coop excluded. This does not activate the source or public offers endpoint.
+- Next: qualify upstream retailer terms for the three included retailers, then implement the shopper-initiated adapter and map-safe location policy.
