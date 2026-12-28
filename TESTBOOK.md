@@ -486,3 +486,10 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 | ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza |
 |---|---|---|---|---|---|---|
 | MOB-012 | Build Android nativa in CI | Mobile main e workflow aggiornato | Expo prebuild Android e Gradle assembleRelease su GitHub Actions | Progetto nativo generato e APK release compilato senza errori | Da eseguire | Workflow commit d4dd12745768ae32fc49a13eeacb4a37ad483cec; Mobile CI run 52285800196 queued |
+
+
+### Correzione bootstrap Android CI — 28/12/2026
+
+- La prima esecuzione del nuovo step Android CI (run 52285800196) è fallita prima dell'installazione dipendenze: android-actions/setup-android@v3 ha invocato il vecchio package SDK 'tools', non più disponibile con il cmdline-tools preinstallato sul runner.
+- Correzione applicata sul mobile main commit 2085bb9ae23c13bebd18b3095737caa8ecbbe53f: rimosso lo step incompatibile e mantenuto l'SDK Android preinstallato nel runner GitHub, con JDK 17.
+- La nuova run sul commit correttivo deve ancora essere acquisita; MOB-012 resta Da eseguire. Non si dichiara superata la build Gradle.
