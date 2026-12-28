@@ -518,3 +518,14 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Il link è una route web; il formato risposta non è stato ancora acquisito e validato. Le fonti tecniche indipendenti suggeriscono una pagina SSR Nuxt, ma non costituiscono contratto ufficiale né sono usate come provider.
 - Nessuna chiamata live, nessuna offerta acquisita, nessun adapter operativo.
 - Bloccanti: fixture HTML autorizzata, verifica paginazione/prezzi/validità, scope geografico e archiviazione della comunicazione scritta Lidl.
+
+
+### Lidl Italia — adapter backend preliminare
+
+- Endpoint JSON diretto ricevuto: `https://www.lidl.it/q/api/search?...&locale=it_IT&assortment=IT&version=2.1.0`.
+- Implementati `LidlSearchParser`, `LidlOfferSourceAdapter` e test unitari parser. Il parser usa `items[].gridbox.data`, `gridbox.meta.ean`, `price.price`, `oldPrice`, `basePrice.text`, `packaging.text`, `numFound` e `offset`, contratto osservato in implementazioni pubbliche cross-country.
+- Adapter configurato sul dominio ufficiale Lidl Italia, Accept `application/mindshift.search+json`, prima pagina max 48, pacing 1s. Nessun provider terzo.
+- Schema italiano non ancora verificato su risposta live/fixture; il container di lavoro non ha risoluzione DNS esterna, quindi nessuna chiamata HTTP diretta è stata completata.
+- Prezzi considerati nazionali; `storeId=null` e quindi nessuna offerta Lidl viene mostrata sulla mappa fino a prova di scope per filiale.
+- Rights registry: fonte `lidl` ancora `enabled=false`, `rights_status=PENDING`, 0 grant PRICE APPROVED. Gate globale live OFF. Nessun prezzo scaricato.
+- CI per i commit Lidl in corso; attendere il run sul commit più recente prima di considerare la tranche validata.
