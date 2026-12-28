@@ -244,3 +244,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - I casi automatici API-019…API-026 possono essere marcati Superato; MOB-008 resta Da eseguire per la verifica manuale su dispositivo e con payload API reali.
 - Verificato che Render teresia-backend ha autoDeploy=yes su main: il push backend ha avviato automaticamente il deploy dep-dcp1jba9lscs73di3p00 (trigger new_commit). Non è stato lanciato un deploy manuale; al controllo il deploy era ancora update_in_progress. Questo comportamento automatico va disabilitato dal Dashboard prima delle prossime tranche che non devono essere distribuite.
 - Nessun provider commerciale è stato attivato. L'endpoint offerte resta fail-closed 503 finché G1 non è superato. Nessun dato retail è stato acquisito. Percentuali invariate.
+
+
+- **Correzione stato deploy:** Render ha completato il deploy automatico dep-dcp1jba9lscs73di3p00 sul commit backend 9483997 con stato **LIVE** alle 08:12:56Z. È stato avviato dal trigger automatico new_commit, non da un comando di deploy manuale. Il runtime è quindi aggiornato in Validation; non è stata effettuata alcuna promozione Production. La verifica HTTP applicativa degli endpoint resta separata e non è stata eseguita.
