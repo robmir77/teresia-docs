@@ -328,3 +328,12 @@
 - Test manuali non eseguiti per scelta di progetto e restano nella campagna finale. Percentuali invariate: progetto 35%, design system 55%.
 
 - Mobile CI run 52248640601 sul commit 1b4e7bd conclusa con esito success. Backend: aggiunto OfferSourceAdapterTest per verificare la copia difensiva delle liste nel contratto; CI run 52248759994 sul commit c37a71a queued al controllo. Nessun test backend dichiarato superato prima della conclusione della run.
+
+
+## 2026-12-28 — Orchestrazione offerte multi-fonte
+
+- Backend commit `c8fd51883ea88d3a4ac18de7d49de8b9807041a8`: aggiunto `OfferSearchOrchestrator`. Il coordinatore verifica prima il flag globale e poi che ogni adapter sia configurato e autorizzato all'uso downstream; solo dopo può invocare la fonte.
+- La risposta normalizzata distingue `UNAVAILABLE`, `AVAILABLE` e `PARTIAL`, aggrega offerte e timestamp senza persistenza, mantiene l'elenco delle fonti riuscite e scarta risposte con identità fonte incoerente. Un errore di una fonte non annulla i risultati delle altre.
+- Backend commit test `627232b10c756b1879ee9a59473813f90926b1e0`: test su gate chiuso, assenza autorizzazione, fonte fallita e mismatch di provenienza.
+- L'orchestratore non è collegato a CDI né all'endpoint REST; la configurazione live resta disabilitata e la API pubblica continua a rispondere 503 in assenza di fonti autorizzate.
+- CI del commit `627232b` da acquisire. Nessun deploy effettuato.
