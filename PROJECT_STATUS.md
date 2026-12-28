@@ -171,3 +171,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Mobile commit `057ba6aef56270bccbfac6220b8e9f20ed947b10`: cambio filtro resetta selezione e dettaglio, invalidando richieste asincrone precedenti.
 - Nessun elenco insegne statico o fittizio introdotto; se è presente una sola insegna, i chip non occupano spazio.
 - Test UI rinviati alla campagna finale Fase 1; percentuali restano invariate.
+
+### Aggiornamento finale tranche — 2026-12-28
+
+- Mobile commit `6030cb1457d3ca27b0a81529b92726554d347574`: ricerca limitata a 160 caratteri come da OpenAPI, autocorrezione disabilitata e hint screen reader; selettori raggio con label e stato accessibile.
+- Ricerca fonti: QBerg/QPoint FLYER aggiunto alla lista dei lead commerciali; non qualificato e non abilitato. Geoapify valutato ulteriormente su costi, quote e opzione EU, senza account o chiavi.
+- Stato G1: **aperto**. Nessuna fonte live autorizzata; endpoint offerte continua a restituire 503 in modo fail-closed.
+- Test manuali tutti rinviati a fine Fase 1; CI automatica resta attiva.
+- Percentuali prudentemente invariate: progetto **35%**, design system **55%**.
