@@ -497,3 +497,14 @@
 - Query ST_Distance eseguita con successo sui candidati; verifica sample ha evidenziato anche una farmacia con classificazione settore alimentare, correttamente marcata SPECIAL_CATEGORY e MIXED_SECTOR per revisione.
 - Conteggio catalogo pubblico `stores=0` confermato dopo l'import: nessuna attività non verificata è visibile su nearby.
 - TER-04 passa al 55%, avanzamento complessivo 37%. CAT-005, CAT-006 e CAT-008 Superati; CAT-003, CAT-004 e CAT-007 ancora aperti.
+
+
+## 2026-12-28 — Quattro Carrefour Express verificati e attivati nel catalogo
+
+- Riconciliazione con pagine ufficiali Carrefour: Via Cosseria 1, Via Fontana 22, Via Giovanni da Milano 7 e Viale Gran Sasso 3.
+- Coordinate aggiornate usando i target lat/lon dei link Google Maps “Calcola il percorso” sulle pagine ufficiali; scarti rispetto alle coordinate DS49 35 m, 19 m, 40 m e 29 m. Coordinate accuracy non dichiarata, quindi NULL.
+- Inseriti quattro record in `stores`, retailer Carrefour, fonte catalogo DS49 APPROVED/enabled, stato ACTIVE, `location_verified_at=NOW()`, website ufficiale. Nessuna immagine/logo.
+- I relativi candidati DS49 sono stati marcati ACCEPTED con review_notes e data revisione. Restano 8.000 PENDING_REVIEW.
+- Verifica SQL PostGIS equivalente alla nearby per 5 km da Piazza Duomo: quattro risultati ordinati a 1,25 / 1,41 / 2,77 / 3,09 km. Totale DB: 4 stores ACTIVE.
+- Smoke test HTTP esterno e prova su device non eseguiti dagli strumenti disponibili; CAT-010 resta Da eseguire.
+- TER-04 passa al 60%; progetto complessivo 38%.
