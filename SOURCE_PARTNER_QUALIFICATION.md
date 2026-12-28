@@ -95,3 +95,40 @@ Stato G1 QBerg: **Da contattare / non qualificato**. Nessuna fonte abilitata e n
 - Campi: insegna, codice ATECO, settore merceologico, indirizzo, CAP, superficie e coordinate WGS84.
 - Decisione: approvata la licenza per riutilizzo anagrafico con attribuzione; importazione e attivazione dei singoli store subordinate a filtro alimentare, classificazione, verifica indirizzo/coordinate e controllo di attività. Nessun contenuto promozionale o immagine retailer è incluso nell'autorizzazione.
 - Neon source id: c093238b-ba00-4345-a806-cc13d6121357; status APPROVED, enabled true. CSV non ancora acquisito; nessun record store caricato.
+
+
+## Candidato API prezzi — AZ Labs Grocery API (28 dicembre 2026)
+
+**Stato: candidato tecnico-commerciale da qualificare; NON approvato G1 e NON abilitato in Teresia.**
+
+Fonti ufficiali consultate:
+- Prodotto Italia e copertura: https://azlabs.ai/products/grocery-api/it
+- Documentazione API: https://azlabs.ai/groceries/docs?country=IT
+- OpenAPI: https://azlabs.ai/api/v1/grocery/openapi.json
+- Termini: https://azlabs.ai/terms
+
+Elementi verificati nella documentazione pubblica:
+- Piano Free: 250 richieste/mese, fino a 50/giorno, senza carta; copertura limitata a tre store flagship fissi per paese, non selezionabili.
+- Italia: sette insegne dichiarate (Esselunga, Lidl, Aldi, Iperal, Conad, Carrefour, Coop); la copertura effettiva dipende dal piano e dal singolo retailer. Starter indicato a €22/mese e Pro a €75/mese; nessun costo verrà attivato senza approvazione esplicita.
+- Endpoint shopper-initiated `GET /api/v1/grocery/search` e `GET /api/v1/grocery/compare`; ricerca per query e paese, filtro retailer, postcode opzionale.
+- Campi documentati: prezzo, prezzo loyalty separato, promozioni, dimensione confezione, unit price, URL prodotto, sourceKind, sourceAttribution, observedAt, fetchedAt, cacheStatus, priceLocation, locationStatus e priceChannel.
+- La documentazione distingue prezzi online, pubblicità promozionale e prezzo a scaffale; non tutti i retailer espongono disponibilità o prezzo per singola filiale.
+- Per app commerciali shopper-initiated il provider dichiara che i piani Free/Starter/Pro non richiedono una licenza commerciale separata. Tuttavia dichiara esplicitamente di non avere accordi con i retailer e di non poter concedere diritti sui contenuti di terzi: Teresia resta responsabile della verifica dei termini di ogni retailer e delle regole locali.
+- È vietato usare l'API per bulk harvesting, archivi storici propri, sincronizzazione massiva o conservazione oltre la finestra consentita; la risposta indica `Cache-Control: no-store`. Vanno mantenuti timestamp, attribuzione, localizzazione del prezzo e link retailer.
+- Nessuno SLA pubblicato per Free/Starter/Pro. I prezzi possono provenire da cataloghi online, promozioni o osservazioni passate; i valori `locationStatus` non esatti non devono essere presentati come prezzo verificato di una filiale.
+
+Valutazione per Teresia:
+1. Potenziale vantaggio: prova tecnica senza carta e senza costo ricorrente, purché il volume resti entro la quota gratuita.
+2. Blocco giuridico: la licenza AZ Labs non sostituisce le condizioni d'uso dei singoli retailer. Prima di mostrare prezzi provenienti da ciascuna insegna occorre verificare le condizioni applicabili e l'eventuale possibilità di visualizzare link, immagini e contenuti.
+3. Blocco funzionale: non è ancora dimostrato che i prezzi siano associabili ai quattro Carrefour Express già presenti nel catalogo Teresia o a singole filiali di Milano. Un prezzo di un superstore online o di un CAP non va associato a una filiale fisica.
+4. Blocco copertura: occorre interrogare senza costi l'endpoint `/stores?country=it` dopo la creazione della chiave e verificare quali tre store sono inclusi nel Free, le aree postali e le capacità per ciascuna insegna.
+5. Blocco freschezza: conservare e mostrare `sourceKind`, `priceChannel`, `observedAt`, `fetchedAt`, `cacheStatus`, `priceLocation`, `locationStatus` e `sourceAttribution`; escludere osservazioni storiche dalla vista delle offerte correnti oppure etichettarle in modo inequivocabile.
+
+Prossime verifiche G1:
+- ottenere una chiave Free (nessuna carta, nessun upgrade) e verificare l'elenco store/quote;
+- testare una ricerca shopper-initiated per latte e registrare la risposta reale senza salvarne i prezzi;
+- verificare per ogni retailer restituito i termini upstream e l'uso consentito dei contenuti;
+- verificare se i risultati hanno localizzazione di filiale esatta o solo online/CAP/nazionale;
+- decidere se la prima integrazione può essere limitata a prezzi online o promozioni chiaramente etichettate, separati dal confronto fisico per negozio.
+
+**Decisione corrente:** nessuna chiave API richiesta o inserita; nessuna chiamata a pagamento; nessun adapter attivato; G1 resta aperto. AZ Labs è il candidato prioritario per una prova gratuita controllata, subordinata alle verifiche upstream e di granularità geografica.
