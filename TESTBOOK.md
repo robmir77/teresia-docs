@@ -190,3 +190,10 @@ Modifiche da coprire nella campagna:
 |---|---|---|---|---|---|
 | API-019 | Prezzi unitari | Normalizzazione denominatori espliciti | Eseguire i test UnitPriceNormalizerTest su g/kg, ml/l e pezzi | Prezzi normalizzati solo all'interno della stessa dimensione fisica | Da verificare in CI |
 | API-020 | Prezzi unitari | Rifiuto unità ambigue | Eseguire test con unità mancanti, negative, zero o non riconosciute | Nessun valore comparabile viene prodotto | Da verificare in CI |
+
+
+| ID | Area | Caso | Prerequisiti / passi | Risultato atteso | Stato |
+|---|---|---|---|---|---|
+| API-021 | Comparatore | Prezzo confezione + prezzo unitario | Fornire prezzo confezione e quantità netta esplicita (es. 500 g, 750 ml) | Conserva il prezzo confezione e calcola €/kg o €/l | Da verificare in CI |
+| API-022 | Comparatore | Confronto unità compatibili | Confrontare g/kg, ml/l, conteggi, m/cm e m² | Normalizza nella stessa unità di riferimento; non confronta dimensioni o valute diverse | Da verificare in CI |
+| API-023 | Comparatore | Quantità sconosciuta | Omettere quantità o fornire unità ambigua | Prezzo confezione disponibile, prezzo unitario non disponibile; nessuna stima | Da verificare in CI |
