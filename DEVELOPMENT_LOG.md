@@ -298,3 +298,9 @@
 - Aggiornata valutazione Geoapify: 3.000 crediti/giorno nel Free, fino a 5 req/s; API 10 a $59/mese per 10.000 crediti/giorno; geocoding 1 credito/richiesta; verificare DPA e endpoint EU-focused `api-eu.geoapify.com`.
 - Nessun account o API key creato, nessun contatto commerciale inviato, nessun dato retail acquisito. G1 resta aperto.
 - Fonti ufficiali: https://www.qberg.com/soluzioni/monitoraggio-volantini/ ; https://www.geoapify.com/pricing/ ; https://apidocs.geoapify.com/docs/geocoding/ ; https://www.geoapify.com/maps-geocoding-routing-apis-gdpr-compliant-application/.
+
+## 2026-12-28 — Rifiniture accessibilità ricerca
+
+- Mobile commit `6030cb1457d3ca27b0a81529b92726554d347574`: input ricerca limitato a 160 caratteri, autocorrezione disabilitata e hint per screen reader; controlli raggio con label accessibili e stato selezionato.
+- Aggiornati Master Plan, Project Status e Testbook; test manuali differiti a fine Fase 1.
+- Percentuali invariate (35% complessivo, 55% design system); G1 resta aperto.
