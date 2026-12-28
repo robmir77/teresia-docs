@@ -426,3 +426,7 @@
 
 - Backend commit 63bff75: aggiunto OfferSourceStatusView per convertire SourceStatus interni nei valori REST/OpenAPI previsti. Test per success, not_authorized e unavailable. CI da acquisire.
 - Render auto-deploy dep-dcp1qha9lscs73dicmbg avviato automaticamente da new_commit sul commit 63bff75, stato build_in_progress al momento del controllo; nessun deploy Production.
+
+- Backend CI run 52256615417 sul commit 63bff75 completata con esito success; test OfferSourceStatusViewTest superati.
+- Render Validation deploy dep-dcp1qha9lscs73dicmbg terminato LIVE alle 08:28:04Z tramite auto-deploy su main. Nessun nuovo warning Vert.x BlockedThreadChecker nella finestra immediatamente successiva al bootstrap.
+- Il DTO OfferSourceStatusView è distribuito ma non collegato alla route pubblica; l'endpoint offerte resta fail-closed 503 e nessuna fonte reale è attiva.
