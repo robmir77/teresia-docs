@@ -630,3 +630,14 @@
 - Aggiunto un ulteriore test DB negativo nel commit `2ea4043cc911e444155fb0c2d28c3a562c5c16d2` per verificare che PostgreSQL rifiuti APPROVED senza conferma upstream ed evidenza. CI run `52279376685` in corso.
 - TER-05 aggiornato al 12%; progetto complessivo indicativo 38%.
 - Render Validation: build/deploy del commit `01845e5` in corso; `d850e4c` terminato `update_failed`; commit `2ea4043` in coda. Nessuna conferma di applicazione V5/V6 su Neon.
+
+
+## 2026-12-28 — Esselunga Digital Grid indicato dal retailer
+
+- Il project owner riferisce che Esselunga ha dato il consenso e ha indicato due endpoint Digital Grid JSON: catalogo promozionale con categoria/codPromo e endpoint totals/facets.
+- Creato `ESSELUNGA_SOURCE_INTEGRATION.md` con endpoint, campi osservati, regole di parsing, limiti geografici e questioni di scope da chiudere.
+- Il campione contiene `id`, `code`, `title`, `prezzo`, array `promozioni_*`, date promo e `imgUrl`. `code` non è assunto come GTIN; gli array promozionali devono essere allineati e validati per indice.
+- Il payload non contiene un ID filiale. Nessun prezzo può essere mappato su un negozio fisico fino a conferma della semantica `abbrev:ADR` e della granularità geografica.
+- La richiesta web diretta agli URL non è riuscita nel browser di sviluppo; non è stata eseguita alcuna query prodotto aggiuntiva. Nessun adapter, nessuna query automatica e nessuna persistenza di prezzi sono stati attivati.
+- Verificato Render Validation deploy `dep-dcp3tpg3o20c739revp0` LIVE sul backend `2ea4043`; Neon SQL conferma `source_data_rights` e `catalog_sources.source_key`.
+- Il gate globale `teresia.sources.live.enabled=false` resta OFF. DAT-010 e DAT-013 possono essere marcati Superato per schema e migrazione; test di autorizzazione Esselunga e integrazione restano aperti.
