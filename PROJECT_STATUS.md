@@ -501,3 +501,10 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Neon Validation fonte `esselunga`: ID `2ae77614-4b8d-4571-9a24-f3adaef63870`, `enabled=false`, `rights_status=PENDING`, grant PRICE APPROVED = 0.
 - CI precedenti fallite solo all'avvio Quarkus perché config endpoint era stringa vuota; corretto usando sentinel non vuoto `disabled`. Run finale per commit `7961e94` in attesa.
 - Nessuna chiamata live; global gate `teresia.sources.live.enabled=false`; nessuna offerta persistita o associata a negozi.
+
+
+### CI Esselunga — esito
+
+- Backend CI run `52280997164` sul commit `7961e94ffdbf5090fa262ce44abfa0c46c83c88a`: 53 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS.
+- I test dedicati Esselunga (4) e rights scope orchestrator (7) passano.
+- Deploy Render Validation `dep-dcp42nmt77fs73a6oti0` è in build; attesa stato LIVE e smoke health.
