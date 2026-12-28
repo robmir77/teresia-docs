@@ -464,3 +464,14 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 | DAT-037 | Autorizzazione downstream ALDI | Comunicazione scritta archiviata e scope completo | Verificare FETCH, DISPLAY, uso commerciale, cache/retention, immagini, territorio, attribuzione e durata | Grant DB PRICE approvato solo per scope documentato | Bloccato | Conferma riferita dal project owner; documento originale e scope da archiviare |
 | DAT-038 | Copertura/paginazione ALDI | Contratto endpoint documentato o fixture multi-page autorizzata | Verificare limiti, offset/cursor, conteggio totale e copertura query | Risultati completi o partial esplicito; nessuna copertura inventata | Bloccato | Endpoint suggestion; parser sempre complete=false |
 | DAT-039 | Gate runtime ALDI | Fonte PENDING, endpoint/service point disabilitati e global gate OFF | Verificare nessuna invocazione senza grant DB valido | Nessuna chiamata commerciale prima del grant e del gate | Da eseguire | AldiOfferSourceAdapter; deploy LIVE ma global gate OFF; nessuna chiamata ALDI eseguita; prova negativa specifica da completare |
+
+| DAT-040 | Identità service point H371 | Locator ufficiale ALDI | Aprire la pagina ufficiale store H371 e confrontare indirizzo/codice | H371 identifica ALDI Via Cenisio 11, 20154 Milano | Superato | Locator ufficiale: https://www.aldi.it/punti-vendita-e-orari-di-apertura/l/Milano/Via-Cenisio-11/H371 |
+
+
+### Evidenza ufficiale service point H371 — 28/12/2026
+
+- La ricerca sul locator ufficiale ALDI ha identificato il percorso store `/Milano/Via-Cenisio-11/H371`: ALDI Via Cenisio 11, 20154 Milano. Fonte ufficiale: https://www.aldi.it/punti-vendita-e-orari-di-apertura/l/Milano/Via-Cenisio-11/H371
+- Il codice `H371` coincide quindi con l'identificativo del punto vendita ALDI di Via Cenisio 11, Milano. La corrispondenza tra il codice e la filiale è verificata dal locator ufficiale; non è ancora una prova sufficiente che il payload del product-search-suggestion sia prezzo specifico per quella filiale o che ogni prodotto sia fisicamente disponibile.
+- Il retailer ALDI è già presente in Neon come `brand_key=aldi`, ID `006b55fe-6233-4675-aeb5-e1562042b43b`, ACTIVE; `logo_rights_status=NOT_AVAILABLE`. Non usare logo ALDI finché non autorizzato.
+- Non esiste ancora un record in `stores` per Via Cenisio 11. Le coordinate reperite da directory terze non sono state considerate coordinate verificate e non sono state inserite. Nessuna riga negozio creata, nessuna offerta associata.
+- Prossimo gate geografico: acquisire coordinate affidabili e verificare la semantica del campo `servicePoint` con ALDI; poi creare il record negozio con provenienza e accuratezza documentate. La fonte prezzi rimane PENDING/disabilitata e il gate globale OFF.
