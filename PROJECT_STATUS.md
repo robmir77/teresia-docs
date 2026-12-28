@@ -227,3 +227,14 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Unità di riferimento previste: kg, litro, pezzo, metro e metro quadrato; confronti solo tra stessa dimensione e valuta.
 - Il calcolo usa prezzo confezione e quantità netta esplicita. Se quantità o unità mancano/non sono interpretabili, il prezzo unitario resta non disponibile.
 - Backend aggiornato con `UnitPriceNormalizer.fromPackage`; CI della tranche da verificare. La funzione è ancora una fondazione di dominio, non collegata all'endpoint offerte.
+
+
+### Aggiornamento — 28 dicembre 2026, prezzi unitari su adapter e mobile
+
+- Esteso il modello backend OfferSourceAdapter.Offer con quantità netta e unità della confezione, mantenute distinte dal prezzo confezione e dal prezzo unitario quotato.
+- Aggiunto normalizedUnitPrice(): calcolo da prezzo confezione e quantità netta; se questa manca, usa solo un denominatore esplicito fornito dalla fonte. Unità non interpretabili o dati incompleti non producono un valore confrontabile.
+- Aggiornato OpenAPI per distinguere chiaramente quantità confezione, prezzo confezione e prezzo normalizzato per unità di riferimento.
+- Mobile: visualizzazione di prezzo confezione, quantità e prezzo unitario; nuovo ordinamento unitario che confronta esclusivamente valori con stessa unità di riferimento e valuta.
+- CI backend: una precedente esecuzione ha evidenziato errori di compilazione nei test di normalizzazione; corretti i riferimenti e gli argomenti dei test. La run sul commit più recente è stata avviata ma non ancora verificata.
+- CI mobile sul commit di visualizzazione/ordinamento avviata, esito da acquisire.
+- Nessuna modifica al gate G1: endpoint offerte ancora 503 senza fonti autorizzate; nessun deploy o provider live. Test manuali rinviati alla campagna finale; avanzamento complessivo invariato al 35%.
