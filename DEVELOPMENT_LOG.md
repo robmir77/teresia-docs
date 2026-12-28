@@ -540,4 +540,6 @@
 - Added startup probe `AzLabsStoreCatalogProbe` in backend. It uses the configured secret only in the Authorization header and calls the provider's documented zero-credit Italy retailer directory endpoint.
 - Logs are restricted to sanitized retailer IDs/names and plan inclusion flags; no credentials or raw response body are logged.
 - The probe does not call `/search`, does not consume product credits, does not persist data and does not enable the source gate.
-- Commits `1cb32d5` and `68ce7b1`; Render build/deploy still being verified. SRC-006 added to Testbook.
+- Commits `1cb32d5` and `68ce7b1`; Render deploy `dep-dcp3camt77fs73a6ce1g` LIVE at 10:16:04Z. Startup logs confirmed `plan=free`, `retailerCount=7`.
+- Free plan includes Esselunga, Lidl and Aldi; excludes Iperal, Conad, Carrefour and Coop. No product search or credits consumed. SRC-006 marked Superato.
+- G1 remains open: retailer upstream rights and location granularity still require qualification; no offers are exposed and global source gate remains disabled.
