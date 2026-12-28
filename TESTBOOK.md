@@ -151,3 +151,14 @@ Modifiche da coprire nella campagna:
 - Registro CI aggiornato: backend run **52247178309** / commit `d03b7b9` — **Superato**. Mobile run **52248014089** / commit `cd03f40` — **In corso**, non conteggiata come superata. La verifica manuale del badge resta Da eseguire nella campagna finale.
 
 - Chiusura CI: mobile run **52248014089** / commit `cd03f40` — **Superato** (workflow verify completato success). Il caso manuale relativo alla distinzione LIVE/NON DISPONIBILE resta **Da eseguire**.
+
+
+### Nuovi casi — diagnostica ricerca e contratto adapter
+
+| ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
+|---|---|---|---|---|---|---|
+| MOB-008 | Errori ricerca offerte | Mobile aggiornato; backend che restituisce 503/API error o non raggiungibile | Cercare un prodotto senza fonti autorizzate; ripetere con backend irraggiungibile; verificare codice e request ID | L'assenza fonti è presentata come gate G1; errori rete/API sono distinguibili; request ID mostrato solo se presente; mai mostrato LIVE senza risposta valida | Da eseguire | Mobile 1b4e7bd; test manuale finale |
+| API-014 | Contratto provider-neutral offerte | Backend con OfferSourceAdapter | Verificare che il contratto rappresenti query/origine/raggio/filtri e che il payload conservi prezzo, prezzo unitario, validità, loyalty, condizioni e provenienza | Contratto indipendente dal provider; nessun adapter attivo senza autorizzazione downstream G1; endpoint pubblico resta fail-closed | Da eseguire | Backend be5a2c2; CI run 52248626893 queued al controllo |
+
+- La CI automatica del backend era queued al momento dell'aggiornamento; la CI mobile non era ancora reperibile per il commit indicato. Nessun caso viene marcato Superato senza esito.
+- MOB-008 e API-014 sono inclusi nella campagna finale/controllo CI; non avviare test manuali intermedi.
