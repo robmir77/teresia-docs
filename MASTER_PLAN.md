@@ -412,3 +412,11 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Implementata una policy fail-closed con test unitari. L'esito CI è ancora in corso e non incrementa la percentuale TER-05.
 - Prossimo: verificare CI e Flyway V5 in Validation; implementare repository DB e collegare il controllo dei diritti all'orchestrator prima di qualsiasi invocazione adapter; aggiungere test d'integrazione che dimostrino il blocco preventivo.
 - G1 e teresia.sources.live.enabled=false restano invariati. Nessuna fonte prezzi è abilitata.
+
+
+### TER-05 — Enforcement runtime autorizzazioni (28/12/2026)
+
+- Aggiunto controllo DB-backed prima dell'invocazione di ogni adapter; scope per fonte e retailer, categoria PRICE, operazioni FETCH/DISPLAY, territorio e finalità.
+- Le ricerche non filtrate richiedono un grant source-wide; le ricerche filtrate richiedono copertura completa per ogni retailer selezionato.
+- Aggiunta source_key univoca per collegare gli adapter al registro. Nessuna fonte esistente è mappata o autorizzata automaticamente.
+- CI backend run 52279151656 in corso. Il completamento e la verifica Flyway V5/V6 su Neon sono gate ancora aperti. Il gate globale offerte rimane OFF.
