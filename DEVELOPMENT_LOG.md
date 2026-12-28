@@ -745,3 +745,8 @@
 - Test `aldiSourceRequiresAldiScopedGrantBeforeAnyEndpointInvocation` prova che l'orchestratore passa il retailer scope `aldi` al rights checker e non invoca il connector quando il grant non è APPROVED.
 - Render deploy `dep-dcp4cbbbc2fs73951qg0` per lo stesso commit è LIVE alle 11:22:46Z. Startup log conferma Flyway validate 6 migrations e schema version 6 up to date.
 - DAT-039 Superato come test automatico negativo; nessuna richiesta HTTP ALDI è stata eseguita.
+
+
+### Chiarimento copertura test diritti ALDI
+
+Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stub che nega la richiesta. Dimostra la propagazione dello scope `aldi` e che il connector non viene invocato in caso di denial; non è un test d'integrazione del `SourceRightsAuthorizer` contro Neon/PostgreSQL. Il test d'integrazione reale resta DAT-041 Da eseguire. In ogni caso il registro Neon attuale mostra la fonte PENDING e zero grant PRICE APPROVED.
