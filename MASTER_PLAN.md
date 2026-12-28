@@ -224,3 +224,14 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Il prezzo di riferimento si calcola dal prezzo effettivo della confezione diviso la quantità netta normalizzata. Non si deduce la quantità dal nome commerciale o da una confezione non specificata.
 - I confronti sono ammessi solo tra stessa dimensione fisica e stessa valuta. Dati mancanti, unità incompatibili o quantità ambigue producono prezzo unitario non disponibile, mai un valore stimato.
 - Esempio: 500 g a 2,00 € → 4,00 €/kg; 750 g a 2,70 € → 3,60 €/kg. Entrambi i prezzi (2,00 €/2,70 € e 4,00 €/kg/3,60 €/kg) restano visibili.
+
+
+### Tranche integrazione prezzo confezione/unitario — 28 dicembre 2026
+
+- Backend: il modello transitorio OfferSourceAdapter.Offer conserva la quantità netta della confezione (packageQuantity, packageUnit) separata dal prezzo confezione; espone una normalizzazione del prezzo unitario che usa prima il prezzo confezione/quantità netta oppure, in alternativa, un denominatore esplicito fornito dalla fonte.
+- Backend: aggiunti controlli di coerenza sulla quantità e test per confezione da 500 g a 2,00 € (4,00 €/kg) e prezzo fonte 0,149 €/100 ml (1,49 €/l). Il test della normalizzazione liquidi aveva un riferimento variabile errato ed è stato corretto; le CI dei commit correttivi sono in corso/da acquisire.
+- OpenAPI: chiariti i significati di packageQuantity/packageUnit e unitAmount/unit; il secondo valore è il prezzo normalizzato per unità di riferimento, non il prezzo della confezione.
+- Mobile: la scheda selezionata e le righe risultati mostrano prezzo confezione, quantità e prezzo unitario quando presenti; aggiunto ordinamento unitario limitato allo stesso denominatore normalizzato e alla stessa valuta. Gli elementi senza unità compatibile non vengono mescolati nel ranking unitario.
+- Il prezzo confezione resta sempre visibile. Se quantità o denominatore mancano, l'app mostra che il prezzo unitario non è disponibile e non lo stima.
+- La REST API non è ancora collegata all'orchestratore e resta fail-closed HTTP 503; G1 è ancora aperto. Nessun provider attivato, nessun deploy.
+- CI backend/mobile della tranche da verificare prima di aggiornare gli esiti automatici. Test manuali e device restano differiti alla campagna finale. Percentuali complessive invariate fino a CI verificata.
