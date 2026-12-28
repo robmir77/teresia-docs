@@ -259,3 +259,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Se la normalizzazione non è possibile, unitAmount e unit restano null. La proiezione non persiste dati e non è ancora collegata a /api/v1/offers/map.
 - Aggiunti test per 500 g a 2,00 €, 0,149 €/100 ml e quantità/denominatore mancanti. CI backend run da acquisire.
 - G1 resta aperto; nessuna fonte autorizzata o attivata. Il comportamento fail-closed 503 resta invariato.
+
+
+- Verifica proiezione REST: Backend CI run 52255002761 sul commit fa48925 completata con esito success. Test OfferPriceViewTest superati per quantità netta, denominatore quotato e quantità/denominatore mancanti. Il DTO resta non collegato all'endpoint pubblico, che continua a essere fail-closed fino a G1.
