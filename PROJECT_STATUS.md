@@ -343,3 +343,13 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - 8.004 record con settore alimentare/ittico, ma solo 14 classificati ATECO come supermercati e 164 come minimercati; molti record non hanno ATECO o hanno classificazioni miste/anomale.
 - Backend V2 aggiunge una tabella di staging non pubblica per candidati, con conservazione del record originale e flag di qualità. CI 52264968732 superata; deploy Render Validation in corso di verifica.
 - Nessun record attivato in `stores`; G1 offerte live resta chiuso/fail-closed. CAT-003 e CAT-004 rimangono aperti.
+
+
+### Esito import DS49 in staging — 28/12/2026
+
+- Migration backend V2 `store_import_candidates` deployata su Render Validation; deploy `dep-dcp2jp15efls73fhm6v0` LIVE sul commit `8b004ffd5b6ae95e8f0635ae2d381369da0b4264`.
+- Backend CI run `52264968732` conclusa success.
+- Neon: 8.004 candidati DS49 in staging, tutti `PENDING_REVIEW`; 7.884 con geografia PostGIS e 120 senza coordinate. Tipi: 14 `SUPERMARKET_ATECO`, 161 `MINIMARKET_ATECO`, 7.829 `FOOD_SECTOR`.
+- Controllo PostGIS: query di distanza da Piazza Duomo eseguita sui candidati con coordinate. Alcuni record dimostrano perché la revisione è necessaria (es. farmacia classificata con settore alimentare e flag `SPECIAL_CATEGORY`).
+- Tabella separata e non esposta via API; `stores=0` invariato. Nessuna attività è comparsa nella mappa pubblica.
+- TER-04 aggiornato al 55%; avanzamento complessivo 37%. TER-01 resta 25%; G1 offerte live resta separato e non superato.
