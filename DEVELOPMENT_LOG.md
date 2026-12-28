@@ -398,3 +398,7 @@
 - La proiezione usa Offer.normalizedUnitPrice() e restituisce unitAmount/unit in forma di riferimento (€/kg, €/l, €/pz, €/m o €/m²). Denominatori mancanti/non supportati producono campi null, senza stime.
 - Aggiunti test per calcolo da quantità netta, conversione di un denominatore esplicito e assenza di prezzo unitario quando i dati mancano.
 - Il DTO non è ancora collegato all'endpoint /api/v1/offers/map; G1 resta aperto e l'endpoint continua a rispondere fail-closed 503. CI backend da acquisire.
+
+
+- Backend commit fa48925: aggiunta OfferPriceView per proiettare prezzo confezione/currency e prezzo unitario normalizzato senza esporre il denominatore sorgente come prezzo di riferimento. Test OfferPriceViewTest superati nella Backend CI run 52255002761.
+- Il DTO non è ancora collegato all'endpoint /api/v1/offers/map; nessuna fonte autorizzata, G1 aperto e risposta 503 fail-closed invariata.
