@@ -441,3 +441,13 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Deploy Render Validation della migration V4 ancora da completare/verificare. DAT-009 resta Da eseguire fino a log Flyway versione 4 e avvio servizio LIVE.
 - Il catalogo prodotti è vuoto: nessun prodotto inventato o importato. Nessuna tabella prezzi/offerte; ADR-008 invariata.
 - `teresia.sources.live.enabled=false`; nessun adapter prezzi attivo; G1 resta bloccante.
+
+
+## Autorizzazioni retailer — prima ricognizione (28/12/2026)
+
+- Creato e aggiornato `RETAILER_AUTHORIZATION_PLAN.md` con canali ufficiali individuati per Esselunga, Lidl Italia e ALDI Italia.
+- Esselunga: pagina ufficiale indirizza le partnership a un modulo dedicato; il contatto ufficio stampa non va usato per richieste non stampa.
+- Lidl: Direzione Generale e centralino ufficiali identificati; PEC societaria verificata. Ufficio comunicazione distinto dal referente commerciale.
+- ALDI: sede societaria e PEC verificate; ufficio stampa identificato solo come possibile canale di instradamento, non come titolare delle autorizzazioni.
+- Tutte e tre restano in stato DISCOVERY: nessuna email/PEC/modulo inviato, nessun contatto dichiarato come avvenuto e nessuna autorizzazione ottenuta.
+- Gate fonti resta deny-by-default; `teresia.sources.live.enabled=false`. Nessuna raccolta commerciale attivata.
