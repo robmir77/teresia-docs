@@ -362,3 +362,15 @@
 - La comparabilità richiede stessa unità di riferimento e stessa valuta. Quantità mancanti, zero/negative o unità sconosciute non generano valori stimati.
 - Test automatici aggiunti per esempi confezione, equivalenze metriche, unità alternative, valuta e dimensioni incompatibili. Corretto anche un errore sintattico nei nomi delle variabili dei test.
 - La logica non è ancora collegata alla REST API o alla UI; nessun provider live attivato e G1 resta aperto. CI da verificare; nessun deploy.
+
+
+## 2026-12-28 — Integrazione prezzo confezione e prezzo unitario
+
+- Esteso il modello di offerta transitorio backend con quantità netta e unità della confezione, senza sostituire il prezzo confezione.
+- Aggiunta la risoluzione del prezzo unitario: preferisce il calcolo dal prezzo confezione e quantità netta; accetta in alternativa solo un denominatore esplicito restituito dalla fonte (ad esempio 0,149 per 100 ml). Unità ambigue o dati incompleti restano non confrontabili.
+- Aggiornati i test per quantità esplicita, denominatore quotato e quantità incoerenti. La CI ha evidenziato errori di compilazione in alcuni test; sono stati corretti e la nuova run deve ancora essere acquisita.
+- Aggiornato il contratto OpenAPI per distinguere prezzo confezione, quantità netta e prezzo normalizzato per kg/l/pezzo/metro/m².
+- Mobile: aggiunti prezzo unitario e quantità alla scheda e alle card, più ordinamento per prezzo unitario limitato a unità di riferimento e valuta identiche.
+- La UI continua a distinguere il prezzo confezione dal prezzo unitario e non calcola valori quando la quantità non è esplicita.
+- L'endpoint REST non è ancora collegato all'orchestratore: resta 503 fail-closed in assenza di fonti autorizzate. G1 aperto, nessun provider live e nessun deploy.
+- CI backend e mobile da verificare; test manuali su dispositivo differiti alla campagna finale.
