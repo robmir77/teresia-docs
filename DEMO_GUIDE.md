@@ -55,3 +55,8 @@ The Mobile CI workflow now embeds the Validation backend URL and uploads the rel
 - Offers map: `GET /api/v1/offers/map?query=latte&lat=45.4642&lon=9.1900&radiusKm=5&sort=price&limit=50` (expected unavailable until G1)
 
 Do not enable a retailer source or create an APPROVED grant based only on a verbal confirmation. Archive and review the exact authorization scope first.
+
+
+## Gestione errori catalogo
+
+Se il backend non risponde o restituisce un errore HTTP, la schermata mostra ora il codice applicativo e il request ID quando disponibili, distinguendo l'errore di rete da un catalogo realmente vuoto. La correzione è nel commit mobile 4a1a31af67e15993a084183973e18efe50854430; CI in attesa.
