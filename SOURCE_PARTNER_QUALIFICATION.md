@@ -84,3 +84,14 @@ Richiesta da sottoporre a QBerg:
 7. limiti di retention e divieto/permesso di persistenza dei payload commerciali.
 
 Stato G1 QBerg: **Da contattare / non qualificato**. Nessuna fonte abilitata e nessun dato acquisito.
+
+## Fonte catalogo pubblico — Comune di Milano DS49 (28 dicembre 2026)
+
+- Dataset: https://dati.comune.milano.it/dataset/ds49-economia-esercizi-vicinato-sede-fissa
+- Risorsa CSV: https://dati.comune.milano.it/dataset/f6764e63-4a8c-46f0-9dc8-7a671e0a3950/resource/95ef10f2-c825-451d-aa3d-6ff4ed7fd267/download/ds49_commercio_esercizi_vicinato_sede_fissa.csv
+- Licenza della risorsa: CC BY 4.0; attribuzione obbligatoria.
+- Copertura: esercizi di vicinato nel solo Comune di Milano, superficie non superiore a 250 m²; non sostituisce le fonti per medie/grandi strutture.
+- Qualità: archivio amministrativo con aggiornamento eterogeneo; la presenza del record non prova da sola che l'attività sia tuttora aperta né che sia un supermercato.
+- Campi: insegna, codice ATECO, settore merceologico, indirizzo, CAP, superficie e coordinate WGS84.
+- Decisione: approvata la licenza per riutilizzo anagrafico con attribuzione; importazione e attivazione dei singoli store subordinate a filtro alimentare, classificazione, verifica indirizzo/coordinate e controllo di attività. Nessun contenuto promozionale o immagine retailer è incluso nell'autorizzazione.
+- Neon source id: c093238b-ba00-4345-a806-cc13d6121357; status APPROVED, enabled true. CSV non ancora acquisito; nessun record store caricato.
