@@ -89,3 +89,14 @@ The nearby endpoint is read-only and public. No public catalog write endpoint is
 - API and mobile distinguish straight-line distance from road distance.
 - Images without verified rights are never returned.
 - No offer or promotional price is persisted.
+
+
+## 10. Candidate staging (DS49)
+
+The DS49 administrative dataset is ingested first into the non-public `store_import_candidates` staging table, never directly into `stores`.
+
+- Preserve the complete source row in `raw_record` (JSONB), source-scoped reference and snapshot date.
+- Candidate types distinguish `SUPERMARKET_ATECO`, `MINIMARKET_ATECO` and the broader `FOOD_SECTOR`; an ATECO label is a lead, not proof of current operation or chain identity.
+- All imported rows start at `PENDING_REVIEW`; quality flags record missing coordinates/CAP/ATECO/brand, mixed/special sectors and shared addresses/coordinates.
+- Staging has no public API and is not queried by nearby or offer search. Only reviewed and reconciled candidates may be promoted to `stores`, with verified retailer/operator association and location evidence.
+- DS49 attribution must be shown wherever derived catalog records are exposed. Its license does not grant rights to retailer logos, images, offers or prices.
