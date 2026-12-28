@@ -489,3 +489,13 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Test `aldiSourceRequiresAldiScopedGrantBeforeAnyEndpointInvocation` prova che l'orchestratore passa il retailer scope `aldi` al rights checker e non invoca il connector quando il grant non è APPROVED.
 - Render deploy `dep-dcp4cbbbc2fs73951qg0` per lo stesso commit è LIVE alle 11:22:46Z. Startup log conferma Flyway validate 6 migrations e schema version 6 up to date.
 - DAT-039 Superato come test automatico negativo; nessuna richiesta HTTP ALDI è stata eseguita.
+
+
+## Tranche demo utilizzabile e verifica DB-backed — 28/12/2026
+
+- Mobile teresia-mobile commit 8c964f91ec54c9c48cab24b7dc678518e1e65674: all'avvio, se EXPO_PUBLIC_API_BASE_URL è configurato, la schermata carica automaticamente il catalogo dei punti vendita verificati e apre la mappa in modalità negozi. La ricerca prezzi resta esplicita e separata; nessun prezzo demo o sintetico viene mostrato.
+- Backend teresia-backend commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df: aggiunto test @QuarkusTest con PostgreSQL reale del servizio CI. Il test crea una fonte e un retailer isolati, verifica che un grant PRICE PENDING neghi la ricerca e impedisca l'invocazione dell'adapter, poi promuove il grant di test ad APPROVED con evidenza completa e verifica che FETCH/DISPLAY scoped autorizzi la chiamata.
+- Backend CI run 52285187418 è stata acquisita ma risulta ancora queued; non si dichiara superata. Render autodeploy del commit backend è in coda. Mobile CI del commit 8c964f9 non ancora acquisita.
+- Questo test usa PostgreSQL in CI, non modifica il registro Neon Validation e non costituisce prova di autorizzazione commerciale per ALDI. In Neon ALDI resta PENDING, senza grant PRICE APPROVED; teresia.sources.live.enabled=false.
+- Testbook: DAT-041 aggiornato come integrazione PostgreSQL CI; DAT-042 aggiunto per la verifica manuale del caricamento automatico mappa/negozi su dispositivo.
+- Percentuali TER-05 (12%) e complessiva (38%) invariate fino a CI superata e gate di prodotto effettivamente chiusi. Nessun prezzo o negozio non verificato aggiunto.
