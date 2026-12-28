@@ -73,3 +73,10 @@ Fino a quando Esselunga non documenta la semantica di `abbrev:ADR` e la copertur
 - Adapter retailer-scoped: l'autorizzazione per una ricerca senza filtro insegna viene valutata come richiesta Esselunga, senza richiedere un grant source-wide. Il rights registry resta il gate effettivo.
 - `ESSELUNGA_DIGITAL_GRID_ENDPOINT` ha default `disabled`; `teresia.sources.live.enabled=false` resta invariato.
 - Nessuna query live eseguita; nessuna offerta persistita; `storeId=null` per ogni risultato fino a prova di applicabilità alla filiale.
+
+
+## Verifica CI — 28/12/2026
+
+- Backend CI run `52280997164`, commit `7961e94ffdbf5090fa262ce44abfa0c46c83c88a`: **53 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS**.
+- I test del parser (4) e dell'orchestratore (7) sono superati.
+- Render Validation deploy del commit `7961e94`: build in corso al momento dell'aggiornamento; nessuna attivazione live. Il deploy precedente del parser isolato non abilita la fonte.
