@@ -420,3 +420,13 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Le ricerche non filtrate richiedono un grant source-wide; le ricerche filtrate richiedono copertura completa per ogni retailer selezionato.
 - Aggiunta source_key univoca per collegare gli adapter al registro. Nessuna fonte esistente è mappata o autorizzata automaticamente.
 - CI backend run 52279151656 in corso. Il completamento e la verifica Flyway V5/V6 su Neon sono gate ancora aperti. Il gate globale offerte rimane OFF.
+
+
+## Aggiornamento — fonte Esselunga (28/12/2026)
+
+- Il project owner riferisce che Esselunga ha autorizzato l'utilizzo del Digital Grid e ha indicato due endpoint JSON ufficiali; specifica in `ESSELUNGA_SOURCE_INTEGRATION.md`.
+- Questo è il primo candidato retailer con endpoint direttamente indicato. L'autorizzazione documentale e il perimetro downstream (prezzi, immagini, app consumer, rate limit, geografia) devono essere allegati e verificati nel registro prima dell'attivazione.
+- Prossimo sviluppo: parser/adapter Esselunga testato su fixture e mantenuto disabilitato; chiarire parametri di ricerca/paginazione e semantica territoriale prima della prima query automatica.
+- La risposta campione non contiene storeId né prova di applicabilità a una filiale: nessun prezzo viene associato alla mappa fino a evidenza store-specific.
+- Il gate globale `teresia.sources.live.enabled=false` resta invariato; nessun dato prezzo raccolto o persistito.
+- TER-05 resta al 12% e avanzamento complessivo al 38%: la nuova evidenza sblocca la progettazione specifica, non costituisce ancora adapter, grant DB o flusso live verificato.
