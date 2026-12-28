@@ -519,3 +519,6 @@
 - La logica backend, i contratti REST, i dati catalogo, il calcolo distanze e la UX ricerca non sono stati modificati.
 - CI GitHub Actions e test APK/device non ancora confermati al momento della registrazione. MOB-011 aperto. Non dichiarare la build pronta finché la CI non è conclusa e il codice non è stato controllato.
 - Nessun Google Billing o metodo di pagamento attivato. La gratuità riguarda la cartografia pubblica, non i costi complessivi di hosting/database; OpenFreeMap non fornisce SLA e può modificare/discontinuare il servizio.
+
+
+- **CI migrazione MapLibre:** GitHub Actions Mobile CI run **52268883228** sul commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea` terminata **success**. Install dependencies, TypeScript, Expo Doctor, Android JS export e npm audit production superati. Nessun build Gradle nativo eseguito in CI; la prova APK/device resta a carico della prossima verifica manuale (MOB-011).

@@ -347,3 +347,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - MapLibre è codice nativo: Expo Go non è supportato; occorre rigenerare Android con Expo Prebuild ed eseguire una nuova build APK.
 - CI mobile sul commit: da verificare. Test su dispositivo della mappa, marker, geolocalizzazione e fallback: MOB-011, Da eseguire.
 - Percentuali TER-01 25%, TER-04 60% e avanzamento complessivo 38% invariati fino a CI e verifica su device. Nessuna promozione Production.
+
+
+- **CI mobile completata:** GitHub Actions run **52268883228** sul commit `6af9c5fe` conclusa **success** il 28/12/2026. Installazione dipendenze, TypeScript, Expo Doctor, export Android JavaScript e audit dipendenze production superati. Non è stato eseguito un build Gradle nativo in CI; la compilazione APK e il test su device restano il prossimo gate. Percentuali invariate.

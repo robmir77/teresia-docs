@@ -377,3 +377,9 @@ Verifica Neon: 4 stores totali/attivi; 8.004 candidati in staging, 4 ACCEPTED e 
 - OpenFreeMap pubblico dichiara servizio gratuito, uso commerciale consentito, nessuna API key/registrazione e nessun limite pubblicato di richieste/visualizzazioni. Servizio best-effort senza SLA e senza garanzia di continuità: la gratuità del provider non garantisce gratuità dell'intero prodotto o dell'infrastruttura.
 - La CI mobile e la build APK nativa sono ancora da verificare. Expo Go non è supportato da MapLibre: usare `npx expo prebuild --platform android` e una build Gradle.
 - Test manuale MOB-011 da eseguire sul dispositivo. Percentuali complessive invariate: TER-01 25%, TER-04 60%, progetto 38%.
+
+
+### Verifica CI migrazione cartografica — 28/12/2026
+
+- GitHub Actions Mobile CI run **52268883228** sul commit `6af9c5fe`: **success**. Superati install dependencies, TypeScript, Expo Doctor, Android JavaScript export e production dependency audit.
+- La CI non esegue ancora `expo prebuild` né `gradlew assembleRelease`: il codice JavaScript/config è verificato, ma la compilazione nativa Android e la verifica su dispositivo restano aperte (MOB-011).

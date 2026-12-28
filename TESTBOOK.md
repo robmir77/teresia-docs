@@ -345,3 +345,9 @@ Le coordinate salvate sono quelle del link Google Maps “Calcola il percorso”
 | ID | Area | Prerequisiti / scenario | Passi | Risultato atteso | Stato | Evidenza |
 |---|---|---|---|---|---|---|
 | MOB-011 | Mappa nativa MapLibre e cartografia OpenFreeMap | APK Android rigenerato dopo il commit mobile `6af9c5fe`; connessione Internet; backend Validation disponibile | Installare APK; aprire la schermata; verificare rendering e attribution; spostare/zoomare la mappa; caricare Negozi; selezionare marker e card; concedere/negare posizione e riprovare; ripetere con rete disattivata/riattivata | Stile Positron visibile; marker negozi/prezzi interattivi; centro mappa aggiornato dopo pan; posizione utente visibile solo dopo consenso; API e distanze invariate; in errore tile messaggio chiaro e lista ancora consultabile; nessuna chiave Google richiesta | Da eseguire | Implementazione mobile su main commit 6af9c5fe; CI e prova device da verificare |
+
+
+### Evidenza CI migrazione cartografica — 28/12/2026
+
+- Mobile CI run **52268883228**, commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea`: **Superato** per installazione dipendenze, TypeScript, Expo Doctor, export Android e audit dipendenze production.
+- La CI non ha eseguito il build Gradle nativo. MOB-011 resta Da eseguire fino alla build APK e alla prova su dispositivo: rendering, attribution, pan/zoom, marker, posizione, gestione errore/rete.
