@@ -451,3 +451,16 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 | DAT-030 | Adapter diretto Lidl | Fonte registrata ma grant non approvato; gate live OFF | Verificare che il bean resti bloccato dai gate e non effettui chiamate | Nessuna chiamata prima dell'autorizzazione; dominio ufficiale only | Da eseguire | `LidlOfferSourceAdapter`; commit `dc0239c8` |
 | DAT-031 | Schema Lidl Italia | Risposta live autorizzata / fixture del dominio IT | Confrontare `items[].gridbox.data`, EAN, price, numFound e offset con parser | Contratto italiano confermato o parser corretto | Bloccato | Evidenza disponibile solo da implementazioni cross-country; no live response |
 | DAT-032 | Scope geografico Lidl | Evidenza ufficiale Lidl | Verificare se prezzo nazionale/regionale/per negozio | Nessuna associazione a store non dimostrata | Bloccato | Nessuno storeId nella prima risposta/contratto disponibile |
+
+
+### ALDI Italia — adapter e canale fisico (28/12/2026)
+
+| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza |
+|---|---|---|---|---|---|---|
+| DAT-033 | Registrazione fonte ALDI | Neon Validation | Verificare source key, stato e grants | Fonte presente, disabilitata e senza grant PRICE APPROVED | Superato | Source ID b51d5c53-41e5-42ca-893b-1d459c5b3fb4, enabled=false, rights_status=PENDING |
+| DAT-034 | Parser ALDI JSON | Payload reale fornito dal project owner | Verificare SKU, brand, importi centesimi, prezzo precedente, comparison, sellingSize e categorie | Parsing deterministico; SKU non diventa GTIN; nessuna inferenza di store | Da eseguire | Codice parser e test su fixture; CI run 52283193384 queued |
+| DAT-035 | Semantica notForSale | Chiarimento project owner: flag relativo all'acquisto online | Verificare che notForSale=true non escluda prezzo/candidato fisico e sia conservato come condizione canale | Il flag non blocca il canale fisico; dismessi/abstract restano esclusi | Da eseguire | Fix commit 5062012, adapter 5a16105, test e91d2b8; CI pending |
+| DAT-036 | Applicabilità servicePoint ALDI | Evidenza ALDI ufficiale su H371 | Risolvere servicePoint in punto vendita e verificare prezzo fisico locale | Nessun mapping a store senza evidenza ufficiale | Bloccato | Payload non include store ID Teresia; servicePoint non ancora qualificato |
+| DAT-037 | Autorizzazione downstream ALDI | Comunicazione scritta archiviata e scope completo | Verificare FETCH, DISPLAY, uso commerciale, cache/retention, immagini, territorio, attribuzione e durata | Grant DB PRICE approvato solo per scope documentato | Bloccato | Conferma riferita dal project owner; documento originale e scope da archiviare |
+| DAT-038 | Copertura/paginazione ALDI | Contratto endpoint documentato o fixture multi-page autorizzata | Verificare limiti, offset/cursor, conteggio totale e copertura query | Risultati completi o partial esplicito; nessuna copertura inventata | Bloccato | Endpoint suggestion; parser sempre complete=false |
+| DAT-039 | Gate runtime ALDI | Fonte PENDING, endpoint/service point disabilitati e global gate OFF | Verificare nessuna invocazione senza grant DB valido | Nessuna chiamata commerciale prima del grant e del gate | Da eseguire | AldiOfferSourceAdapter; global gate OFF; test orchestratore comune già esistente |
