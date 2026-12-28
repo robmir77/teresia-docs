@@ -100,3 +100,9 @@ Il pilot non può essere dichiarato pronto se i casi bloccanti relativi a fonti 
 
 
 | VIS-005 | Schede risultati e feedback inline | Mobile main con `StoreResultCard` e `InlineStatus` | Eseguire CI; verificare lista catalogo e lista offerte con e senza immagini/prezzi; verificare caricamento, catalogo vuoto, risultati vuoti, errore backend e selezione; controllare font scaling e touch target su Android/iOS | Schede coerenti, informazioni essenziali leggibili, nessun prezzo inventato, feedback accessibile e nessuna regressione funzionale | Da eseguire | Mobile commits ca92b86 / 3ccfb0a / ee1ac09; run 52186942862 fallita su TS, fix d6eaf30 applicato; CI fix e device test da acquisire |
+
+### Aggiornamento 2026-12-28 — CI schede risultati
+
+- VIS-005: **CI Superata**, verifica manuale su dispositivo ancora **Da eseguire**. La run 52187006410 sul commit mobile `d6eaf308302551aeef5e9aa839401760ac3ce6a1` ha superato installazione dipendenze, TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze produzione.
+- VIS-005 non è complessivamente superato finché non vengono verificati su Android/iOS schede negozi/offerte, stati loading/empty/error, selezione, font scaling, touch target e safe area.
+- Registro esecuzioni: 2026-12-28 | VIS-005 | CI Superata; device Da eseguire | mobile commit `d6eaf30`, GitHub Actions run `52187006410` | job verify success, tutti gli step di controllo verdi | La CI non sostituisce la verifica UI nativa.
