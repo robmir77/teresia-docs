@@ -422,3 +422,7 @@
 - Render deploy dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato LIVE alle 08:25:45Z. I log confermano connessione PostgreSQL 17.12, validazione di una migration Flyway e schema V1 aggiornato; Quarkus 3.40.2.1 avviato.
 - Durante il bootstrap sono comparsi due warning Vert.x BlockedThreadChecker per blocchi di circa 3002 ms su entrambi gli event-loop (limite 2000 ms). Una successiva ricerca log nella finestra immediatamente successiva non ha trovato nuove occorrenze. Da monitorare nelle prossime tranche.
 - Il deploy non è stato lanciato manualmente: auto-deploy su main. Nessuna promozione Production. Endpoint offerte resta fail-closed 503 finché G1 non è superato.
+
+
+- Backend commit 63bff75: aggiunto OfferSourceStatusView per convertire SourceStatus interni nei valori REST/OpenAPI previsti. Test per success, not_authorized e unavailable. CI da acquisire.
+- Render auto-deploy dep-dcp1qha9lscs73dicmbg avviato automaticamente da new_commit sul commit 63bff75, stato build_in_progress al momento del controllo; nessun deploy Production.
