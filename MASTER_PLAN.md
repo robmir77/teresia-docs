@@ -366,3 +366,8 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Render Validation deploy `dep-dcp3camt77fs73a6ce1g` LIVE; zero-credit retailer catalog probe returned HTTP 200, plan `free`, 7 Italian retailers.
 - Included in current Free account: Esselunga, Lidl, Aldi. Not included: Iperal, Conad, Carrefour, Coop.
 - No product search performed and no credits consumed. The provider remains disabled for public offers until upstream retailer rights and geographic precision are qualified. G1 is still open; do not map online/CAP/national prices to physical branches.
+
+
+### Gate G1 — stop condition after Free coverage verification (28/12/2026)
+
+The AZ Labs Free plan technically covers Esselunga, Lidl and Aldi, but AZ Labs does not grant upstream retailer rights. Preliminary official-source review found an explicit written-consent requirement for Esselunga content; redistribution rights for Lidl and ALDI remain unverified. Do not spend a product-search credit or enable the adapter until rights are cleared. Next action is retailer authorization or a different provider/source with documented downstream rights. `teresia.sources.live.enabled=false` remains mandatory.
