@@ -683,3 +683,16 @@
 - Il catalogo è considerato nazionale e non viene associato a negozi. Prezzo precedente non esposto nella mappa finché il DTO non supporta un campo dedicato.
 - Nessuna chiamata live effettuata; fonte in Neon resta disabilitata/PENDING, nessun grant PRICE APPROVED, gate globale live OFF.
 - CI e deploy sono da confermare sul commit finale.
+
+
+## 2026-12-28 — ALDI Italia product search adapter
+
+- Il project owner ha fornito conferma di ALDI e un endpoint diretto JSON asl.api.aldi.it/commerce/v3/product-search-suggestion, con esempio reale della ricerca latte e servicePoint=H371.
+- Registrata fonte Neon Validation aldi (ID b51d5c53-41e5-42ca-893b-1d459c5b3fb4), disabilitata e PENDING, senza grant PRICE APPROVED.
+- Implementati parser difensivo, adapter HTTP diretto e test. Prezzi numerici convertiti da centesimi a EUR; SKU non viene trattato come EAN; prezzo unitario e confezione vengono usati solo se espliciti.
+- Il project owner chiarisce che notForSale=true significa non acquistabile online. Corretto il parser/adapter: il flag non esclude il prodotto dal potenziale canale fisico; viene conservato come condizione informativa. Prodotti dismessi e astratti restano esclusi.
+- Nessuna associazione tra servicePoint=H371 e negozio Teresia: il payload non contiene un identificatore di filiale verificato. Le offerte rimangono fuori dalla mappa finché non viene provata l'applicabilità locale.
+- Endpoint e service point hanno default disabled; global gate live resta OFF. Nessuna chiamata live, nessun prezzo acquisito o persistito.
+- Test CI run 52283193384 sul commit e91d2b8 queued al momento dell'aggiornamento; attendere esito. Deploy Render Validation non ancora dichiarato.
+- DAT-033 Superato per registrazione DB; DAT-034/035 in attesa CI; DAT-036/037/038 bloccati da evidenza retailer; DAT-039 da verificare in test runtime protetto.
+- TER-05 invariato al 12%, avanzamento complessivo 38%.
