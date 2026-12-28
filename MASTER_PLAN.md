@@ -166,3 +166,12 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - QBerg/QPoint FLYER qualificato documentalmente come lead commerciale da contattare, non come fonte disponibile: nessuna API, licenza consumer downstream, copertura Milano o pricing confermati dalle pagine pubbliche.
 - Geoapify: aggiornata valutazione di prezzi/quote e opzione endpoint EU; DPA e condizioni contrattuali effettive da verificare prima di un test con dati reali.
 - G1 resta aperto. Non sono stati creati account, API key o contatti commerciali; nessun dato retail acquisito.
+
+
+### Proseguimento Fase 1 — 28 dicembre 2026
+
+- Scelta operativa: completare in parallelo l'esperienza mobile e predisporre un contratto provider-neutral per le fonti offerte, mantenendo il backend fail-closed fino al superamento di G1. L'astrazione non autorizza né interroga fonti commerciali.
+- Correzione mobile: il badge della ricerca offerte non dichiara più "LIVE" in assenza di una risposta valida con timestamp di verifica; mostra "NON DISPONIBILE" fino alla disponibilità effettiva dei dati. Il catalogo negozi mantiene il badge dedicato.
+- Geoapify resta il candidato prioritario per un PoC controllato di geocoding: il piano Free pubblicato consente uso commerciale entro quota/limiti e con attribuzione OpenStreetMap + Geoapify; il limite pubblicato è 3.000 crediti/giorno e 5 richieste/secondo. L'endpoint EU è disponibile come opzione tecnica, ma non equivale da solo a una valutazione privacy/contrattuale completa.
+- Nessuna chiave API creata, nessuna richiesta reale effettuata, nessun dato geocodificato persistito. G1 e revisione DPA/termini restano aperti.
+- Test manuali invariati e rinviati alla campagna finale; la CI del nuovo commit mobile deve ancora essere verificata.
