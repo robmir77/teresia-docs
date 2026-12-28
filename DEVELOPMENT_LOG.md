@@ -543,3 +543,10 @@
 - Commits `1cb32d5` and `68ce7b1`; Render deploy `dep-dcp3camt77fs73a6ce1g` LIVE at 10:16:04Z. Startup logs confirmed `plan=free`, `retailerCount=7`.
 - Free plan includes Esselunga, Lidl and Aldi; excludes Iperal, Conad, Carrefour and Coop. No product search or credits consumed. SRC-006 marked Superato.
 - G1 remains open: retailer upstream rights and location granularity still require qualification; no offers are exposed and global source gate remains disabled.
+
+
+## 2026-12-28 — G1 upstream rights stop condition
+
+- Reviewed official retailer legal/offer pages after verifying AZ Labs Free coverage. Esselunga's official app listing states that copying, publishing or distributing its original content requires written consent. Lidl and ALDI public pages describe their offer content but do not establish a downstream redistribution licence for Teresia.
+- AZ Labs terms do not grant rights from retailers. As a result no `latte` product query was issued and no search credit was consumed.
+- SRC-001 and SRC-006 Superato. SRC-002 and SRC-003 Bloccato pending written authorization or a provider with adequate documented rights. Global live source gate remains OFF.
