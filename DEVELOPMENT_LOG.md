@@ -283,3 +283,10 @@
 - `teresia-mobile` commit `14e14e25e652a6c728177952d1e8ec37f76c424f`: protezione da race condition tra selezioni rapide tramite request counter; dati dettaglio associati all'ID del negozio corrente.
 - In caso di errore il riepilogo rimane disponibile.
 - Verifiche manuali rinviate a fine Fase 1 come richiesto; percentuali non modificate.
+
+## 2026-12-28 — Filtro insegna catalogo mobile
+
+- `teresia-mobile` commit `818fd884c6baf662886f90368ca4e053c0b49474`: introdotti filtri dinamici per insegna nella schermata catalogo, derivati dai dati API e applicati a marker e lista.
+- `teresia-mobile` commit `057ba6aef56270bccbfac6220b8e9f20ed947b10`: cambio filtro invalida richieste dettaglio pendenti e resetta la selezione negozio.
+- Nessuna opzione statica o negozio dimostrativo aggiunto.
+- Verifiche manuali rinviate alla campagna finale Fase 1.
