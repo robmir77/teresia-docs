@@ -1,7 +1,7 @@
 # Teresia — Project Status
 
 - Data baseline: 2026-12-27 (aggiornato dopo deploy runtime)
-- Tranche attiva: TER-03 / TER-04 — fondazioni e catalogo punti vendita
+- Tranche attiva: TER-03 / TER-04 / TER-08 — fondazioni, catalogo e comparatore prezzi unitari
 - Prodotto: Teresia
 - Mercato iniziale: Italia
 - Pilot geografico scelto: Milano e hinterland
@@ -21,8 +21,8 @@ Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e all
 | Requisiti prodotto e API | PRD, UX flows, dizionario dati e OpenAPI preliminare presenti; validazione tooling/allineamento ancora aperti | **75%** |
 | Fonti dati e diritti | Dieci piste mappate; feed, licenze e modalità d'interrogazione live non qualificati | **20%** |
 | UX e flussi map-first | Flusso primario e stati documentati; prototipo parziale implementato, validazione utente/device aperta | **75%** |
-| Backend Quarkus | API catalogo PostGIS e CI superate; Render LIVE, Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
-| Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; CI run 52184187664 superata; build nativa e test device aperti | **65%** |
+| Backend Quarkus | API catalogo PostGIS e CI backend run 52254260099 superata; Render deploy automatico dep-dcp1jba9lscs73di3p00 in aggiornamento; Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
+| Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; prezzo confezione/unitario e sort unitario aggiunti; Mobile CI run 52254318336 superata; build nativa e test device aperti | **65%** |
 | CI/CD e ambienti | CI backend/mobile verde, Neon e Render LIVE; build nativa, backup/retention e monitoraggio da completare | **85%** |
 | Testbook e qualità | Casi API/catalogo e operativi registrati; smoke test HTTP, device, E2E e campagna completa ancora da eseguire | **30%** |
 
@@ -238,3 +238,13 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - CI backend: una precedente esecuzione ha evidenziato errori di compilazione nei test di normalizzazione; corretti i riferimenti e gli argomenti dei test. La run sul commit più recente è stata avviata ma non ancora verificata.
 - CI mobile sul commit di visualizzazione/ordinamento avviata, esito da acquisire.
 - Nessuna modifica al gate G1: endpoint offerte ancora 503 senza fonti autorizzate; nessun deploy o provider live. Test manuali rinviati alla campagna finale; avanzamento complessivo invariato al 35%.
+
+
+### Verifica — 28 dicembre 2026, integrazione prezzi unitari
+
+- Backend CI run 52254260099 sul commit 9483997: Superata (build Maven e test automatici).
+- Mobile CI run 52254318336 sul commit fbce6e1: Superata (TypeScript, Expo Doctor, export Android JS e audit dipendenze).
+- Il mobile mostra prezzo confezione, quantità e prezzo unitario quando forniti dal contratto API; l'ordinamento unitario non mescola valute o unità di riferimento differenti.
+- API-019…API-026 registrati come Superato per la parte automatizzata; test manuale MOB-008 e verifica device restano Da eseguire.
+- Render risulta configurato con autoDeploy=yes/commit su main. Il commit backend ha generato automaticamente il deploy dep-dcp1jba9lscs73di3p00, ancora update_in_progress all'ultimo controllo. Nessun deploy manuale è stato richiesto; disattivare l'auto-deploy dal Dashboard prima di altre modifiche da mantenere non distribuite.
+- G1 resta aperto; nessun provider live attivo, nessuna offerta persistita, endpoint /api/v1/offers/map ancora fail-closed 503. Avanzamento complessivo invariato al 35%.
