@@ -157,3 +157,10 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Test manuali spostati a fine Fase 1 su richiesta utente; restano registrati come Da eseguire. CI automatica continua sui commit.
 - Ricerca offerte continua a rispondere fail-closed quando non ci sono fonti commerciali autorizzate; nessun prezzo inventato.
 - Percentuali invariate: progetto complessivo **35%**, design system **55%**. Nessun gate di test manuale o rilascio dichiarato chiuso.
+
+### Tranche catalogo mobile — 2026-12-28
+
+- Mobile commit `99c81f7f32c08eab09ab1111d39bdf4a68f6baaf`: selezionando un punto vendita da mappa o lista, l'app carica il dettaglio tramite API.
+- Mobile commit `14e14e25e652a6c728177952d1e8ec37f76c424f`: gestione delle risposte asincrone obsolete; telefono/sito vengono mostrati solo per il negozio selezionato e solo se restituiti dall'API.
+- In caso di errore nel dettaglio, il riepilogo del negozio rimane disponibile.
+- Verifica manuale rinviata a fine Fase 1; nessuna percentuale aggiornata in assenza di test integrati.
