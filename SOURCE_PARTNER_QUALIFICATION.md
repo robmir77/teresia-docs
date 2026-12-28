@@ -62,3 +62,25 @@ Il superamento tecnico non sostituisce l'approvazione dei diritti. In caso di li
 ## Esito e tracciabilità
 
 Registrare per ogni candidato: data contatto, referente, risposta, documenti ricevuti, stato legale, stato tecnico, copertura, costi, decisione e commit della documentazione. Nessuna fonte è approvata finché non esistono evidenze documentali.
+
+## Aggiornamento ricognizione QBerg — 28 dicembre 2026
+
+La pagina ufficiale QBerg descrive **QPoint FLYER** come servizio di monitoraggio continuativo e quasi in tempo reale dei volantini GDO/GDS, con dati su prodotti in promozione, prezzi e meccaniche promozionali. QBerg dichiara che il proprio backoffice aggiorna il sistema all'attivazione di una promozione. La piattaforma QPoint comprende anche moduli separati per dati in-store e web/e-commerce.
+
+Fonti pubbliche:
+- QPoint FLYER: https://www.qberg.com/soluzioni/monitoraggio-volantini/
+- Panoramica QPoint: https://www.qberg.com/soluzioni/
+- QPoint STORE: https://www.qberg.com/soluzioni/monitoraggio-punti-vendita/
+
+**Valutazione:** candidato commerciale prioritario da contattare per una proposta di fornitura downstream, ma nessuna API pubblica, schema di integrazione, licenza di redistribuzione per app consumer, copertura italiana per insegna/punto vendita o listino sono confermati dalle pagine consultate. Il claim "quasi in tempo reale" descrive il servizio QBerg, non costituisce uno SLA per Teresia.
+
+Richiesta da sottoporre a QBerg:
+1. disponibilità di API/feed per app consumer e uso downstream/redistribuzione;
+2. copertura attuale di Milano e hinterland, elenco insegne e granularità negozio;
+3. campi offerta disponibili (EAN, formato, prezzo, periodo, loyalty, condizioni, negozi coperti);
+4. frequenza/latency e gestione rettifiche o rimozioni;
+5. immagini/creatività e diritti separati;
+6. sandbox, rate limit, SLA, supporto e listino pilot;
+7. limiti di retention e divieto/permesso di persistenza dei payload commerciali.
+
+Stato G1 QBerg: **Da contattare / non qualificato**. Nessuna fonte abilitata e nessun dato acquisito.
