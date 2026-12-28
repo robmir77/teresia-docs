@@ -169,3 +169,24 @@ Conteggi verificati su Neon:
 La tabella di staging non è collegata a endpoint pubblici. I flag includono coordinate/CAP/ATECO/insegna mancanti, settori misti o speciali e condivisione di indirizzo/coordinate. La query PostGIS di distanza è stata eseguita con esito positivo su candidati con coordinate.
 
 **Prossimo gate:** revisione e riconciliazione. In particolare non associare automaticamente `di per di` o `gs` ai retailer seed; nessun record DS49 corrisponde in modo dimostrato a Esselunga, Carrefour, Conad, Coop o Tigros. La fonte DS49 resta limitata all'anagrafica, non a prezzi/offerte o immagini.
+
+
+## Riconciliazione ufficiale Carrefour — primo lotto 28/12/2026
+
+Quattro record ATECO 47.11.20 sono stati associati a Carrefour Express sulla base delle pagine ufficiali di localizzazione:
+1. `C-EV/68286` — Via Cosseria 1, 20136.
+2. `EV/106831` — Via Fontana 22, 20122.
+3. `EV/102506` — Via Giovanni da Milano 7, 20133.
+4. `C-EV/47147` — Viale Gran Sasso 3, 20131.
+
+Le pagine Carrefour confermano nome insegna e indirizzo; i link “Calcola il percorso” delle pagine accessibili forniscono le coordinate Google Maps registrate nel catalogo. Gli scarti tra coordinate DS49 e coordinate ufficiali sono 35 m, 19 m, 40 m e 29 m rispettivamente. Il campo di accuratezza metrica resta non valorizzato perché non è dichiarato un errore massimo.
+
+I quattro record sono stati promossi a `stores.status=ACTIVE`, con retailer_id Carrefour e source_id DS49. Le pagine ufficiali sono conservate nel campo `website`; immagini e loghi restano esclusi. Le candidature sono marcate ACCEPTED e includono note di revisione.
+
+Pagine ufficiali:
+- https://www.carrefour.it/punti-vendita/carrefour-express-milano-via-cosseria-n1-5298.html
+- https://www.carrefour.it/punti-vendita/carrefour-express-milano-via-fontana-22-4922.html
+- https://www.carrefour.it/punti-vendita/carrefour-express-milano-via-giovanni-da-milano-7-5070.html
+- https://www.carrefour.it/punti-vendita/carrefour-express-milano-viale-gran-sasso-3-5252.html
+
+Gli altri candidati supermercato/minimarket non sono stati promossi senza verifica. In particolare, i record con insegna `di per di` o `gs` non vengono associati alla catena solo sulla base dell'etichetta storica DS49: il match deve essere confermato da una fonte attuale e puntuale.
