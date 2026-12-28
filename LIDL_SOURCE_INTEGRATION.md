@@ -54,3 +54,48 @@ La dichiarazione del project owner che Lidl ha dato il consenso viene registrata
 - [ ] Verificare copertura geografica e associazione negozio.
 - [ ] Eseguire CI e deploy Validation.
 - [ ] Creare grant DB solo dopo evidenza documentale completa; poi test live controllato.
+
+
+## Endpoint JSON individuato — 28/12/2026
+
+Il project owner ha fornito l'endpoint diretto:
+
+`https://www.lidl.it/q/api/search?q=latte&price=0+-+10&lastSelectedFilter=price:0+-+10&fetchsize=48&locale=it_IT&assortment=IT&offset=0&version=2.1.0`
+
+Confrontando l'endpoint con implementazioni pubbliche indipendenti della stessa API storefront Lidl in altri mercati, il contratto preliminare risulta:
+- Header `Accept: application/mindshift.search+json` (non forzare `application/json`).
+- `items[]`, dati prodotto in `items[].gridbox.data`.
+- EAN in `items[].gridbox.meta.ean`.
+- Identificativo in `productId` o `erpNumber`.
+- Titolo in `keyfacts.title` / `keyfacts.fullTitle` o campi titolo di `data`.
+- Prezzo corrente in `data.price.price`, prezzo precedente in `data.price.oldPrice`.
+- Prezzo base e confezione, se presenti, in `data.price.basePrice.text` e `data.price.packaging.text`.
+- `numFound` e `offset` per determinare la copertura della pagina.
+
+Riferimenti tecnici cross-country, non provider adottati:
+- https://github.com/fwhite2104/drinks-tracker/blob/c08e8b823decf5996d423b13bb8fcd30e784bc67/beverage_feed/lidl.py
+- https://github.com/Brueggy/koerb/blob/54b6166d676774d8cd48df942574458a08c7806e/PLAN.md
+- https://pkg.go.dev/github.com/jgalea/grocery-cli%40v0.0.0-20261204230049-4c6a270168b2/internal/lidl
+
+Questa struttura è riscontrata da implementazioni per altri mercati, ma non è ancora stata confermata su una risposta HTTP live italiana. Il parser Teresia è difensivo e la fixture italiana resta un gate aperto.
+
+## Prima tranche backend implementata
+
+- Creato `LidlSearchParser` con estrazione difensiva di gridbox data, EAN, prezzo, old price, base price text, packaging e canonical path.
+- Creato `LidlOfferSourceAdapter`, che chiama direttamente `www.lidl.it/q/api/search`, imposta `Accept: application/mindshift.search+json`, `locale=it_IT`, `assortment=IT`, `version=2.1.0`, `fetchsize` massimo 48 e `offset=0`.
+- Inserito pacing di almeno 1 secondo tra le richieste nel processo backend.
+- Il prezzo precedente viene conservato nel parser, ma non viene confuso con una condizione promozionale: il DTO pubblico attuale non ha ancora un campo per il prezzo barrato.
+- Nessuna paginazione oltre la prima pagina nella prima tranche; `complete=false` quando `numFound` dimostra che la prima pagina è incompleta.
+- Il catalogo è trattato come nazionale: `storeId=null`. Le offerte non vengono mostrate sulla mappa finché non è dimostrata l'applicabilità a una filiale.
+- Il connettore è rilevato dal runtime ma l'orchestratore lo blocca: gate globale live OFF e rights registry senza grant APPROVED.
+
+## Stato aggiornato
+
+- [x] Registrare la fonte in Neon Validation come PENDING/disabilitata.
+- [x] Implementare parser e adapter diretto preliminare.
+- [ ] Confermare schema su fixture JSON italiana autorizzata.
+- [ ] Archiviare comunicazione scritta e ambito dei diritti.
+- [ ] Verificare paginazione, prezzi e validità.
+- [ ] Verificare scope geografico e associazione negozio.
+- [ ] CI e deploy Validation della tranche adapter.
+- [ ] Creare grant DB solo dopo evidenza documentale completa; poi test live controllato.
