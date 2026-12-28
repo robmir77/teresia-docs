@@ -286,3 +286,23 @@ Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel
 - Validazione coordinate: richiesta senza coordinate valide restituisce `INVALID_COORDINATES`; il controllo rifiuta input non WGS84 valido.
 - Verifica SQL aggiuntiva su Neon: 1 fonte DS49 (APPROVED, enabled=true), 5 retailer ACTIVE (Carrefour, Conad, Coop, Esselunga, Tigros), 0 retail_operators, 0 stores. Logo rights per i cinque retailer: NOT_AVAILABLE.
 - La fonte DS49 è registrata esclusivamente per il catalogo anagrafico; non abilita prezzi/offerte né immagini. Il CSV/endpoint dati non è stato acquisito in questa sessione e CAT-003 resta Da eseguire.
+
+
+## DS49 — acquisizione e profilazione CSV — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Passi automatici | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| CAT-005 | Integrità e profilazione DS49 | CSV ufficiale committato in teresia-docs/main | Leggere intestazioni, contare record, classificare settore/ATECO, verificare coordinate e campi obbligatori | Profilo riproducibile; record alimentari distinti da supermercati/minimarket; anomalie documentate | Superato | teresia-docs/main download/ds49_commercio_esercizi_vicinato_sede_fissa.csv; 28.387 righe dati; profilazione 28/12/2026 |
+| CAT-006 | Migrazione staging candidati | Backend migration V2 e deploy Validation | Verificare tabella store_import_candidates e vincoli; importare candidati alimentari con raw_record e data-quality flags | Record in sola staging, tutti PENDING_REVIEW; nessuna pubblicazione nella ricerca nearby | Da eseguire | Backend commit 8b004ffd; CI 52264968732 success; Render deploy dep-dcp2jp15efls73fhm6v0 in aggiornamento al momento della registrazione |
+| CAT-007 | Riconciliazione candidati retailer | Candidati DS49 con insegna/ATECO/indirizzo | Confrontare con master retailer e fonti ufficiali | Nessuna associazione automatica ambigua; match documentati per insegna/operatore | Da eseguire | Profilazione: 14 ATECO 47.11.20, 164 ATECO 47.11.40; nessun match automatico sufficiente con i cinque retailer seed |
+
+### Esito profilazione CSV
+
+- File acquisito dal repository: 6.263.069 byte, 18 colonne, 28.387 record dati.
+- 8.004 record hanno il token di settore `Alimentare` o `Alimentare ittico`; non sono sinonimo di supermercato.
+- 7.378 record del gruppo alimentare non riportano codice ATECO; 120 non hanno entrambe le coordinate; 1.170 non riportano CAP.
+- 2.854 record alimentari hanno anche il settore non alimentare.
+- ATECO `47.11.20 - Supermercati`: 14 record, coordinate presenti; 3 insegna `di per di`, 1 `gs`, 10 senza insegna. Nessun match automatico con Esselunga, Carrefour, Conad, Coop o Tigros.
+- ATECO `47.11.40 - Minimercati`: 164 record, 3 senza coordinate; le descrizioni/settorI includono casi non coerenti con un minimarket, quindi non sono attivabili in blocco.
+- I controlli di indirizzo/coordinate rilevano numerose co-occorrenze; non vengono eliminate automaticamente perché più unità possono condividere civico o punto cartografico.
+- Nessun record DS49 viene inserito direttamente in `stores` finché insegna, operatività, coordinate e pertinenza commerciale non sono verificate.
