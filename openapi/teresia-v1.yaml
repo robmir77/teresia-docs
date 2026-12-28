@@ -152,16 +152,16 @@ components:
             name: { type: string }
             brand: { type: string, nullable: true }
             variant: { type: string, nullable: true }
-            packageQuantity: { type: number, nullable: true }
-            packageUnit: { type: string, nullable: true }
+            packageQuantity: { type: number, exclusiveMinimum: 0, nullable: true, description: Quantità netta effettiva della confezione; obbligatoria insieme a packageUnit per calcolare il prezzo unitario se la fonte non fornisce un denominatore esplicito. }
+            packageUnit: { type: string, nullable: true, description: Unità esplicita della quantità netta (g, kg, ml, l, pz, m, m2); nessuna unità viene dedotta dal nome commerciale. }
         price:
           type: object
           properties:
             amount: { type: number, minimum: 0 }
             currency: { type: string, example: EUR }
             regularAmount: { type: number, nullable: true }
-            unitAmount: { type: number, nullable: true }
-            unit: { type: string, nullable: true }
+            unitAmount: { type: number, minimum: 0, nullable: true, description: Prezzo normalizzato per unità di riferimento, calcolato dal prezzo confezione e dalla quantità netta oppure normalizzato da un denominatore esplicito della fonte. }
+            unit: { type: string, nullable: true, description: Unità di riferimento normalizzata (€/kg, €/l, €/pz, €/m o €/m²); null se quantità o denominatore non sono disponibili o non interpretabili. }
             loyaltyRequired: { type: boolean, default: false }
         validity:
           type: object
@@ -180,7 +180,7 @@ components:
         sourceUpdatedAt: { type: string, format: date-time, nullable: true }
         distanceMeters: { type: integer, minimum: 0, nullable: true, description: Distanza dal punto di origine della ricerca. }
         distanceType: { type: string, enum: [straight_line, route], nullable: true, description: Distingue la distanza in linea d'aria dalla distanza su percorso. }
-        comparisonStatus: { type: string, enum: [comparable, conditional, not_comparable, unknown] }
+        comparisonStatus: { type: string, enum: [comparable, conditional, not_comparable, unknown], description: comparable solo quando dimensione fisica dell'unità di riferimento e valuta coincidono; prezzo confezione resta sempre distinto dal prezzo unitario. }
         exclusionReason: { type: string, nullable: true }
     StoreSummary:
       type: object
