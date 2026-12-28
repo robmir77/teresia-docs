@@ -588,3 +588,13 @@
 - La suite `@QuarkusTest` si avvia senza `AZLABS_API_KEY`; OPS-008 superato. Il probe opzionale salta senza credenziale e non chiama la rete.
 - DAT-008 e OPS-008 marcati Superato. TER-05 resta al 5%: è una prima fondazione di dominio, non un motore prezzi live completo.
 - Render Validation autodeploy del commit `28f675c` in corso al momento della verifica; nessuna modifica al gate offerte, nessun prezzo attivo.
+
+
+## 2026-12-28 — Catalogo canonico prodotti e schema GTIN
+
+- Aggiunta migration `V3__canonical_product_catalog.sql`: tabelle `products` e `product_identifiers`, identificatori GTIN univoci, stato di revisione, nome/marca normalizzati, variante e quantità/unità confezione. Nessuna tabella prezzi/offerte e nessun seed.
+- La migration V3 è stata applicata su Neon Validation dal deploy `dep-dcp3ld942hec73e1v5j0`; log Flyway: schema aggiornato a v3.
+- Il primo test DB ha evidenziato una regex GTIN non portabile. Per non alterare il checksum della migration già applicata, V3 è stata ripristinata identica e la correzione della funzione è stata isolata in `V4__fix_gtin_check_digit_function.sql`.
+- Backend commit corrente `651a6efa63f58b14ebf2166befe59bd6f44010ff`; CI run `52276896227` **success**, 39 test, 0 failure/error. ProductCatalogSchemaTest 2/2, ProductIdentityMatcherTest 7/7.
+- Render Validation autodeploy per V4 ancora in coda/in aggiornamento al momento della registrazione; DAT-009 resta Da eseguire fino a verifica Flyway v4 e stato LIVE.
+- Nessun prodotto importato; nessun prezzo persistito; nessun adapter retailer prezzi abilitato.

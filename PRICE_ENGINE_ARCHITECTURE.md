@@ -61,6 +61,8 @@ Configurazione versionata della fonte: identificativo, stato, insegne, territori
 Un adapter per insegna/operatore e, quando necessario, per canale (volantino, feed negozio, e-commerce). Gestisce autenticazione, paginazione, timeout, rate limit, parsing, errori e mapping al contratto comune. Segreti esclusivamente in variabili protette del runtime; mai nel repository o nei log.
 
 ### 4.3 Product Catalog e Identity Matching
+
+Il catalogo persistente contiene esclusivamente identità canoniche di prodotto e identificatori GTIN; non contiene offerte o prezzi. Schema iniziale: `products` (nome canonico/normalizzato, marca, variante, quantità/unità, paese e stato) e `product_identifiers` (GTIN univoco con check digit). Il catalogo resta vuoto fino a una fonte/curatela autorizzata. La provenienza dei singoli alias e mapping fonte-prodotto sarà introdotta solo con il registro diritti per dominio.
 L'identità canonica di prodotto non coincide con la descrizione commerciale. Chiavi e attributi:
 - GTIN/EAN quando valido e disponibile;
 - nome normalizzato;
@@ -139,7 +141,7 @@ Un campo sconosciuto resta null/unknown: non si deducono filiale, prezzo a scaff
 ## 9. Stato iniziale (28/12/2026)
 
 - Contratto `OfferSourceAdapter`, orchestratore multi-fonte, gate globale e normalizzazione prezzo unitario già presenti nel backend.
-- `ProductIdentityMatcher` introdotto come primo componente proprietario (commit `08cd48f268308b856ef9154e620ca08c1955dc3e`); valida anche il check digit GTIN e usa GTIN esatto o attributi completi e normalizzati, senza fuzzy matching. CI backend run `52275996209` superata: 7/7 test matcher e 37/37 test complessivi.
+- `ProductIdentityMatcher` (GTIN con checksum e fallback attributi forti) e schema persistente `products` / `product_identifiers` introdotti; CI backend run `52276896227` superata: 39/39 test complessivi. Migration V3 applicata su Validation; correzione GTIN isolata in V4 per preservare il checksum Flyway.
 - Nessun connettore retailer prezzi è ancora abilitato.
 - AZ Labs resta soltanto un probe opzionale di copertura catalogo gratuito; la credenziale è opzionale e, se assente, il probe viene saltato senza bloccare il backend. Non è il motore Teresia e non vengono interrogati prezzi.
 - `teresia.sources.live.enabled=false`; G1 non superato.

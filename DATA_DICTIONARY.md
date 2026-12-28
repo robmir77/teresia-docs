@@ -71,3 +71,15 @@ La response schema OpenAPI definitiva dovrà precisare tipi, nullabilità, pagin
 ## Esclusioni esplicite dallo schema persistente
 
 Non creare tabelle Offer, CurrentOffer, Flyer, OfferSnapshot, OfferObservation o PriceObservation per conservare le promozioni correnti/storiche. Non salvare payload live in JSONB, object storage, analytics o cache persistente. Qualsiasi eccezione richiede ADR esplicita e revisione del requisito di prodotto.
+
+
+## Catalogo persistente identità prodotto — V3/V4 (28/12/2026)
+
+| Entità | Campi persistenti | Regole |
+|---|---|---|
+| Product | id, canonicalName, normalizedName, brand, normalizedBrand, variant, packageQuantity, packageUnit, countryCode, status, createdAt, updatedAt | Identità canonica, senza prezzo/offerta; stato iniziale PENDING_REVIEW; nessun seed inventato. |
+| ProductIdentifier | id, productId, identifierType, identifierValue, isPrimary, createdAt | In V1 solo GTIN; valore univoco globalmente; checksum verificato dal database; un solo identificatore primario per prodotto. |
+
+Il catalogo prodotti è distinto dal modello transitorio `ProductMatch`: i risultati live delle fonti restano transitori, mentre l'identità canonica può essere persistita. Nessun alias o mapping retailer-prodotto viene conservato finché non è definita la provenienza e la licenza per quel dominio. Nessun dato prodotto è stato caricato in questa tranche.
+
+La migration V3 crea solo `products`, `product_identifiers` e la funzione di validazione GTIN; V4 corregge la funzione con una nuova migration senza modificare V3 già applicata. Non sono state create tabelle Offer/Price e ADR-008 resta invariata.

@@ -430,3 +430,14 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Le CI iniziali hanno evidenziato errori di accessor e una configurazione obbligatoria AZ Labs che impediva l'avvio Quarkus senza chiave. I 7 test del matcher sono passati; la run complessiva `52275784927` è fallita per il probe. Fix applicato: `AZLABS_API_KEY` in `Optional`, con skip se assente, commit `28f675c57aa4e05c994887839cb06d9f324cce64`. CI backend run `52275996209` sul commit `28f675c57aa4e05c994887839cb06d9f324cce64` success: 37 test, 0 failure/error; matcher 7/7. DAT-008 e OPS-008 Superati. Render Validation autodeploy del commit `28f675c` in build al momento dell'aggiornamento.
 - Il matcher è una fondazione di dominio, non abilita prezzi live né persistenza. `teresia.sources.live.enabled=false`; nessun adapter prezzi attivo; G1 resta bloccante.
 - Avanzamento TER-05 **5%** per il primo deliverable di matching su main; avanzamento complessivo **38%**. Nessun deploy Render richiesto per questa libreria pura e nessuna modifica runtime.
+
+
+### Teresia Price Engine — catalogo canonico prodotti (28/12/2026)
+
+- TER-05 avanza all'**8%**: matching deterministico e schema persistente del catalogo identità prodotto implementati; nessun prezzo/offerta viene memorizzato.
+- Backend commit corrente `651a6efa63f58b14ebf2166befe59bd6f44010ff`: `ProductIdentityMatcher`, `products`, `product_identifiers`, validazione GTIN con cifra di controllo via Java e funzione PostgreSQL.
+- Schema V3 introdotto e applicato su Render Validation al commit iniziale; funzione GTIN corretta con migration V4 senza modificare il checksum della migration V3 già applicata.
+- CI backend run `52276896227`: **success**, 39 test, 0 failure/error. ProductIdentityMatcherTest 7/7; ProductCatalogSchemaTest 2/2.
+- Deploy Render Validation della migration V4 ancora da completare/verificare. DAT-009 resta Da eseguire fino a log Flyway versione 4 e avvio servizio LIVE.
+- Il catalogo prodotti è vuoto: nessun prodotto inventato o importato. Nessuna tabella prezzi/offerte; ADR-008 invariata.
+- `teresia.sources.live.enabled=false`; nessun adapter prezzi attivo; G1 resta bloccante.

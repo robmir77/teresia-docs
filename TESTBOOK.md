@@ -377,3 +377,6 @@ Nota: DAT-008 verifica solo la logica di identità in memoria. Non dimostra anco
 
 
 | OPS-008 | Avvio backend senza credenziali provider opzionali | Nessuna variabile `AZLABS_API_KEY` nell'ambiente CI/dev | Avviare Quarkus tramite la suite `@QuarkusTest` e osservare il probe | Backend avviabile; probe AZ Labs salta in modo sicuro senza chiave; nessun errore di configurazione e nessuna chiamata di rete | Superato | Fix `Optional<String>` commit `28f675c57aa4e05c994887839cb06d9f324cce64`; CI run `52275996209` success, suite Quarkus avviata senza credenziale |
+
+
+| DAT-009 | Schema catalogo canonico prodotti e validazione GTIN DB | Backend commit `651a6efa63f58b14ebf2166befe59bd6f44010ff`; migration V3/V4; Neon Validation | Eseguire CI; verificare tabelle `products` e `product_identifiers`, vincolo GTIN con check digit, assenza di dati seed; verificare deploy Render e log Flyway fino a V4 | Catalogo prodotto vuoto e pronto per identità canoniche; GTIN validi accettati, check digit errati rifiutati; nessuna tabella o persistenza di prezzi/offerte; servizio LIVE | Da eseguire | CI run `52276896227` success, 39 test (schema 2/2); V3 applicata su Validation; deploy V4 Render in attesa |
