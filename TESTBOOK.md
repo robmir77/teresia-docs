@@ -116,3 +116,11 @@ Modifiche da coprire nella campagna:
 - Pannello risultati scrollabile con mappa sempre fruibile.
 - Annunci accessibili, label/hint dei controlli, chip ordinamento e schede risultato.
 - API offerte: query 2–160 caratteri, coordinate e raggio finiti, sort ammesso, massimo 20 filtri retailer, limit 1–100; risposta 503 fail-closed senza fonti autorizzate.
+
+### Casi da eseguire nella campagna finale — dettaglio negozio
+
+- Selezione da marker, callout e lista: il dettaglio corretto viene caricato da `GET /api/v1/stores/{storeId}`.
+- Telefono e sito sono mostrati solo se presenti nel payload; nessun valore di fallback inventato.
+- Se il dettaglio restituisce errore o timeout, il riepilogo resta visibile e utilizzabile.
+- Se l'utente seleziona rapidamente negozi diversi, una risposta lenta del negozio precedente non deve sostituire i dettagli del negozio corrente.
+- Stato attuale di tutti i casi: **Da eseguire** nella campagna finale Fase 1.
