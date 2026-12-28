@@ -280,3 +280,10 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - **Deploy Validation completato:** dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato LIVE alle 08:25:45Z. Log runtime confermano PostgreSQL 17.12, Flyway valida 1 migration e schema V1 up-to-date, Quarkus 3.40.2.1 avviato. Durante il bootstrap sono stati emessi due warning Vert.x BlockedThreadChecker (circa 3 s); nessuna nuova occorrenza nella finestra immediatamente successiva. Da monitorare nelle prossime verifiche.
+
+
+### Proiezione diagnostica fonti nel contratto REST — 28 dicembre 2026
+
+- Aggiunta OfferSourceStatusView che traduce gli stati interni dell'orchestratore nei valori previsti da OpenAPI: success, partial, unavailable, not_authorized.
+- Espone solo metadati operativi (id/nome, timestamp, latenza, conteggio, nota copertura), senza dettagli delle eccezioni interne.
+- Test automatici aggiunti; backend CI run da acquisire. DTO non ancora collegato alla route pubblica; nessuna fonte reale abilitata.
