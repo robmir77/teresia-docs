@@ -663,3 +663,12 @@
 - Render Validation deploy `dep-dcp42nmt77fs73a6oti0`: build completata con BUILD SUCCESS, deployment in corso/health check non ancora confermato; attesa LIVE e smoke health. Il gate globale resta OFF e il grant Esselunga resta PENDING.
 
 - Stato Render aggiornato: build Docker/Quarkus del commit `7961e94` terminata con BUILD SUCCESS; deploy `dep-dcp42nmt77fs73a6oti0` ancora `update_in_progress`, smoke health non ancora verificato.
+
+
+## 2026-12-28 — Lidl source discovery
+
+- Registrata la fonte Lidl in Neon Validation (ID `2c71cf0c-8040-4815-8955-f3c20470d6c9`) come `PENDING` e disabilitata; nessun grant PRICE approvato.
+- Aggiunta configurazione backend `teresia.sources.lidl.search-url` con default `disabled`.
+- Analisi web preliminare: l'URL `/q/search?q=latte` è una pagina web di ricerca. Le analisi indipendenti disponibili descrivono il sito come SSR Nuxt, ma la struttura effettiva non è ancora verificata su fixture autorizzata. Non si introduce scraping o dipendenza da provider terzi.
+- Nessuna chiamata al sito, nessun dato acquisito e nessun deploy richiesto per la sola discovery.
+- Prossimo step: ricevere/archiviare comunicazione scritta e fixture HTML autorizzata, poi implementare parser e adapter diretto Lidl con test.
