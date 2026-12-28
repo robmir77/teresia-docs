@@ -66,8 +66,10 @@ Fino a quando Esselunga non documenta la semantica di `abbrev:ADR` e la copertur
 ## Stato
 
 - Schema V5/V6 del registro diritti: presente su Neon Validation.
-- Source key `esselunga`: non ancora registrata.
-- Grant `PRICE/FETCH/DISPLAY`: non approvato.
-- Adapter: non implementato.
-- Query prodotto live: non eseguita.
-- Offerte Teresia: nessuna raccolta o persistenza attivata.
+- Source registrata in Neon Validation: `catalog_sources.id=2ae77614-4b8d-4571-9a24-f3adaef63870`, `source_key=esselunga`, `enabled=false`, `rights_status=PENDING`.
+- Nessun grant PRICE APPROVED (verifica SQL 28/12/2026: 0 grant approvati).
+- Implementati `EsselungaDigitalGridParser` e `EsselungaOfferSourceAdapter` su backend `main`; il parser gestisce prezzo base/promozionale, validità, array promozionali e payload incompleti.
+- Il connettore usa solo l'endpoint esatto configurato; il filtro testuale è locale sui record restituiti da quella pagina. La pagina di esempio è limitata a `rows:4`; se `item_found` supera gli item ricevuti il risultato è marcato partial. Paginazione e query search upstream non sono ancora implementate perché la semantica non è stata verificata.
+- Adapter retailer-scoped: l'autorizzazione per una ricerca senza filtro insegna viene valutata come richiesta Esselunga, senza richiedere un grant source-wide. Il rights registry resta il gate effettivo.
+- `ESSELUNGA_DIGITAL_GRID_ENDPOINT` ha default `disabled`; `teresia.sources.live.enabled=false` resta invariato.
+- Nessuna query live eseguita; nessuna offerta persistita; `storeId=null` per ogni risultato fino a prova di applicabilità alla filiale.
