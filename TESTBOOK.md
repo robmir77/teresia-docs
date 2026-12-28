@@ -222,4 +222,6 @@ Modifiche da coprire nella campagna:
 
 | ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
 |---|---|---|---|---|---|---|
-| API-027 | DTO prezzo REST | OfferPriceView e OfferSourceAdapter disponibili | Proiettare offerte con quantità confezione, denominatore fonte esplicito e dati insufficienti | Prezzo confezione/currency sempre mantenuti; unitAmount/unit normalizzati solo se supportati; campi null se non confrontabile | Da eseguire | Backend commit fa48925; CI 52255002761 in attesa |
+| API-027 | DTO prezzo REST | OfferPriceView e OfferSourceAdapter disponibili | Proiettare offerte con quantità confezione, denominatore fonte esplicito e dati insufficienti | Prezzo confezione/currency sempre mantenuti; unitAmount/unit normalizzati solo se supportati; campi null se non confrontabile | Superato | Backend commit fa48925; CI 52255002761 success |
+
+- API-027: test automatici OfferPriceViewTest Superati nella Backend CI run 52255002761 (commit fa48925). La verifica riguarda la proiezione DTO, non l'invocazione dell'endpoint pubblico.
