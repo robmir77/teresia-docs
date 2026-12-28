@@ -151,3 +151,10 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Le richieste dettaglio sono protette da un contatore di selezione: risposte tardive di un negozio precedente non sovrascrivono la selezione corrente.
 - Nessun dato di contatto viene inventato e il dettaglio resta limitato ai campi realmente forniti dall'API.
 - Test di navigazione/dettaglio e casi di risposta fuori ordine sono rinviati alla campagna finale di Fase 1.
+
+### Filtri insegna nel catalogo — 28 dicembre 2026
+
+- La schermata catalogo ricava le insegne effettivamente presenti nella risposta API e offre chip orizzontali per mostrare tutte le insegne o filtrare una singola insegna.
+- Il filtro è applicato coerentemente sia ai marker della mappa sia alla lista, senza inventare categorie o opzioni non presenti nel catalogo.
+- Il cambio filtro azzera la selezione/dettaglio precedente e invalida eventuali richieste dettaglio ancora in corso.
+- Il filtro è client-side sui risultati del catalogo già ricevuti; la query server-side `retailer` resta disponibile per ottimizzazioni future quando il volume dati lo richiederà.
