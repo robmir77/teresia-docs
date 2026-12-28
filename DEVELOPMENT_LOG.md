@@ -326,3 +326,5 @@
 - Il contratto è solo infrastruttura: non esiste ancora un adapter concreto, non è registrato né invocato, e non cambia la risposta 503 fail-closed dell'API. Nessuna fonte o chiave è stata attivata.
 - Backend CI run 52248626893 risultava queued. Il controllo CI per l'ultimo commit mobile non ha ancora restituito una run; da verificare.
 - Test manuali non eseguiti per scelta di progetto e restano nella campagna finale. Percentuali invariate: progetto 35%, design system 55%.
+
+- Mobile CI run 52248640601 sul commit 1b4e7bd conclusa con esito success. Backend: aggiunto OfferSourceAdapterTest per verificare la copia difensiva delle liste nel contratto; CI run 52248759994 sul commit c37a71a queued al controllo. Nessun test backend dichiarato superato prima della conclusione della run.
