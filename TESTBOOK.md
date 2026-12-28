@@ -183,20 +183,20 @@ Modifiche da coprire nella campagna:
 
 | ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
 |---|---|---|---|---|---|---|
-| API-018 | Validazione payload offerta | Record Offer normalizzato | Costruire payload con identità/prezzo/valuta/EAN/date validi e casi malformati | Payload coerenti accettati; prezzo negativo, valuta/EAN non validi e intervallo invertito rifiutati | Da eseguire | Backend `d589aaf`; test `43b7506`; CI da acquisire |
+| API-018 | Validazione payload offerta | Record Offer normalizzato | Costruire payload con identità/prezzo/valuta/EAN/date validi e casi malformati | Payload coerenti accettati; prezzo negativo, valuta/EAN non validi e intervallo invertito rifiutati | Da eseguire | Backend `d589aaf`; test `43b7506`; CI 52254260099 success |
 
 
 | ID | Area | Caso | Prerequisiti / passi | Risultato atteso | Stato |
 |---|---|---|---|---|---|
-| API-019 | Prezzi unitari | Normalizzazione denominatori espliciti | Eseguire i test UnitPriceNormalizerTest su g/kg, ml/l e pezzi | Prezzi normalizzati solo all'interno della stessa dimensione fisica | Superato |
-| API-020 | Prezzi unitari | Rifiuto unità ambigue | Eseguire test con unità mancanti, negative, zero o non riconosciute | Nessun valore comparabile viene prodotto | Superato |
+| API-019 | Prezzi unitari | Normalizzazione denominatori espliciti | Eseguire i test UnitPriceNormalizerTest su g/kg, ml/l e pezzi | Prezzi normalizzati solo all'interno della stessa dimensione fisica | Superato | CI backend 52254260099, commit 9483997 |
+| API-020 | Prezzi unitari | Rifiuto unità ambigue | Eseguire test con unità mancanti, negative, zero o non riconosciute | Nessun valore comparabile viene prodotto | Superato | CI backend 52254260099, commit 9483997 |
 
 
 | ID | Area | Caso | Prerequisiti / passi | Risultato atteso | Stato |
 |---|---|---|---|---|---|
-| API-021 | Comparatore | Prezzo confezione + prezzo unitario | Fornire prezzo confezione e quantità netta esplicita (es. 500 g, 750 ml) | Conserva il prezzo confezione e calcola €/kg o €/l | Superato |
-| API-022 | Comparatore | Confronto unità compatibili | Confrontare g/kg, ml/l, conteggi, m/cm e m² | Normalizza nella stessa unità di riferimento; non confronta dimensioni o valute diverse | Superato |
-| API-023 | Comparatore | Quantità sconosciuta | Omettere quantità o fornire unità ambigua | Prezzo confezione disponibile, prezzo unitario non disponibile; nessuna stima | Superato |
+| API-021 | Comparatore | Prezzo confezione + prezzo unitario | Fornire prezzo confezione e quantità netta esplicita (es. 500 g, 750 ml) | Conserva il prezzo confezione e calcola €/kg o €/l | Superato | CI backend 52254260099, commit 9483997 |
+| API-022 | Comparatore | Confronto unità compatibili | Confrontare g/kg, ml/l, conteggi, m/cm e m² | Normalizza nella stessa unità di riferimento; non confronta dimensioni o valute diverse | Superato | CI backend 52254260099, commit 9483997 |
+| API-023 | Comparatore | Quantità sconosciuta | Omettere quantità o fornire unità ambigua | Prezzo confezione disponibile, prezzo unitario non disponibile; nessuna stima | Superato | CI backend 52254260099, commit 9483997 |
 
 
 ### Nuovi casi — quantità confezione, prezzo unitario e UI
@@ -205,7 +205,7 @@ Modifiche da coprire nella campagna:
 |---|---|---|---|---|---|---|
 | API-024 | Modello offerta | OfferSourceAdapter aggiornato | Creare un'offerta con prezzo confezione, quantità netta e unità esplicite; verificare la normalizzazione | Prezzo confezione invariato e prezzo unitario calcolato nella dimensione di riferimento corretta | Superato | Backend 51766ef; test fb44442/8f2471f; CI 52254260099 success |
 | API-025 | Prezzo quotato da fonte | Fonte di test con denominatore esplicito (es. 0,149 €/100 ml) | Normalizzare il prezzo quotato senza inventare la quantità confezione | Conversione a €/l corretta; denominatore assente o non supportato non confrontabile | Superato | Backend 51766ef; test fb44442; CI da acquisire |
-| API-026 | Integrità quantità confezione | Payload Offer | Omettere una sola tra quantità e unità oppure fornire quantità nulla/negativa | Payload incoerente rifiutato; nessun prezzo unitario stimato | Superato | Test fb44442/8f2471f; CI da acquisire |
+| API-026 | Integrità quantità confezione | Payload Offer | Omettere una sola tra quantità e unità oppure fornire quantità nulla/negativa | Payload incoerente rifiutato; nessun prezzo unitario stimato | Superato | Test fb44442/8f2471f; CI 52254260099 success |
 | MOB-008 | Prezzo confezione e unitario | Risposta API con packageQuantity/packageUnit e unitAmount/unit | Verificare scheda selezionata e card risultati con e senza quantità; provare ordinamento unitario su unità/valute omogenee ed eterogenee | Prezzo confezione sempre visibile; quantità e prezzo unitario mostrati solo se disponibili; ranking non confronta unità o valute differenti | Da eseguire | Mobile b70e7d6/28eac26/fbce6e1; Mobile CI 52254318336 success; device test finale |
 
 
