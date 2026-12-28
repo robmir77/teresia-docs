@@ -133,3 +133,10 @@ Modifiche da coprire nella campagna:
 - Cambiando insegna, la scheda del negozio precedentemente selezionato viene chiusa e le risposte dettaglio obsolete non devono riaprire contenuti non pertinenti.
 - Con zero o una sola insegna, i filtri non devono mostrare opzioni inutili.
 - Stato: **Da eseguire** nella campagna finale.
+
+### Casi aggiuntivi campagna finale — ricerca e accessibilità
+
+- Input ricerca accetta al massimo 160 caratteri, non applica autocorrezione e comunica allo screen reader i requisiti minimi.
+- I selettori del raggio annunciano il valore e lo stato selezionato.
+- Verificare che il comportamento resti coerente con i limiti OpenAPI e con tastiera/screen reader su entrambe le piattaforme.
+- Stato: **Da eseguire** nella campagna finale Fase 1.
