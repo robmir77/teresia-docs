@@ -282,3 +282,10 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 - Render Validation deploy dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato **LIVE** alle 08:25:45Z. Runtime: PostgreSQL 17.12 connesso, Flyway 1 migration validata, schema V1 up-to-date, Quarkus 3.40.2.1 avviato.
 - Due warning Vert.x BlockedThreadChecker hanno segnalato un blocco di circa 3 secondi su entrambi gli event-loop durante il bootstrap; non sono state trovate nuove occorrenze nella finestra successiva. Da monitorare, non equivale a un crash: Render ha marcato il deploy LIVE. Nessun test HTTP applicativo diretto eseguito.
+
+
+### Aggiornamento — 28 dicembre 2026, mapping diagnostica REST
+
+- Aggiunta OfferSourceStatusView per mappare i risultati interni dell'orchestratore al contratto OpenAPI SourceStatus, inclusi gli stati not_authorized e unavailable.
+- Il DTO espone solo diagnostica controllata, non eccezioni/provider internals. Test automatici aggiunti; CI da acquisire.
+- Commit backend 63bff75. Render auto-deploy dep-dcp1qha9lscs73dicmbg avviato (build_in_progress) dal push su main; il precedente deploy Validation resta LIVE finché quello nuovo non termina. Nessun deploy Production.
