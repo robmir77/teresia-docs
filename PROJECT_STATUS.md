@@ -335,3 +335,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Schema e dati Neon ricontrollati direttamente: 1 fonte DS49 APPROVED/enabled, 5 retailer ACTIVE, 0 operatori, 0 stores.
 - Restano da eseguire: verifica dettaglio negozio con record reale, test PostGIS su catalogo popolato, smoke test offerte (che deve rimanere fail-closed con G1 non superato), campagna manuale mobile.
 - Il tentativo di acquisizione del CSV DS49 non è riuscito per indisponibilità di accesso rete/DNS nell'ambiente; la scheda ufficiale documenta in alternativa la DataStore API CKAN. CAT-003 resta bloccato in attesa del CSV/export completo. Percentuali invariate: TER-01 25%, TER-04 50%, progetto 36%.
+
+
+### DS49 — CSV acquisito e profilato (28/12/2026)
+
+- File presente su `teresia-docs/main/download/ds49_commercio_esercizi_vicinato_sede_fissa.csv`; 28.387 record, 18 colonne.
+- 8.004 record con settore alimentare/ittico, ma solo 14 classificati ATECO come supermercati e 164 come minimercati; molti record non hanno ATECO o hanno classificazioni miste/anomale.
+- Backend V2 aggiunge una tabella di staging non pubblica per candidati, con conservazione del record originale e flag di qualità. CI 52264968732 superata; deploy Render Validation in corso di verifica.
+- Nessun record attivato in `stores`; G1 offerte live resta chiuso/fail-closed. CAT-003 e CAT-004 rimangono aperti.
