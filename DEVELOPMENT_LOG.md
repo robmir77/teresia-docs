@@ -314,3 +314,5 @@
 - Nessun dato, fonte o prezzo simulato aggiunto. CI da verificare; test manuale differito alla campagna finale.
 
 - Backend CI run **52247178309** sul commit `d03b7b9`: **success**. Mobile CI run **52248014089** sul commit `cd03f40`: ancora **in progress** al momento del controllo. La modifica mobile resta in attesa di esito automatico.
+
+- Mobile CI run **52248014089** sul commit `cd03f4031e3f4579b07040baac65779f5fca3153` completata con esito **success**. La correzione di presentazione dello stato offerte è coperta da TypeScript/Expo Doctor/export Android/audit secondo il workflow; test UI nativo ancora differito.
