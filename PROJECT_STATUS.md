@@ -164,3 +164,10 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Mobile commit `14e14e25e652a6c728177952d1e8ec37f76c424f`: gestione delle risposte asincrone obsolete; telefono/sito vengono mostrati solo per il negozio selezionato e solo se restituiti dall'API.
 - In caso di errore nel dettaglio, il riepilogo del negozio rimane disponibile.
 - Verifica manuale rinviata a fine Fase 1; nessuna percentuale aggiornata in assenza di test integrati.
+
+### Filtri insegna catalogo — 2026-12-28
+
+- Mobile commit `818fd884c6baf662886f90368ca4e053c0b49474`: chip di filtro generati dalle insegne effettivamente restituite dall'API; filtro coerente su marker e lista.
+- Mobile commit `057ba6aef56270bccbfac6220b8e9f20ed947b10`: cambio filtro resetta selezione e dettaglio, invalidando richieste asincrone precedenti.
+- Nessun elenco insegne statico o fittizio introdotto; se è presente una sola insegna, i chip non occupano spazio.
+- Test UI rinviati alla campagna finale Fase 1; percentuali restano invariate.
