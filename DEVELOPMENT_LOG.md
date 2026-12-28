@@ -267,3 +267,12 @@
 - Aggiornato Testbook: VIS-005 con CI Superata e verifica manuale Android/iOS ancora Da eseguire.
 - Percentuali invariate: design system **55%**, progetto complessivo **35%**.
 - Prossima sequenza: test UI su device, smoke test HTTP runtime OPS-007, completamento asset e qualificazione fonti retail G1. Nessun deploy produzione e nessun dato retail non autorizzato.
+
+## 2026-12-28 — Tranche layout mobile e hardening API
+
+- Mobile `218a3718b056e315d065f8ce70c83b93253f8077`: campo ricerca a tutta larghezza, pulsanti Cerca prezzi/Negozi in riga dedicata; pannello risultati trasformato in ScrollView con altezza massima per preservare la mappa.
+- Mobile `4dd4cc370d1729ab0691f7bd205c5e48a7f0b8f2`: label accessibili per ChoiceChip e StoreResultCard, hint di azione e live region per InlineStatus.
+- Backend `d03b7b975ff55ae29557671e7eaf58509d02809f`: hardening parametri `/api/v1/offers/map` in linea con OpenAPI; aggiunti controlli finitezza numerica, lunghezza query, ordinamento, numero filtri retailer.
+- Nessun test manuale eseguito: per decisione utente saranno consolidati a fine Fase 1. La CI automatica resta attiva sui commit.
+- Nessuna fonte live attivata, nessun prezzo dimostrativo e nessun deploy produzione.
+- Percentuali invariate: progetto **35%**, design system **55%**.
