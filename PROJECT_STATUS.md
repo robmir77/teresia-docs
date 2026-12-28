@@ -293,3 +293,15 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Backend CI run 52256615417 sul commit 63bff75: **success** (job verify e tutti gli step verdi); API-029 superato.
 - Render Validation dep-dcp1qha9lscs73dicmbg sul commit 63bff75 terminato **LIVE** alle 08:28:04Z tramite auto-deploy su main. Nessun nuovo warning Vert.x BlockedThreadChecker nella finestra log immediatamente successiva.
 - Il DTO REST dei source status è distribuito, ma non è ancora collegato all'endpoint offerte. /api/v1/offers/map continua a restare fail-closed 503 finché G1 non è superato; nessun provider live attivo.
+
+
+## Tranche offerte REST — 28 dicembre 2026 (in verifica CI)
+
+- Backend main: `6704843dbd0ffecf95d24cc1835a933fdfe5174e`.
+- Collegati orchestratore, catalogo PostGIS e risposta REST `/api/v1/offers/map`.
+- Ogni offerta mantiene il proprio sourceId; viene restituita solo se store UUID e retailerKey corrispondono a un punto vendita attivo, con coordinate verificate e fonte catalogo approvata, entro il raggio richiesto.
+- La distanza è calcolata in PostGIS e dichiarata come `straight_line`. Ordinamenti distinti per prezzo/valuta, prezzo unitario/unità+valuta e distanza.
+- Payload REST include prezzo confezione, prezzo unitario normalizzato, quantità, validità, condizioni, loyalty, provenienza, stato fonti e completezza.
+- Il 503 resta attivo quando non esistono fonti autorizzate; se il gate è aperto ma le fonti non sono disponibili, include gli stati sintetici delle fonti.
+- Test di assemblaggio con adapter/repository sintetici aggiunto. Backend CI run 52258876564: in corso al momento dell'aggiornamento.
+- Non sono stati aggiunti feed reali, dati demo o credenziali. G1 resta aperto. Test PostGIS runtime e manuali ancora da eseguire; percentuali non modificate.

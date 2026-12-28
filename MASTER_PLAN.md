@@ -290,3 +290,15 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 - **CI mapping REST fonti:** Backend CI run 52256615417 sul commit 63bff75 completata con esito success. Il DTO OfferSourceStatusView è verificato per success, not_authorized e unavailable.
 - Deploy Render Validation dep-dcp1qha9lscs73dicmbg sul commit 63bff75 terminato LIVE alle 08:28:04Z. Nessun nuovo warning BlockedThreadChecker rilevato nella finestra immediatamente successiva al bootstrap.
+
+
+## 2026-12-28 — Contratto REST offerte collegato (in verifica CI)
+
+- Backend `6704843dbd0ffecf95d24cc1835a933fdfe5174e` su `main`: collegato l'orchestratore alla route `GET /api/v1/offers/map` tramite `OfferMapSearchService`.
+- L'orchestratore mantiene l'identità della fonte accanto a ogni offerta aggregata (`SourcedOffer`), evitando di perdere la provenienza durante il merge.
+- L'associazione offerta–negozio è fail-closed: UUID negozio, `retailerKey`, stato attivo, fonte catalogo abilitata/approvata, coordinate verificate e raggio vengono controllati insieme da una query PostGIS. Le offerte non associate non vengono restituite.
+- Distanza in metri e tipo `straight_line` provengono dal catalogo PostGIS. Ordinamento prezzo raggruppa per valuta; prezzo unitario raggruppa per unità di riferimento e valuta; distanza ordina per metri. Valori mancanti restano in coda.
+- La risposta 200 proietta prodotto, prezzo confezione, prezzo unitario normalizzato, quantità/unità, validità, condizioni, loyalty, fonte, timestamp, negozio e distanza. Le risposte parziali segnalano `completeness=partial`.
+- Le risposte 503 possono includere la diagnostica sintetica delle fonti. Il gate `teresia.sources.live.enabled=false` resta invariato; nessun adapter non autorizzato viene invocato e nessuna offerta demo viene introdotta.
+- Aggiunto test automatico di assemblaggio del contratto con adapter e repository sintetici. CI Backend run **52258876564** avviata, esito ancora da verificare.
+- Percentuali TER-05/TER-08 e avanzamento complessivo **invariati** fino a CI e verifica runtime. Il test SQL PostGIS contro catalogo reale e i test manuali restano da eseguire.

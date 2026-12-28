@@ -239,3 +239,16 @@ Modifiche da coprire nella campagna:
 | API-029 | Mapping stato fonti REST | OfferSourceStatusView e SourceStatus dell'orchestratore | Mappare fonti success, partial, unavailable e not_authorized | Valori e campi allineati allo schema OpenAPI SourceStatus; nessun dettaglio eccezione esposto | Superato | Backend commit 63bff75; CI 52256615417 success |
 
 - API-029: test automatici OfferSourceStatusViewTest Superati nella Backend CI run 52256615417 (commit 63bff75). DTO REST non ancora invocato dalla route pubblica.
+
+
+## API offerte — contratto completo (tranche 28/12/2026)
+
+| ID | Area | Prerequisiti / scenario | Passi automatici | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| API-030 | Associazione offerta–negozio | Adapter sintetico; store con retailerKey corrispondente e store mismatch | Assemblare risultati con UUID valido, retailer corretto e retailer errato | Solo l'offerta associata a negozio verificato è restituita; mismatch escluso e completezza parziale | Da eseguire | Backend commit 6704843; OfferMapSearchServiceTest |
+| API-031 | Distanza e ordinamenti | Negozi sintetici con distanze PostGIS note | Ordinare per distanza, prezzo e prezzo unitario | Distanza crescente; prezzo per valuta; unit price per unità di riferimento e valuta | Da eseguire | Backend commit 6704843; OfferMapSearchServiceTest |
+| API-032 | Stato e copertura fonti | Adapter successivo/parziale/non autorizzato/non configurato | Verificare mapping SourceStatus e risposta 503 diagnostica | Stati REST ammessi, latenza/checkedAt/resultCount/coverageNote; nessun dettaglio eccezione | Da eseguire | Backend commit 6704843; OfferSourceStatusViewTest + route |
+| API-033 | Prezzo e promozione | Offerta con quantità netta, validità, condizioni e loyalty | Assemblare il DTO REST e verificare i campi | Prezzo confezione distinto dal prezzo unitario; validità/condizioni/loyalty fedeli alla fonte | Da eseguire | Backend commit 6704843; OfferMapSearchServiceTest |
+| API-034 | Contratto completo | Adapter e repository sintetici; gate live attivo solo nel test | Eseguire assemblaggio servizio completo e test route fail-closed | Schema LiveMapResponse coerente; fonte sempre associata; risultati filtrati; gate produzione invariato | Da eseguire | Backend commit 6704843; OfferMapSearchServiceTest + OffersMapResourceTest |
+
+Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel test. Non validano ancora la query PostGIS contro un catalogo popolato; lo smoke test DB/runtime e la campagna manuale restano separati. La CI 52258876564 è in corso.

@@ -430,3 +430,17 @@
 - Backend CI run 52256615417 sul commit 63bff75 completata con esito success; test OfferSourceStatusViewTest superati.
 - Render Validation deploy dep-dcp1qha9lscs73dicmbg terminato LIVE alle 08:28:04Z tramite auto-deploy su main. Nessun nuovo warning Vert.x BlockedThreadChecker nella finestra immediatamente successiva al bootstrap.
 - Il DTO OfferSourceStatusView è distribuito ma non collegato alla route pubblica; l'endpoint offerte resta fail-closed 503 e nessuna fonte reale è attiva.
+
+
+## 2026-12-28 — Collegamento end-to-end del contratto offerte REST
+
+- Backend commit `6704843dbd0ffecf95d24cc1835a933fdfe5174e` su `main`.
+- `OfferSearchOrchestrator` conserva il sourceId/sourceName/timestamp per ogni offerta aggregata (`SourcedOffer`).
+- `StoreCatalogRepository.findVerifiedOfferStore` risolve il negozio solo con retailer key corrispondente, store attivo, coordinate verificate, fonte catalogo abilitata e diritti catalogo approvati; PostGIS applica raggio e distanza.
+- `OfferMapSearchService` assembla il contratto REST completo, applica gli ordinamenti per prezzo, prezzo unitario o distanza e scarta le offerte prive di associazione verificata.
+- `OfferPriceView` ora espone prezzo confezione, valuta, prezzo unitario normalizzato, unità e requisito loyalty. La risposta include validità, condizioni, fonte, timestamp, distanza e completezza.
+- `OffersMapResource` usa il servizio; il gate `teresia.sources.live.enabled=false` resta chiuso. Le risposte 503 includono stati fonte sintetici quando disponibili.
+- Aggiunto `OfferMapSearchServiceTest` con adapter e repository sintetici: associazione/mismatch retailer, ordinamento unitario e geografico, prezzo, validità, condizioni e provenienza.
+- Aggiornato OpenAPI: la risposta ApiError può includere l'array opzionale `sources`.
+- Backend CI run 52258876564: in corso al momento della registrazione. Nessuna CI dichiarata superata e nessun dato retail live/demo aggiunto.
+- G1 resta bloccante; nessuna fonte reale abilitata. Percentuali di progetto invariate fino a CI e verifica PostGIS runtime.
