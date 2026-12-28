@@ -254,3 +254,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 - Ultima Mobile CI: run 52254641618 sul commit 82df858 superata; TypeScript, Expo Doctor, export Android e audit dipendenze verdi.
 - Log Render Validation del deploy automatico: Quarkus 3.40.2.1 avviato, connessione PostgreSQL 17.12, Flyway V1 validata e schema up-to-date. Render ha marcato il servizio LIVE. È presente un singolo warning Vert.x blocked-thread durante l'avvio; da monitorare, non è stato osservato un errore di startup. Smoke test HTTP applicativi restano aperti.
+
+
+### Aggiornamento — 28 dicembre 2026, proiezione prezzo REST
+
+- Aggiunta OfferPriceView nel backend per proiettare in modo sicuro il prezzo confezione e il prezzo normalizzato nel formato atteso da OpenAPI.
+- La proiezione espone unitAmount/unit come €/kg, €/l, €/pz, €/m o €/m² solo quando la normalizzazione è possibile; altrimenti i campi restano null.
+- Test automatici aggiunti per quantità netta, denominatore quotato e dati mancanti. Backend CI run 52255002761 avviata, esito da acquisire.
+- Non collegata ancora all'endpoint pubblico; /api/v1/offers/map resta 503 fail-closed. Nessun provider attivato, nessuna persistenza, nessun deploy Production.
