@@ -21,7 +21,7 @@ Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e all
 | Requisiti prodotto e API | PRD, UX flows, dizionario dati e OpenAPI preliminare presenti; validazione tooling/allineamento ancora aperti | **75%** |
 | Fonti dati e diritti | Dieci piste mappate; feed, licenze e modalità d'interrogazione live non qualificati | **20%** |
 | UX e flussi map-first | Flusso primario e stati documentati; prototipo parziale implementato, validazione utente/device aperta | **75%** |
-| Backend Quarkus | API catalogo PostGIS e CI backend run 52254260099 superata; Render deploy automatico dep-dcp1jba9lscs73di3p00 in aggiornamento; Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
+| Backend Quarkus | API catalogo PostGIS e CI backend run 52254260099 superata; Render deploy automatico dep-dcp1jba9lscs73di3p00 LIVE; Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
 | Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; prezzo confezione/unitario e sort unitario aggiunti; Mobile CI run 52254318336 superata; build nativa e test device aperti | **65%** |
 | CI/CD e ambienti | CI backend/mobile verde, Neon e Render LIVE; build nativa, backup/retention e monitoraggio da completare | **85%** |
 | Testbook e qualità | Casi API/catalogo e operativi registrati; smoke test HTTP, device, E2E e campagna completa ancora da eseguire | **30%** |
