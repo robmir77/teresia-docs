@@ -306,3 +306,19 @@ Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel
 - ATECO `47.11.40 - Minimercati`: 164 record, 3 senza coordinate; le descrizioni/settorI includono casi non coerenti con un minimarket, quindi non sono attivabili in blocco.
 - I controlli di indirizzo/coordinate rilevano numerose co-occorrenze; non vengono eliminate automaticamente perché più unità possono condividere civico o punto cartografico.
 - Nessun record DS49 viene inserito direttamente in `stores` finché insegna, operatività, coordinate e pertinenza commerciale non sono verificate.
+
+
+### Esecuzione CAT-006 / CAT-008 — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Passi automatici | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| CAT-006 | Migration e import staging DS49 | Backend V2 deployata e CSV ufficiale disponibile su docs/main | Verificare tabella; importare record alimentari con source_ref univoco, raw_record e flag; controllare conteggi | 8.004 candidati conservati solo in staging, tutti PENDING_REVIEW; nessuna promozione automatica | Superato | Neon SQL 28/12/2026; 8.004 inseriti; source id c093238b-ba00-4345-a806-cc13d6121357; Render dep-dcp2jp15efls73fhm6v0 LIVE; CI 52264968732 success |
+| CAT-008 | Geografia PostGIS dei candidati | Staging DS49 popolato; coordinate originali valide o mancanti | Verificare trigger geography, conteggio location e calcolo ST_Distance da Piazza Duomo | 7.884 location valorizzate, 120 NULL per coordinate mancanti; ST_Distance restituisce distanze coerenti; nessun record promosso | Superato | Neon SQL 28/12/2026; 7.884 spatial_candidates; query nearest 5 eseguita |
+
+Registro esecuzioni:
+| Data | Test ID | Esito | Versione / commit | Evidenza | Note |
+|---|---|---|---|---|---|
+| 2026-12-28 | CAT-005 | Superato | CSV DS49 in teresia-docs/main | 28.387 righe; 8.004 candidati alimentari profilati | Non equivale a supermercati verificati |
+| 2026-12-28 | CAT-006 | Superato | Backend 8b004ffd; Render dep-dcp2jp15efls73fhm6v0 | 8.004 righe inserite in store_import_candidates; tutte PENDING_REVIEW | stores resta 0 |
+| 2026-12-28 | CAT-008 | Superato | Neon DB teresia | 7.884 geography valorizzate; 120 senza coordinate; ST_Distance eseguita | Verifica solo staging, non nearby pubblico |
+
