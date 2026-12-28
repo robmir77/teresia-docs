@@ -390,3 +390,11 @@
 
 - Ultima rifinitura mobile commit 82df858: etichette esplicite per prezzo confezione e prezzo unitario, quantità/denominatore non supportati dichiarati correttamente. Mobile CI run 52254641618 completata con esito success (TypeScript, Expo Doctor, export Android e audit dipendenze).
 - Log Render del deploy Validation dep-dcp1jba9lscs73di3p00: Quarkus 3.40.2.1 avviato, PostgreSQL 17.12 connesso, Flyway V1 validata e schema aggiornato; servizio LIVE. Un warning Vert.x blocked-thread è apparso durante il binding iniziale del server; da monitorare. Gli endpoint HTTP applicativi non sono stati testati direttamente.
+
+
+## 2026-12-28 — Proiezione prezzo per il contratto REST
+
+- Aggiunta OfferPriceView come proiezione transitoria del prezzo per la risposta REST: prezzo confezione e valuta rimangono separati dal prezzo unitario normalizzato.
+- La proiezione usa Offer.normalizedUnitPrice() e restituisce unitAmount/unit in forma di riferimento (€/kg, €/l, €/pz, €/m o €/m²). Denominatori mancanti/non supportati producono campi null, senza stime.
+- Aggiunti test per calcolo da quantità netta, conversione di un denominatore esplicito e assenza di prezzo unitario quando i dati mancano.
+- Il DTO non è ancora collegato all'endpoint /api/v1/offers/map; G1 resta aperto e l'endpoint continua a rispondere fail-closed 503. CI backend da acquisire.
