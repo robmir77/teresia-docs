@@ -529,3 +529,16 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Prezzi considerati nazionali; `storeId=null` e quindi nessuna offerta Lidl viene mostrata sulla mappa fino a prova di scope per filiale.
 - Rights registry: fonte `lidl` ancora `enabled=false`, `rights_status=PENDING`, 0 grant PRICE APPROVED. Gate globale live OFF. Nessun prezzo scaricato.
 - CI per i commit Lidl in corso; attendere il run sul commit più recente prima di considerare la tranche validata.
+
+
+### ALDI Italia — adapter iniziale e interpretazione canale vendita (28/12/2026)
+
+- Il project owner riferisce conferma ALDI e fornisce l'endpoint diretto https://asl.api.aldi.it/commerce/v3/product-search-suggestion con parametri serviceType=walk-in, q e servicePoint, più un payload JSON reale per la ricerca latte.
+- Neon Validation: fonte aldi, ID b51d5c53-41e5-42ca-893b-1d459c5b3fb4, enabled=false, rights_status=PENDING; nessun grant PRICE APPROVED. La conferma riferita non sostituisce l'archiviazione della comunicazione scritta e del relativo perimetro downstream.
+- Backend main: aggiunti AldiProductSearchParser, AldiOfferSourceAdapter e test JUnit. Il parser converte gli importi numerici in centesimi, conserva SKU come identificativo fonte (non GTIN), marca, prezzo precedente testuale, prezzo unitario esplicito, confezione, data di disponibilità e flag di canale.
+- Chiarimento del project owner: notForSale=true indica non acquistabile online, non non vendibile in negozio. Il parser conserva il flag ma non esclude per questo i prodotti dalla proiezione di prezzo fisico; esclude solo prodotti dismessi o astratti. La disponibilità fisica e il prezzo applicabile alla filiale devono comunque essere confermati.
+- Il payload di esempio non fornisce un ID Teresia di negozio. servicePoint=H371 è configurazione obbligatoria ma non viene tradotta in uno store senza evidenza ufficiale; storeId=null mantiene i risultati fuori dalla mappa.
+- L'endpoint è un suggerimento/ricerca, non un catalogo completo: il parser marca sempre complete=false. Paginazione e semantica di copertura non sono ancora verificate.
+- Configurazione ALDI_SEARCH_URL e ALDI_SERVICE_POINT con default disabled; nessuna chiamata ALDI eseguita dal backend, nessun prezzo persistito, global gate teresia.sources.live.enabled=false invariato.
+- CI run 52283193384 sul commit e91d2b8 queued al momento dell'aggiornamento; attendere esito prima di dichiarare la tranche superata. Nessun deploy Validation dichiarato.
+- TER-05 resta al 12% e overall al 38%: adapter iniziale e fixture sono deliverable parziali, mentre G1, autorizzazione scritta, paginazione, store mapping e prova runtime restano aperti.
