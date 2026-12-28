@@ -142,3 +142,14 @@ Prossime verifiche G1:
 - Deploy verificato LIVE: `dep-dcp3camt77fs73a6ce1g`. La chiamata al catalogo non consuma crediti; non è stata effettuata alcuna ricerca prodotto.
 - G1 resta aperto: il provider non concede diritti retailer upstream. Occorre qualificare i termini delle tre insegne incluse e la semantica dei singoli prezzi (`sourceKind`, `locationStatus`, `priceChannel`, `pricingScope`) prima di esporre offerte. Prezzi online/CAP/zone/nazionali non vanno associati a una filiale fisica.
 - Prossimo step: implementare adapter con query esclusivamente shopper-initiated, `require_exact` dove supportato, nessuna persistenza prezzi, filtro anti-sample e provenance completa. La prima ricerca controllata `latte` è pianificata nel test SRC-002 e consumerà un credito del piano gratuito.
+
+
+## Gate upstream — verifica preliminare (28/12/2026)
+
+La copertura Free è limitata a Esselunga, Lidl e Aldi, ma la disponibilità tecnica non equivale a una licenza di redistribuzione. AZ Labs dichiara di non avere accordi con i retailer e di non poter trasferire i relativi diritti.
+
+- **Esselunga:** la descrizione ufficiale dell'app Esselunga OnLine pubblicata sull'App Store dichiara che riproduzione, pubblicazione e distribuzione dei contenuti originali sono vietate senza consenso scritto. Considerare la fonte bloccata fino a consenso scritto esplicito per l'uso Teresia.
+- **Lidl:** la pagina legale identifica Lidl Italia come gestore del sito e responsabile delle promozioni; non è stata individuata in questa verifica una licenza che autorizzi Teresia a riprodurre/redistribuire i dati. Stato: non verificato, quindi bloccato.
+- **ALDI:** le pagine ufficiali espongono volantini e promozioni e precisano che disponibilità e validità possono variare per punto vendita; non è stata individuata in questa verifica una licenza che autorizzi Teresia a redistribuire il feed. Stato: non verificato, quindi bloccato.
+
+**Decisione tecnica:** non eseguire la ricerca prodotto `latte` e non consumare crediti finché il gate upstream non è risolto. Non abilitare l'adapter e mantenere `teresia.sources.live.enabled=false`. Percorso prioritario: richiesta di autorizzazione scritta ai retailer oppure selezione di una fonte che documenti diritti downstream sufficienti. La prova tecnica AZ Labs resta utile ma non abilita la pubblicazione.
