@@ -248,3 +248,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - API-019…API-026 registrati come Superato per la parte automatizzata; test manuale MOB-008 e verifica device restano Da eseguire.
 - Render risulta configurato con autoDeploy=yes/commit su main. Il commit backend ha generato automaticamente il deploy dep-dcp1jba9lscs73di3p00, ancora update_in_progress all'ultimo controllo. Nessun deploy manuale è stato richiesto; disattivare l'auto-deploy dal Dashboard prima di altre modifiche da mantenere non distribuite.
 - G1 resta aperto; nessun provider live attivo, nessuna offerta persistita, endpoint /api/v1/offers/map ancora fail-closed 503. Avanzamento complessivo invariato al 35%.
+
+
+- Correzione deploy: il deploy Render automatico dep-dcp1jba9lscs73di3p00 sul commit 9483997 è terminato **LIVE** alle 08:12:56Z. È un deploy dell'ambiente Validation attivato automaticamente da autoDeploy=yes su main; nessun deploy Production o comando manuale. Il fatto che Render lo abbia marcato LIVE non sostituisce gli smoke test HTTP, ancora aperti.
