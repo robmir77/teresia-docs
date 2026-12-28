@@ -158,3 +158,11 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Il filtro è applicato coerentemente sia ai marker della mappa sia alla lista, senza inventare categorie o opzioni non presenti nel catalogo.
 - Il cambio filtro azzera la selezione/dettaglio precedente e invalida eventuali richieste dettaglio ancora in corso.
 - Il filtro è client-side sui risultati del catalogo già ricevuti; la query server-side `retailer` resta disponibile per ottimizzazioni future quando il volume dati lo richiederà.
+
+### Ricognizione fonti e rifiniture ricerca — 28 dicembre 2026
+
+- Aggiunta al mobile la lunghezza massima del testo di ricerca coerente con OpenAPI (160 caratteri), disattivata la correzione automatica e aggiunto un hint accessibile.
+- I controlli raggio espongono label e stato selezionato agli screen reader.
+- QBerg/QPoint FLYER qualificato documentalmente come lead commerciale da contattare, non come fonte disponibile: nessuna API, licenza consumer downstream, copertura Milano o pricing confermati dalle pagine pubbliche.
+- Geoapify: aggiornata valutazione di prezzi/quote e opzione endpoint EU; DPA e condizioni contrattuali effettive da verificare prima di un test con dati reali.
+- G1 resta aperto. Non sono stati creati account, API key o contatti commerciali; nessun dato retail acquisito.
