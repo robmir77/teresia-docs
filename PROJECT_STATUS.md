@@ -22,7 +22,7 @@ Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e all
 | Fonti dati e diritti | Dieci piste mappate; feed, licenze e modalità d'interrogazione live non qualificati | **20%** |
 | UX e flussi map-first | Flusso primario e stati documentati; prototipo parziale implementato, validazione utente/device aperta | **75%** |
 | Backend Quarkus | API catalogo PostGIS e CI backend run 52254260099 superata; Render deploy automatico dep-dcp1jba9lscs73di3p00 LIVE; Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
-| Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; prezzo confezione/unitario e sort unitario aggiunti; Mobile CI run 52254318336 superata; build nativa e test device aperti | **65%** |
+| Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; prezzo confezione/unitario e sort unitario aggiunti; Mobile CI run 52254641618 superata (commit 82df858); build nativa e test device aperti | **65%** |
 | CI/CD e ambienti | CI backend/mobile verde, Neon e Render LIVE; build nativa, backup/retention e monitoraggio da completare | **85%** |
 | Testbook e qualità | Casi API/catalogo e operativi registrati; smoke test HTTP, device, E2E e campagna completa ancora da eseguire | **30%** |
 
@@ -251,3 +251,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 
 - Correzione deploy: il deploy Render automatico dep-dcp1jba9lscs73di3p00 sul commit 9483997 è terminato **LIVE** alle 08:12:56Z. È un deploy dell'ambiente Validation attivato automaticamente da autoDeploy=yes su main; nessun deploy Production o comando manuale. Il fatto che Render lo abbia marcato LIVE non sostituisce gli smoke test HTTP, ancora aperti.
+
+- Ultima Mobile CI: run 52254641618 sul commit 82df858 superata; TypeScript, Expo Doctor, export Android e audit dipendenze verdi.
+- Log Render Validation del deploy automatico: Quarkus 3.40.2.1 avviato, connessione PostgreSQL 17.12, Flyway V1 validata e schema up-to-date. Render ha marcato il servizio LIVE. È presente un singolo warning Vert.x blocked-thread durante l'avvio; da monitorare, non è stato osservato un errore di startup. Smoke test HTTP applicativi restano aperti.
