@@ -287,3 +287,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Aggiunta OfferSourceStatusView che traduce gli stati interni dell'orchestratore nei valori previsti da OpenAPI: success, partial, unavailable, not_authorized.
 - Espone solo metadati operativi (id/nome, timestamp, latenza, conteggio, nota copertura), senza dettagli delle eccezioni interne.
 - Test automatici aggiunti; backend CI run da acquisire. DTO non ancora collegato alla route pubblica; nessuna fonte reale abilitata.
+
+- **CI mapping REST fonti:** Backend CI run 52256615417 sul commit 63bff75 completata con esito success. Il DTO OfferSourceStatusView è verificato per success, not_authorized e unavailable.
+- Deploy Render Validation dep-dcp1qha9lscs73dicmbg sul commit 63bff75 terminato LIVE alle 08:28:04Z. Nessun nuovo warning BlockedThreadChecker rilevato nella finestra immediatamente successiva al bootstrap.
