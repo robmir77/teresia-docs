@@ -641,3 +641,14 @@
 - La richiesta web diretta agli URL non è riuscita nel browser di sviluppo; non è stata eseguita alcuna query prodotto aggiuntiva. Nessun adapter, nessuna query automatica e nessuna persistenza di prezzi sono stati attivati.
 - Verificato Render Validation deploy `dep-dcp3tpg3o20c739revp0` LIVE sul backend `2ea4043`; Neon SQL conferma `source_data_rights` e `catalog_sources.source_key`.
 - Il gate globale `teresia.sources.live.enabled=false` resta OFF. DAT-010 e DAT-013 possono essere marcati Superato per schema e migrazione; test di autorizzazione Esselunga e integrazione restano aperti.
+
+## 2026-12-28 — prima implementazione Esselunga adapter
+
+- Creati `EsselungaDigitalGridParser` e `EsselungaOfferSourceAdapter` nel backend.
+- Parser: prezzo base `prezzo`, promo solo se prezzo e intervallo temporale sono validi; descrizione e percentuale conservate come condizioni. Il campo `code` non viene usato come EAN/GTIN. Il risultato non riceve `storeId`.
+- Adapter: usa solo endpoint HTTPS su host/path Esselunga consentiti, timeout HTTP, redirect disabilitati, content-type JSON verificato; ricerca testuale locale sulla pagina ricevuta e incompletezza dichiarata quando il totale upstream supera gli elementi ricevuti.
+- Aggiunta configurazione `ESSELUNGA_DIGITAL_GRID_ENDPOINT` default `disabled`. Global gate resta OFF.
+- Aggiunto scope retailer dell'adapter e autorizzazione least-privilege per Esselunga anche quando la richiesta mobile non seleziona un'insegna.
+- Neon Validation: catalog_sources Esselunga registrata con ID `2ae77614-4b8d-4571-9a24-f3adaef63870`, `enabled=false`, `rights_status=PENDING`; query conferma 0 grant PRICE APPROVED.
+- CI ha identificato e isolato un problema di startup Quarkus dovuto a proprietà endpoint stringa vuota. Fix con sentinel `disabled` pushato; run sul commit `7961e94` pending.
+- Non è stata eseguita alcuna chiamata all'endpoint Esselunga; nessun dato è stato raccolto o memorizzato. Il connettore non può ancora produrre risultati mappa perché manca l'identità di filiale.
