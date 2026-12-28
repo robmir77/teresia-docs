@@ -215,3 +215,12 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Unità mancanti, ambigue, non positive o non riconosciute restano non confrontabili; nessuna conversione presunta tra confezioni o quantità ignote.
 - La logica è una fondazione di dominio isolata: non modifica l'endpoint offerte, non attiva fonti e non supera G1.
 - Test automatici aggiunti per equivalenze metriche, separazione pezzi/massa/volume e input non validi. Test manuali restano differiti.
+
+
+### Regola di dominio — prezzo confezione e prezzo unitario di riferimento
+
+- Ogni risultato del comparatore deve mantenere distinti il **prezzo della confezione** e il **prezzo per unità di riferimento**.
+- Regole standard Teresia: massa → €/kg; volume → €/l; conteggio → €/pz; lunghezza → €/m; superficie → €/m², quando la quantità netta è dichiarata e l'unità è supportata.
+- Il prezzo di riferimento si calcola dal prezzo effettivo della confezione diviso la quantità netta normalizzata. Non si deduce la quantità dal nome commerciale o da una confezione non specificata.
+- I confronti sono ammessi solo tra stessa dimensione fisica e stessa valuta. Dati mancanti, unità incompatibili o quantità ambigue producono prezzo unitario non disponibile, mai un valore stimato.
+- Esempio: 500 g a 2,00 € → 4,00 €/kg; 750 g a 2,70 € → 3,60 €/kg. Entrambi i prezzi (2,00 €/2,70 € e 4,00 €/kg/3,60 €/kg) restano visibili.
