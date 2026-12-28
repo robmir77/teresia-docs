@@ -177,3 +177,5 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Test manuali invariati e rinviati alla campagna finale; la CI del nuovo commit mobile deve ancora essere verificata.
 
 - Verifica CI tranche: Backend CI run **52247178309** sul commit `d03b7b9` completata con esito **success**. Mobile CI run **52248014089** sul commit `cd03f40` è ancora **in progress** al momento dell'aggiornamento.
+
+- Aggiornamento CI: mobile run **52248014089** sul commit `cd03f4031e3f4579b07040baac65779f5fca3153` completata con esito **success**. Restano rinviate le verifiche manuali su dispositivo.
