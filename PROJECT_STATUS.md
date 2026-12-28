@@ -148,3 +148,12 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - La CI della tranche `StoreResultCard` / `InlineStatus` è chiusa; VIS-005 resta Da eseguire per verifica manuale Android/iOS (resa delle schede, stati, selezione, font scaling, touch target e safe area).
 - Avanzamento visuale confermato **55%**; avanzamento complessivo confermato **35%**. Nessuna variazione percentuale: restano aperti device test, smoke test HTTP, asset tecnici e G1 fonti retail.
 - Prossime priorità: (1) verifica UI su device e OPS-007 smoke test runtime; (2) completamento design system e asset launcher/splash; (3) qualificazione fonti autorizzate per G1. Nessun prezzo/demo data, scraping o deploy produzione.
+
+### Aggiornamento 2026-12-28 — sviluppo continuo Fase 1
+
+- Mobile commit `218a3718b056e315d065f8ce70c83b93253f8077`: ricerca riprogettata con input full-width e azioni affiancate; pannello risultati scrollabile per non comprimere la mappa.
+- Mobile commit `4dd4cc370d1729ab0691f7bd205c5e48a7f0b8f2`: accessibilità migliorata per chip, schede risultato e feedback inline.
+- Backend commit `d03b7b975ff55ae29557671e7eaf58509d02809f`: validazione query, coordinate finite, raggio, sort, filtri retailer e limit allineata a OpenAPI.
+- Test manuali spostati a fine Fase 1 su richiesta utente; restano registrati come Da eseguire. CI automatica continua sui commit.
+- Ricerca offerte continua a rispondere fail-closed quando non ci sono fonti commerciali autorizzate; nessun prezzo inventato.
+- Percentuali invariate: progetto complessivo **35%**, design system **55%**. Nessun gate di test manuale o rilascio dichiarato chiuso.
