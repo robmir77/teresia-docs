@@ -386,3 +386,7 @@
 
 
 - Aggiornamento deploy: Render ha terminato dep-dcp1jba9lscs73di3p00 con stato LIVE alle 08:12:56Z sul commit 9483997. L'evento è stato provocato dall'auto-deploy configurato su main, non da un deploy manuale. L'ambiente Validation è aggiornato; non è stata eseguita promozione Production. Restano da verificare direttamente gli endpoint HTTP e va disabilitato autoDeploy prima delle prossime tranche che non devono essere distribuite.
+
+
+- Ultima rifinitura mobile commit 82df858: etichette esplicite per prezzo confezione e prezzo unitario, quantità/denominatore non supportati dichiarati correttamente. Mobile CI run 52254641618 completata con esito success (TypeScript, Expo Doctor, export Android e audit dipendenze).
+- Log Render del deploy Validation dep-dcp1jba9lscs73di3p00: Quarkus 3.40.2.1 avviato, PostgreSQL 17.12 connesso, Flyway V1 validata e schema aggiornato; servizio LIVE. Un warning Vert.x blocked-thread è apparso durante il binding iniziale del server; da monitorare. Gli endpoint HTTP applicativi non sono stati testati direttamente.
