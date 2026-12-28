@@ -16,7 +16,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri | **0%** | Non avviata: dipende dal gate G1 e dai diritti sulle fonti |
 | TER-06 | Preferiti e personalizzazione | Preferiti, impostazioni e privacy; eventuale account Fase 2 | **0%** | Non avviata; registrazione esclusa dalla Fase 1 |
 | TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione | **0%** | Non avviata |
-| TER-08 | Comparatore prezzi | Confronto live sulla mappa per prodotto equivalente, prezzo unitario, distanza e condizioni | **5%** | Solo fondazioni UX/map-first; comparazione reale subordinata a TER-05/G1 |
+| TER-08 | Comparatore prezzi | Confronto live sulla mappa per prodotto equivalente, prezzo unitario, distanza e condizioni | **10%** | Fondazioni di normalizzazione e proiezione prezzo unitario, UI mobile e ordinamento omogeneo implementati e CI verificata; confronto live subordinato a TER-05/G1 |
 | TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | **20%** | CI e test automatici iniziali verdi; campagna E2E, sicurezza e device non eseguita |
 | TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | **0%** | Non avviata; nessun rilascio pilot autorizzato |
 
@@ -265,3 +265,5 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - **Deploy Validation aggiornato:** Render dep-dcp1lji9lscs73di6jvg sul commit backend fa48925 terminato **LIVE** alle 08:17:31Z tramite auto-deploy new_commit. Nessuna promozione Production. Il deploy non implica che l'endpoint offerte sia attivo: G1 resta aperto e la route continua a restituire 503 fail-closed.
+
+- TER-08 aggiornato dal 5% al **10%** per le fondazioni verificabili di normalizzazione, DTO e UI mobile con CI verde; non implica disponibilità di confronto live, che resta bloccata da G1.
