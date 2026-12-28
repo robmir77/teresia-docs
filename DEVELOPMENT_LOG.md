@@ -290,3 +290,11 @@
 - `teresia-mobile` commit `057ba6aef56270bccbfac6220b8e9f20ed947b10`: cambio filtro invalida richieste dettaglio pendenti e resetta la selezione negozio.
 - Nessuna opzione statica o negozio dimostrativo aggiunto.
 - Verifiche manuali rinviate alla campagna finale Fase 1.
+
+## 2026-12-28 — Ricognizione fonti commerciali e geospatial
+
+- Consultata la documentazione pubblica ufficiale QBerg: QPoint FLYER dichiara monitoraggio continuativo/quasi real-time dei volantini GDO/GDS, con prodotti, prezzi e meccaniche promozionali; non risultano pubblicati nelle pagine esaminate API, licenza downstream consumer, copertura Milano o prezzi.
+- Registrato QBerg come lead commerciale da contattare, non come fonte approvata. Aggiornata checklist con richieste tecniche/legali e criteri G1.
+- Aggiornata valutazione Geoapify: 3.000 crediti/giorno nel Free, fino a 5 req/s; API 10 a $59/mese per 10.000 crediti/giorno; geocoding 1 credito/richiesta; verificare DPA e endpoint EU-focused `api-eu.geoapify.com`.
+- Nessun account o API key creato, nessun contatto commerciale inviato, nessun dato retail acquisito. G1 resta aperto.
+- Fonti ufficiali: https://www.qberg.com/soluzioni/monitoraggio-volantini/ ; https://www.geoapify.com/pricing/ ; https://apidocs.geoapify.com/docs/geocoding/ ; https://www.geoapify.com/maps-geocoding-routing-apis-gdpr-compliant-application/.
