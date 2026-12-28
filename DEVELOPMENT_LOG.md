@@ -769,3 +769,12 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - Il controllo automatico include TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze di produzione.
 - DAT-042 resta Da eseguire per la verifica su build Android nativa e device: la CI non esegue Gradle assembleRelease né installa l'app su smartphone.
 - La nuova schermata iniziale carica il catalogo negozi solo quando EXPO_PUBLIC_API_BASE_URL è configurato; il test su device deve confermare risposta backend, marker, lista e comportamento di errore.
+
+
+### Esito finale — integrazione diritti PostgreSQL (28/12/2026)
+
+- Backend CI run 52285187418 sul commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df completata SUCCESS: 63 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS.
+- SourceRightsAuthorizerPostgresTest 1/1 superato su PostgreSQL PostGIS reale in GitHub Actions: grant PENDING negato, adapter non invocato; grant APPROVED completo e scoped autorizzato, adapter invocato una sola volta.
+- DAT-041 marcato Superato. La prova non scrive su Neon Validation e non rappresenta un'autorizzazione commerciale per i retailer.
+- Neon Validation ricontrollato: ALDI, Esselunga e Lidl sono tutte enabled=false, rights_status=PENDING, approved PRICE grants=0. Global live gate resta OFF.
+- Render autodeploy del commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df ancora queued; il deploy precedente 4c7d9a7 è update_in_progress. Nessun LIVE dichiarato per il nuovo commit.
