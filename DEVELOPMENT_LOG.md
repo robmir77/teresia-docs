@@ -258,3 +258,12 @@
 
 
 - La Mobile CI run `52186942862` ha evidenziato `App.tsx(401,49): TS2339 Property 'id' does not exist on type 'never'`, introdotto dal flag selezionato sulla card catalogo. Rimosso il flag non necessario: il pannello dettaglio gestisce già la selezione. Commit correttivo `d6eaf308302551aeef5e9aa839401760ac3ce6a1`; CI da riacquisire.
+
+## 2026-12-28 — Chiusura CI tranche schede risultati
+
+- Verificata Mobile CI run **52187006410** sul commit correttivo `d6eaf308302551aeef5e9aa839401760ac3ce6a1`: job `verify` concluso `success`.
+- Installazione dipendenze, TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze di produzione superati.
+- La precedente run `52186942862` aveva individuato un errore TypeScript; la correzione `d6eaf30` è ora validata dalla CI.
+- Aggiornato Testbook: VIS-005 con CI Superata e verifica manuale Android/iOS ancora Da eseguire.
+- Percentuali invariate: design system **55%**, progetto complessivo **35%**.
+- Prossima sequenza: test UI su device, smoke test HTTP runtime OPS-007, completamento asset e qualificazione fonti retail G1. Nessun deploy produzione e nessun dato retail non autorizzato.
