@@ -418,3 +418,7 @@
 
 - Backend CI run 52256242122 sul commit 4f72dcb completata con esito success; job verify e tutti gli step verdi. API-028 registrato Superato.
 - Render Validation deploy dep-dcp1pc29lscs73dibabg avviato automaticamente dal commit (trigger new_commit), non manualmente; ancora update_in_progress al momento del controllo. Nessuna promozione Production.
+
+- Render deploy dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato LIVE alle 08:25:45Z. I log confermano connessione PostgreSQL 17.12, validazione di una migration Flyway e schema V1 aggiornato; Quarkus 3.40.2.1 avviato.
+- Durante il bootstrap sono comparsi due warning Vert.x BlockedThreadChecker per blocchi di circa 3002 ms su entrambi gli event-loop (limite 2000 ms). Una successiva ricerca log nella finestra immediatamente successiva non ha trovato nuove occorrenze. Da monitorare nelle prossime tranche.
+- Il deploy non è stato lanciato manualmente: auto-deploy su main. Nessuna promozione Production. Endpoint offerte resta fail-closed 503 finché G1 non è superato.
