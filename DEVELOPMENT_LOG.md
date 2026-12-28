@@ -344,3 +344,12 @@
 - Backend commit `d589aaf`: aggiunte invarianti al record Offer: source offer ID, retailer e prodotto obbligatori; prezzo non negativo; currency a tre lettere maiuscole; EAN/GTIN 8, 12, 13 o 14 cifre; fine validità successiva all'inizio.
 - Backend test commit `43b7506`: test di accettazione payload valido e rifiuto di prezzo negativo, valuta errata, EAN malformato e date invertite.
 - CI del commit `43b7506` da acquisire; nessun esito anticipato. Il gate G1 resta chiuso e nessuna fonte viene interrogata.
+
+
+## 2026-12-28 — Comparabilità dei prezzi unitari
+
+- Aggiunto `UnitPriceNormalizer` nel backend: conversioni esplicite g/kg, ml/l e pezzi verso unità base confrontabili.
+- La normalizzazione rifiuta denominatori ambigui o non validi; non presume quantità per confezioni o unità non dichiarate.
+- Aggiunti test automatici per equivalenze, incompatibilità tra dimensioni e input non validi.
+- Il componente non è ancora collegato al flusso REST e non modifica il comportamento fail-closed delle offerte. G1 resta aperto; nessun deploy.
+- CI dei nuovi commit da verificare. Test manuali rimandati alla campagna finale.
