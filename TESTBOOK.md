@@ -294,7 +294,7 @@ Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel
 |---|---|---|---|---|---|---|
 | CAT-005 | Integrità e profilazione DS49 | CSV ufficiale committato in teresia-docs/main | Leggere intestazioni, contare record, classificare settore/ATECO, verificare coordinate e campi obbligatori | Profilo riproducibile; record alimentari distinti da supermercati/minimarket; anomalie documentate | Superato | teresia-docs/main download/ds49_commercio_esercizi_vicinato_sede_fissa.csv; 28.387 righe dati; profilazione 28/12/2026 |
 | CAT-006 | Migrazione staging candidati | Backend migration V2 e deploy Validation | Verificare tabella store_import_candidates e vincoli; importare candidati alimentari con raw_record e data-quality flags | Record in sola staging, tutti PENDING_REVIEW; nessuna pubblicazione nella ricerca nearby | Da eseguire | Backend commit 8b004ffd; CI 52264968732 success; Render deploy dep-dcp2jp15efls73fhm6v0 in aggiornamento al momento della registrazione |
-| CAT-007 | Riconciliazione candidati retailer | Candidati DS49 con insegna/ATECO/indirizzo | Confrontare con master retailer e fonti ufficiali | Nessuna associazione automatica ambigua; match documentati per insegna/operatore | Da eseguire | Profilazione: 14 ATECO 47.11.20, 164 ATECO 47.11.40; nessun match automatico sufficiente con i cinque retailer seed |
+| CAT-007 | Riconciliazione candidati retailer | Candidati DS49 con insegna/ATECO/indirizzo | Confrontare con master retailer e fonti ufficiali | Match documentati per insegna/operatore; nessuna associazione ambigua | Da eseguire | Quattro Carrefour Express riconciliati e promossi (CAT-009); altri candidati e insegne restano da verificare |
 
 ### Esito profilazione CSV
 
