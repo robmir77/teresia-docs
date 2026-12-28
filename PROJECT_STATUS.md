@@ -451,3 +451,13 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - ALDI: sede societaria e PEC verificate; ufficio stampa identificato solo come possibile canale di instradamento, non come titolare delle autorizzazioni.
 - Tutte e tre restano in stato DISCOVERY: nessuna email/PEC/modulo inviato, nessun contatto dichiarato come avvenuto e nessuna autorizzazione ottenuta.
 - Gate fonti resta deny-by-default; `teresia.sources.live.enabled=false`. Nessuna raccolta commerciale attivata.
+
+
+## Teresia Price Engine — registro granulare dei diritti (28/12/2026)
+
+- Backend main commit 46367a23f73df43befa3b535e0aa5487483a2271: aggiunta migration V5 source_data_rights, con autorizzazioni per fonte, retailer (opzionale), categoria dati, operazioni, territorio, finalità, prova documentale, versione termini, validità e revisione.
+- La registrazione di un'autorizzazione APPROVED richiede conferma separata dei diritti del provider e dei diritti upstream del retailer, oltre a evidenza, termini, reviewer e date. Nessuna autorizzazione è preinserita.
+- Aggiunta SourceRightsPolicy con valutazione fail-closed e test per stato, prove, upstream, categoria, retailer, operazione, finalità, territorio e scadenza.
+- CI backend run 52278666623 in corso; nessun esito dichiarato.
+- Render Validation deploy V5 in coda dietro un precedente deploy ancora update_in_progress; applicazione Flyway V5 non verificata.
+- La policy è al momento una fondazione testata in isolamento: non è ancora collegata al runtime adapter/orchestrator né a un pannello amministrativo. Il gate globale offerte resta OFF.
