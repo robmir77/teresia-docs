@@ -572,3 +572,15 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 ### Chiarimento copertura test diritti ALDI
 
 Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stub che nega la richiesta. Dimostra la propagazione dello scope `aldi` e che il connector non viene invocato in caso di denial; non è un test d'integrazione del `SourceRightsAuthorizer` contro Neon/PostgreSQL. Il test d'integrazione reale resta DAT-041 Da eseguire. In ogni caso il registro Neon attuale mostra la fonte PENDING e zero grant PRICE APPROVED.
+
+
+## Stato aggiornato — demo map-first e rights integration (28/12/2026)
+
+- La schermata mobile ora avvia automaticamente la ricerca dei punti vendita verificati, purché l'URL backend sia presente nella build. Il primo avvio mostra quindi il catalogo negozi e la mappa invece di una mappa vuota; la ricerca prezzi resta separata.
+- Commit mobile: 8c964f91ec54c9c48cab24b7dc678518e1e65674. CI non ancora acquisita al momento dell'aggiornamento; build Android nativa e prova su device non eseguite.
+- Backend: aggiunto SourceRightsAuthorizerPostgresTest con PostgreSQL reale in CI. Copre denial per grant PENDING e mancata chiamata adapter, poi autorizzazione per grant APPROVED con scope retailer, FETCH/DISPLAY, territorio IT, finalità PRIVATE_TEST ed evidenza completa.
+- Commit backend finale: 075b2cc7f760cb4f8db36ca6fd3b5782899675df; Backend CI run 52285187418 ancora queued. Render autodeploy del commit in coda.
+- La prova PostgreSQL è isolata e usa record temporanei in CI. Neon Validation non è stato modificato: ALDI, Lidl ed Esselunga restano PENDING/disabilitate, zero grant PRICE APPROVED; gate globale live OFF.
+- Il catalogo attualmente contiene quattro Carrefour Express verificati nell'area Milano. Non vengono aggiunti ALDI H371 o altri negozi finché coordinate e applicabilità non sono documentate.
+- Stato prodotto: la demo può dimostrare mappa, ricerca negozi, filtri e dettaglio dei punti vendita verificati. La ricerca prezzi live resta correttamente indisponibile fino al superamento di G1; non mostra dati fittizi.
+- TER-05 resta 12%, avanzamento complessivo 38%. Non si aumenta la percentuale sulla sola presenza del test o del codice in attesa di CI.
