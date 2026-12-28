@@ -455,3 +455,14 @@
 
 
 - **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.
+
+## 2026-12-28 — Prima fonte catalogo Milano e seed retailer
+
+- Verificato il dataset ufficiale Comune di Milano DS49: esercizi di vicinato in sede fissa, ultimo aggiornamento 03/12/2026, distribuzione CSV, licenza CC BY 4.0. Campi disponibili includono insegna, codice ATECO, settore merceologico, indirizzo, CAP e coordinate LONG_X_4326/LAT_Y_4326.
+- Documentati i limiti: esercizi fino a 250 m²; non è una lista completa di supermercati e non copre da sola medie/grandi strutture; i dati amministrativi possono non essere omogenei o aggiornati alla stessa data.
+- Registrata su Neon la fonte DS49 come APPROVED e enabled=true per l'uso anagrafico, con licenza e URL nei termini di riferimento.
+- Inseriti cinque retailer master (Esselunga, Carrefour, Conad, Coop, Tigros), tutti ACTIVE e senza loghi, perché i diritti immagine non sono stati qualificati.
+- Conteggi DB verificati: 1 catalog_source, 5 retailers, 0 retail_operators, 0 stores.
+- Il download del CSV non è riuscito nell'ambiente di esecuzione; nessun import massivo è stato avviato. Nessun indirizzo/coordinate/store inventato.
+- CAT-001 e CAT-002 superati; CAT-003 e CAT-004 restano da eseguire.
+- TER-01 passa al 25%; TER-04 resta 50%; avanzamento complessivo indicativo arrotondato al 36%. G1 offerte live non cambia.
