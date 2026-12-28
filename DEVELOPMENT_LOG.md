@@ -316,3 +316,13 @@
 - Backend CI run **52247178309** sul commit `d03b7b9`: **success**. Mobile CI run **52248014089** sul commit `cd03f40`: ancora **in progress** al momento del controllo. La modifica mobile resta in attesa di esito automatico.
 
 - Mobile CI run **52248014089** sul commit `cd03f4031e3f4579b07040baac65779f5fca3153` completata con esito **success**. La correzione di presentazione dello stato offerte è coperta da TypeScript/Expo Doctor/export Android/audit secondo il workflow; test UI nativo ancora differito.
+
+
+## 2026-12-28 — Diagnostica ricerca e contratto adapter provider-neutral
+
+- Mobile 1b4e7bd3cd4e7d178d1ad1c99f7f38d14a4b0c92: la ricerca offerte ora conserva il codice errore restituito dall'API e il request ID, distinguendo la condizione NO_AUTHORIZED_LIVE_SOURCES dagli errori di rete e dagli altri errori HTTP. La UI presenta l'assenza di fonti autorizzate come avviso, gli errori tecnici come errore e mostra il riferimento diagnostico quando disponibile.
+- Il passaggio tra ricerca offerte e catalogo negozi azzera i riferimenti di errore precedenti, evitando diagnostica obsoleta nella schermata.
+- Backend be5a2c2ce2591baa56501332c59e9baac3c48689: aggiunto it.teresia.offers.OfferSourceAdapter, con contratto di ricerca normalizzato e record per risposta/offerta. I campi comprendono identificativi fonte, prodotto/EAN, prezzo e prezzo unitario, valuta/unità, periodo di validità, requisito loyalty, condizioni e URL di provenienza.
+- Il contratto è solo infrastruttura: non esiste ancora un adapter concreto, non è registrato né invocato, e non cambia la risposta 503 fail-closed dell'API. Nessuna fonte o chiave è stata attivata.
+- Backend CI run 52248626893 risultava queued. Il controllo CI per l'ultimo commit mobile non ha ancora restituito una run; da verificare.
+- Test manuali non eseguiti per scelta di progetto e restano nella campagna finale. Percentuali invariate: progetto 35%, design system 55%.
