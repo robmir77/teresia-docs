@@ -451,3 +451,11 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Aggiunta proprietà backend `teresia.sources.lidl.search-url`, default `disabled`; nessuna chiamata viene eseguita.
 - Teresia continuerà a collegarsi direttamente al dominio Lidl, senza usare provider scraper/aggregatori terzi.
 - TER-05 e avanzamento complessivo invariati: nessun adapter Lidl operativo e nessuna raccolta live.
+
+
+### Lidl JSON connector — 28/12/2026
+
+- Endpoint JSON ufficiale storefront individuato dal project owner: `/q/api/search`, con parametri `q`, `fetchsize`, `locale=it_IT`, `assortment=IT`, `offset`, `version=2.1.0`.
+- Implementati parser difensivo e adapter HTTP diretto in backend; header dedicato `application/mindshift.search+json`, timeout e pacing 1s.
+- Prima tranche limitata a 48 risultati e prima pagina; paginazione multi-page ancora da fare. Catalogo trattato come nazionale, non associato a negozio; pertanto le offerte non entrano nella mappa.
+- CI e deploy della nuova tranche in corso/non ancora confermati. Nessuna chiamata live al catalogo e nessun grant Lidl APPROVED. TER-05 e avanzamento totale restano invariati fino a CI e verifica fixture italiana.
