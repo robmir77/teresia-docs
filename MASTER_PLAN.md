@@ -430,3 +430,14 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - La risposta campione non contiene storeId né prova di applicabilità a una filiale: nessun prezzo viene associato alla mappa fino a evidenza store-specific.
 - Il gate globale `teresia.sources.live.enabled=false` resta invariato; nessun dato prezzo raccolto o persistito.
 - TER-05 resta al 12% e avanzamento complessivo al 38%: la nuova evidenza sblocca la progettazione specifica, non costituisce ancora adapter, grant DB o flusso live verificato.
+
+## Tranche tecnica Esselunga — 28/12/2026
+
+- Implementati parser JSON e adapter HTTP provider-specific su backend `main` (commits `54273d7`, `2684f21`, `d25fcae`, `a9b64fe`, `9777457`, `1723b1d`, `b2d0671`, `be7f7f3`, `f36fd2d`, `7961e94`).
+- Il parser distingue prezzo base e promo attiva, verifica date e cardinalità minima degli array, non interpreta `code` come GTIN e non inventa un negozio.
+- L'adapter usa solo l'endpoint configurato, filtra localmente la pagina ricevuta e segnala partial quando il catalogo è troncato. Ricerca testuale lato provider e paginazione restano da qualificare.
+- Neon Validation: fonte Esselunga registrata ma `enabled=false`, `rights_status=PENDING`, 0 grant PRICE approvati.
+- Corretto il rights check per gli adapter con retailer scope: una ricerca generale verifica il grant del retailer posseduto dall'adapter, senza richiedere un grant source-wide.
+- CI iniziale ha rilevato l'endpoint config vuoto non compatibile con il converter SmallRye; corretto con sentinel `disabled`. CI sul commit finale in attesa.
+- Gate globale live OFF; nessun endpoint chiamato dal backend; nessuna offerta mostrata o persistita. Nessun deploy di produzione.
+- TER-05 resta al 12% e overall al 38% finché CI, deploy Validation, paginazione/ricerca e autorizzazione documentale non sono verificati.
