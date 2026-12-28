@@ -350,3 +350,12 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - **CI mobile completata:** GitHub Actions run **52268883228** sul commit `6af9c5fe` conclusa **success** il 28/12/2026. Installazione dipendenze, TypeScript, Expo Doctor, export Android JavaScript e audit dipendenze production superati. Non è stato eseguito un build Gradle nativo in CI; la compilazione APK e il test su device restano il prossimo gate. Percentuali invariate.
+
+
+## 2026-12-28 — G1: qualificazione preliminare AZ Labs Grocery API
+
+- Identificato AZ Labs Grocery API come candidato prioritario per una prova tecnica gratuita: 250 richieste/mese, massimo 50/giorno, senza carta; tre store flagship fissi sul piano Free.
+- La documentazione dichiara supporto per sette insegne italiane, ma copertura e granularità variano per retailer e piano.
+- L'API distingue prezzo online, promozione, osservazione, prezzo loyalty, localizzazione, data di rilevazione e attribuzione. È quindi tecnicamente promettente per il modello provider-neutral già implementato.
+- Limite decisivo: AZ Labs dichiara di non avere accordi con i retailer e di non poter concedere i relativi diritti. La responsabilità delle condizioni upstream resta a Teresia. Inoltre un prezzo online/CAP/nazionale non può essere associato a una filiale fisica senza prova di corrispondenza.
+- Nessuna chiave creata, nessuna chiamata API eseguita, nessuna spesa o fonte abilitata. TER-01 resta 25%; TER-05 resta 0%; G1 non superato. Il prossimo step è prova gratuita shopper-initiated, verifica dei tre store Free e dei termini upstream, senza caching persistente.
