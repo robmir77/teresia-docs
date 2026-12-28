@@ -211,3 +211,6 @@ Modifiche da coprire nella campagna:
 
 - API-019…API-026: test automatici backend Superati nella CI run 52254260099 (commit 9483997). I casi coprono normalizzazione da confezione, denominatore quotato, compatibilità e rifiuto quantità incoerenti.
 - MOB-008: Mobile CI run 52254318336 superata (TypeScript, Expo Doctor, Android export e audit); test manuale su dispositivo e verifica con risposta API reale ancora Da eseguire.
+
+
+- OPS: Render deploy dep-dcp1jba9lscs73di3p00 sul commit 9483997 terminato LIVE in Validation tramite auto-deploy. Questo non chiude gli smoke test HTTP: /q/health e gli endpoint applicativi non sono stati verificati direttamente in questa tranche. Non è stato eseguito alcun deploy Production.
