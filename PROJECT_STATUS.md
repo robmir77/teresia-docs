@@ -551,3 +551,11 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Il retailer ALDI è già presente in Neon come `brand_key=aldi`, ID `006b55fe-6233-4675-aeb5-e1562042b43b`, ACTIVE; `logo_rights_status=NOT_AVAILABLE`. Non usare logo ALDI finché non autorizzato.
 - Non esiste ancora un record in `stores` per Via Cenisio 11. Le coordinate reperite da directory terze non sono state considerate coordinate verificate e non sono state inserite. Nessuna riga negozio creata, nessuna offerta associata.
 - Prossimo gate geografico: acquisire coordinate affidabili e verificare la semantica del campo `servicePoint` con ALDI; poi creare il record negozio con provenienza e accuratezza documentate. La fonte prezzi rimane PENDING/disabilitata e il gate globale OFF.
+
+
+### Gate ALDI specifico
+
+- Aggiunto test `aldiSourceRequiresAldiScopedGrantBeforeAnyEndpointInvocation`: verifica che l'orchestratore richieda il grant retailer-scoped `aldi` e non invochi l'adapter se il registro diritti nega l'autorizzazione.
+- Backend CI 52284359673 SUCCESS sul commit `aa7a143ad76a9029699ef90b17484f3441ed86da`.
+- Il test usa un adapter controllato e non esegue richieste HTTP al servizio ALDI. La fonte in Neon resta PENDING/disabilitata e il gate globale OFF.
+- DAT-039 Superato come prova automatica di denial; DAT-036 resta bloccato per la creazione del record store geograficamente verificato e la conferma di applicabilità del prezzo.
