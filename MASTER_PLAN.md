@@ -175,3 +175,5 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Geoapify resta il candidato prioritario per un PoC controllato di geocoding: il piano Free pubblicato consente uso commerciale entro quota/limiti e con attribuzione OpenStreetMap + Geoapify; il limite pubblicato è 3.000 crediti/giorno e 5 richieste/secondo. L'endpoint EU è disponibile come opzione tecnica, ma non equivale da solo a una valutazione privacy/contrattuale completa.
 - Nessuna chiave API creata, nessuna richiesta reale effettuata, nessun dato geocodificato persistito. G1 e revisione DPA/termini restano aperti.
 - Test manuali invariati e rinviati alla campagna finale; la CI del nuovo commit mobile deve ancora essere verificata.
+
+- Verifica CI tranche: Backend CI run **52247178309** sul commit `d03b7b9` completata con esito **success**. Mobile CI run **52248014089** sul commit `cd03f40` è ancora **in progress** al momento dell'aggiornamento.
