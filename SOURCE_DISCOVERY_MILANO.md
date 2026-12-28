@@ -138,3 +138,18 @@ Questa è una modalità di accesso documentata dal portale, ma in questa session
 - Qualità geospaziale: la Regione specifica che le coordinate delle grandi strutture sono georeferenziate puntualmente, mentre per esercizi di vicinato e medie strutture la georeferenziazione è massiva/automatica. Non trattare quindi tutte le coordinate come equivalenti.
 - Il download ZIP non è riuscito nell'ambiente di questa sessione; nessun record è stato importato. La fonte è identificata come candidata ufficiale complementare, non ancora acquisita né riconciliata con i retailer.
 - Regola d'import: medie/grandi strutture alimentari possono diventare candidati solo dopo parsing del pacchetto, verifica indirizzo, classificazione alimentare, insegna/operatore e controllo puntuale delle coordinate; stato iniziale PENDING_VERIFICATION finché non completati i controlli.
+
+
+## Profilazione del CSV DS49 acquisito — 28/12/2026
+
+**File nel repository:** `teresia-docs/main/download/ds49_commercio_esercizi_vicinato_sede_fissa.csv` (6.263.069 byte).
+
+Il file contiene 28.387 record e 18 colonne. Il profilo estratto è:
+- 8.004 record con token di settore `Alimentare` o `Alimentare ittico`.
+- 2.854 di questi sono classificati anche come non alimentari.
+- 7.378/8.004 non hanno codice ATECO; 120 non hanno entrambe le coordinate; 1.170 non hanno CAP.
+- ATECO 47.11.20 (Supermercati): 14 record, tutti con coordinate. Tre riportano insegna `di per di`, uno `gs`, dieci non hanno insegna. Nessuno è automaticamente riconciliabile con i cinque retailer master Teresia.
+- ATECO 47.11.40 (Minimercati): 164 record, tre senza coordinate. La classificazione e il settore presentano casi incoerenti; non importare in blocco come supermercati.
+- Numerose righe condividono indirizzo normalizzato o coordinate; possono essere unità diverse nello stesso edificio, quindi la deduplicazione non può basarsi solo su civico o coordinate.
+
+**Decisione di qualità:** tutti i record candidati sono da considerare staging e non catalogo pubblico. La tabella `store_import_candidates` è introdotta dalla migration backend V2: conserva `raw_record`, fonte e data snapshot, coordinate facoltative, tipo candidato, stato `PENDING_REVIEW` e flag di qualità. Non ha route pubblica e non alimenta `/api/v1/stores/nearby`. Solo i record verificati e riconciliati saranno promossi alla tabella `stores`.
