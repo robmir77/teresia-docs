@@ -402,3 +402,5 @@
 
 - Backend commit fa48925: aggiunta OfferPriceView per proiettare prezzo confezione/currency e prezzo unitario normalizzato senza esporre il denominatore sorgente come prezzo di riferimento. Test OfferPriceViewTest superati nella Backend CI run 52255002761.
 - Il DTO non è ancora collegato all'endpoint /api/v1/offers/map; nessuna fonte autorizzata, G1 aperto e risposta 503 fail-closed invariata.
+
+- Render Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 completato LIVE alle 08:17:31Z tramite auto-deploy su main. Nessuna promozione Production; l'endpoint offerte resta fail-closed perché G1 non è superato.
