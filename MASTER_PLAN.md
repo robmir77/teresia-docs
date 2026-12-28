@@ -207,3 +207,11 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Backend `d589aaf`: il record normalizzato Offer ora valida identità/prodotto obbligatori, prezzo non negativo, valuta ISO alfabetica a tre caratteri, EAN/GTIN con lunghezza ammessa e intervallo temporale coerente.
 - Backend test `43b7506`: aggiunti casi validi, prezzo negativo, valuta non valida, EAN malformato e finestra di validità invertita.
 - CI del commit test da acquisire. Queste validazioni sono a livello del contratto, non implicano ingestione o attivazione di fonti.
+
+
+### Tranche comparabilità prezzi unitari — 28 dicembre 2026
+
+- Aggiunta al backend `UnitPriceNormalizer`: normalizza solo denominatori espliciti e compatibili (g/kg → kg, ml/l → l, pezzi → pezzo).
+- Unità mancanti, ambigue, non positive o non riconosciute restano non confrontabili; nessuna conversione presunta tra confezioni o quantità ignote.
+- La logica è una fondazione di dominio isolata: non modifica l'endpoint offerte, non attiva fonti e non supera G1.
+- Test automatici aggiunti per equivalenze metriche, separazione pezzi/massa/volume e input non validi. Test manuali restano differiti.
