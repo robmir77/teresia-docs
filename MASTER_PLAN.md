@@ -305,3 +305,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
+
+
+- **CI tranche contratto offerte:** backend commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`, run 52259125430 **success**. I test automatici API-030–API-034 sono superati per assemblaggio/ordinamenti/DTO con repository sintetico. La verifica della query PostGIS contro un catalogo popolato e lo smoke test HTTP restano aperti. Percentuali TER-05/TER-08 e complessiva invariate; G1 resta bloccante.

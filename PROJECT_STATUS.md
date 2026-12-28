@@ -308,3 +308,7 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 
 - Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
+
+
+- Backend CI run **52259125430** sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`: **success**. I test API-030–API-034 superano l'assemblaggio del contratto, associazione applicativa, ordinamenti, prezzo/validità/condizioni e provenienza usando adapter e repository sintetici.
+- Limite noto: il test non popola il catalogo PostGIS e non esegue ancora la query SQL di associazione su record reali. Lo smoke test DB/runtime resta da eseguire. G1 è ancora chiuso, il flag live resta false e nessuna offerta live viene restituita.

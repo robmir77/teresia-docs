@@ -447,3 +447,8 @@
 
 
 - Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
+
+
+- Backend CI run **52259125430** sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`: **success** (Maven verify e suite completa). Il primo run 52258876564 aveva una sola asserzione errata nel test sulle condizioni promozionali; corretta l'aspettativa da comparable a conditional.
+- API-030–API-034 registrati Superato per i test automatici del servizio/contratto con adapter e repository sintetici. La query PostGIS vera, con catalogo popolato, resta da verificare via test DB/runtime.
+- Il deploy Render Validation per il commit 36261980 è stato avviato automaticamente da new_commit; al momento dell'aggiornamento è in corso. Nessuna promozione Production.
