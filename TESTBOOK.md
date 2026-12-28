@@ -234,3 +234,6 @@ Modifiche da coprire nella campagna:
 - API-028: test automatici superati nella Backend CI run 52256242122 (commit 4f72dcb). La prova usa adapter mock; nessuna fonte commerciale reale è stata attivata.
 
 - Deploy Validation dep-dcp1pc29lscs73dibabg LIVE; i test automatici API-028 sono superati. Il deploy non sostituisce test HTTP dell'endpoint né test end-to-end con provider reale. Due warning Vert.x BlockedThreadChecker solo durante bootstrap (circa 3 s); nessuna ricorrenza immediata nei log consultati.
+
+
+| API-029 | Mapping stato fonti REST | OfferSourceStatusView e SourceStatus dell'orchestratore | Mappare fonti success, partial, unavailable e not_authorized | Valori e campi allineati allo schema OpenAPI SourceStatus; nessun dettaglio eccezione esposto | Da eseguire | Backend commit 63bff75; CI da acquisire |
