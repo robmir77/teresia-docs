@@ -404,3 +404,11 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - ALDI: sede e PEC societaria verificate; chiedere il referente Digital/Commercial Partnerships tramite canale di instradamento.
 - Prossimo gate: inviare richieste personalizzate ai destinatari competenti, registrando evidenza di invio. Nessun contatto è stato ancora effettuato.
 - Il gate fonti resta deny-by-default; nessuna raccolta commerciale non autorizzata. La sperimentazione privata non equivale a licenza d'uso.
+
+
+## Tranche attiva — TER-05 registro diritti fonte (28/12/2026)
+
+- Implementata su backend main la migration V5 per autorizzazioni granulari per fonte, retailer e categoria dati, con operazioni, territorio, finalità, prova, termini, validità e revisione.
+- Implementata una policy fail-closed con test unitari. L'esito CI è ancora in corso e non incrementa la percentuale TER-05.
+- Prossimo: verificare CI e Flyway V5 in Validation; implementare repository DB e collegare il controllo dei diritti all'orchestrator prima di qualsiasi invocazione adapter; aggiungere test d'integrazione che dimostrino il blocco preventivo.
+- G1 e teresia.sources.live.enabled=false restano invariati. Nessuna fonte prezzi è abilitata.
