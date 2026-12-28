@@ -496,3 +496,6 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 
 
 | MOB-013 | APK release scaricabile da CI | Mobile CI run 52290886906 | Attendere esito SUCCESS; scaricare artifact teresia-android-release; estrarre app-release.apk e installare su Android | APK presente, backend Validation incorporato, app si apre e carica negozi verificati | Da eseguire | Workflow commit 6b4908f390b4676a8ac30a92125de2c95e20f2b4; artifact upload retention 14 giorni |
+
+
+| MOB-014 | Errori caricamento catalogo negozi | Backend non raggiungibile o risposta HTTP non-2xx | Provare catalogo con rete disconnessa e con backend indisponibile | UI mostra stato errore, codice e request ID se restituiti; non confonde errore con catalogo vuoto | Da eseguire | Mobile commit 4a1a31af67e15993a084183973e18efe50854430; CI in attesa |
