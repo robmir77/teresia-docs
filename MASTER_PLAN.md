@@ -441,3 +441,13 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - CI iniziale ha rilevato l'endpoint config vuoto non compatibile con il converter SmallRye; corretto con sentinel `disabled`. CI finale superata: run `52280997164`, 53/53 test, BUILD SUCCESS. Render deploy del commit `7961e94`: build BUILD SUCCESS, deploy/health check ancora in corso; nessuna attivazione live.
 - Gate globale live OFF; nessun endpoint chiamato dal backend; nessuna offerta mostrata o persistita. Nessun deploy di produzione.
 - TER-05 resta al 12% e overall al 38% finché CI, deploy Validation, paginazione/ricerca e autorizzazione documentale non sono verificati.
+
+
+## Tranche Lidl — discovery 28/12/2026
+
+- Aggiunta fonte Lidl Italia al registro Neon Validation: source key `lidl`, ID `2c71cf0c-8040-4815-8955-f3c20470d6c9`, `enabled=false`, `rights_status=PENDING`, nessun grant PRICE APPROVED.
+- URL ricevuto: `https://www.lidl.it/q/search?q=latte`.
+- La route è una pagina di ricerca web, non una API JSON documentata. Prima di implementare il parser occorre una fixture HTML autorizzata e verificare il payload SSR, campi prezzo e paginazione.
+- Aggiunta proprietà backend `teresia.sources.lidl.search-url`, default `disabled`; nessuna chiamata viene eseguita.
+- Teresia continuerà a collegarsi direttamente al dominio Lidl, senza usare provider scraper/aggregatori terzi.
+- TER-05 e avanzamento complessivo invariati: nessun adapter Lidl operativo e nessuna raccolta live.
