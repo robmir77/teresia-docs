@@ -54,9 +54,9 @@ L'autorizzazione di un intermediario non sostituisce i diritti del retailer o de
 
 | Retailer | Copertura tecnica AZ Labs Free già verificata | Stato Teresia | Priorità | Destinatario da individuare |
 |---|---|---|---|---|
-| Esselunga | Inclusa | Non autorizzata; la verifica preliminare dei termini segnala necessità di consenso scritto per riproduzione/pubblicazione/distribuzione dei contenuti | P1 | Digital, e-commerce, partnership dati o Legal |
-| Lidl Italia | Inclusa | Diritti downstream non verificati | P1 | Digital, customer experience, partnership o Legal |
-| ALDI Italia | Inclusa | Diritti downstream non verificati | P1 | Digital, marketing, partnership o Legal |
+| Esselunga | Inclusa | Non autorizzata; consenso scritto necessario per usi dei contenuti rilevanti | P1 | Partnership/sponsorizzazioni via canale ufficiale; chiedere inoltro a Digital/Data Partnerships e Legal |
+| Lidl Italia | Inclusa | Diritti downstream non verificati | P1 | Direzione Generale tramite centralino; chiedere inoltro a Digital/Data Partnerships e Legal (non usare l'ufficio stampa come destinatario primario) |
+| ALDI Italia | Inclusa | Diritti downstream non verificati | P1 | Sede societaria/PEC per instradamento formale; ufficio stampa solo come canale di smistamento se necessario |
 | Carrefour Italia | Esclusa | Da contattare direttamente | P1 | Digital/e-commerce o partnership |
 | Conad | Esclusa | Da individuare la cooperativa/centrale competente per l'area | P1 | Centrale/cooperativa territoriale e relativo Legal |
 | Iperal | Esclusa | Da contattare direttamente | P2 | Digital, marketing o direzione commerciale |
@@ -124,9 +124,9 @@ Aggiornare questa tabella dopo ogni attività. Non inserire dati personali non n
 
 | Retailer | Referente/ufficio | Canale ufficiale | Data primo invio | Follow-up 1 | Follow-up 2 | Stato | Note / evidenza |
 |---|---|---|---|---|---|---|---|
-| Esselunga | Da identificare | Da verificare | — | — | — | DISCOVERY | — |
-| Lidl Italia | Da identificare | Da verificare | — | — | — | DISCOVERY | — |
-| ALDI Italia | Da identificare | Da verificare | — | — | — | DISCOVERY | — |
+| Esselunga | Partnership / sponsorizzazioni; chiedere inoltro a Digital/Data Partnerships e Legal | Modulo ufficiale partnership: https://www.esselunga.it/it-it/area-stampa/cartella-stampa.html (non ufficio stampa per questa richiesta) | — | — | — | DISCOVERY | Pagina ufficiale indirizza le partnership a un modulo dedicato; sede: Via Giambologna 1, Limito di Pioltello; tel. 02 92931 |
+| Lidl Italia | Direzione Generale; chiedere referente Digital/Data Partnerships e Legal | Via Augusto Ruffo 36, 37040 Arcole (VR); centralino 045 6135111; PEC societaria lidl_italia@legalmail.it | — | — | — | DISCOVERY | Pagina ufficiale indirizzi; stampa@lidl.it è ufficio comunicazione e non destinatario primario |
+| ALDI Italia | Sede societaria; chiedere referente Digital/Data Partnerships e Legal | PEC ufficiale aldi.srl@pec.it; sede Via Cassa di Risparmio 18, 39100 Bolzano; ufficio.stampa@aldi.it / 02 624119.11 solo per chiedere il corretto instradamento | — | — | — | DISCOVERY | I canali pubblici individuati non dichiarano un contatto data partnership diretto |
 | Carrefour Italia | Da identificare | Da verificare | — | — | — | DISCOVERY | — |
 | Conad | Da identificare | Da verificare | — | — | — | DISCOVERY | Individuare cooperativa competente |
 | Iperal | Da identificare | Da verificare | — | — | — | DISCOVERY | — |
@@ -211,3 +211,35 @@ Teresia — progetto in fase di sviluppo
 - [ ] Ottenuta almeno un'autorizzazione per test privato.
 - [ ] Implementato il gate runtime selettivo e verificato con test.
 - [ ] Attivato il primo connettore autorizzato.
+
+
+## 12. Prima ricognizione dei canali ufficiali — 28/12/2026
+
+La ricognizione identifica canali ufficiali utilizzabili per chiedere l'instradamento della richiesta. **Non equivale a conferma che il destinatario sia il titolare competente né a un'autorizzazione.**
+
+### Esselunga
+- Pagina ufficiale area stampa: https://www.esselunga.it/it-it/area-stampa/cartella-stampa.html
+- La pagina distingue esplicitamente le richieste di partnership/sponsorizzazioni (modulo dedicato) dalle richieste stampa; non usare `ufficiostampa@esselunga.it` per questa richiesta.
+- Dati societari ufficiali: https://www.esselunga.it/it-it/corporate-e-legal/dati-societari.html
+- Sede amministrativa: Via Giambologna 1, 20096 Limito di Pioltello (MI); centralino 02 92931.
+- Azione: utilizzare il modulo partnership per chiedere il referente corretto per una partnership dati/API, precisando che non si tratta di sponsorizzazione.
+
+### Lidl Italia
+- Indirizzi ufficiali: https://www.lidl.it/c/i-nostri-indirizzi/s10018359
+- Direzione Generale: Via Augusto Ruffo 36, 37040 Arcole (VR); centralino 045 6135111.
+- PEC societaria riportata nelle note legali: `lidl_italia@legalmail.it`; note legali: https://www.lidl.it/c/informazioni-legali/s10018358
+- `stampa@lidl.it` è il contatto Ufficio Comunicazione: non è il destinatario primario per autorizzazioni dati. Può essere usato solo per chiedere l'instradamento se non esiste un canale business accessibile.
+- Azione: telefonare al centralino e chiedere la funzione Digital/Data Partnerships o Legal; inviare successivamente la richiesta all'indirizzo indicato dal referente. PEC solo se necessario per formalizzare la richiesta, non presumere che sia la casella operativa del team.
+
+### ALDI Italia
+- Dati societari ufficiali: https://www.aldi.it/azienda/chi-siamo
+- ALDI S.r.l., sede legale Via Cassa di Risparmio 18, 39100 Bolzano; PEC societaria `aldi.srl@pec.it`.
+- Ufficio stampa: https://www.aldi.it/azienda/ufficio-stampa — `ufficio.stampa@aldi.it`, tel. 02 624119.11.
+- Il sito non pubblica un contatto diretto per data partnership/API. `compliance@aldi.it` è indicato per temi di compliance/segnalazioni e non va usato come canale commerciale ordinario.
+- Azione: chiedere all'ufficio stampa il corretto recapito Digital/Commercial Partnerships, oppure usare la PEC societaria per una richiesta di instradamento formale.
+
+### Stato e prossime azioni
+- I tre retailer restano `DISCOVERY`; nessuna richiesta è stata inviata.
+- Nessun indirizzo di ufficio stampa è stato presentato come autorizzazione o come titolare dei dati.
+- Preparare una presentazione di una pagina e tre messaggi personalizzati, quindi contattare i canali di instradamento sopra descritti.
+- Registrare data, destinatario effettivo e protocollo solo dopo un invio reale.
