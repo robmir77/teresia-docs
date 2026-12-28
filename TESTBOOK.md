@@ -479,3 +479,10 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 | DAT-041 | Integrazione SourceRightsAuthorizer + PostgreSQL CI | Backend CI con PostgreSQL PostGIS reale | Eseguire SourceRightsAuthorizerPostgresTest: grant PRICE PENDING e poi APPROVED, richiesta retailer-scoped, orchestrator collegato all'authorizer DB | PENDING nega e non invoca adapter; APPROVED completo autorizza FETCH/DISPLAY e consente una sola invocazione | Superato | Backend CI run 52285187418 SUCCESS, 63 test totali, 0 failure/error; SourceRightsAuthorizerPostgresTest 1/1. Render deploy dep-dcp4eog2206s73bl72gg LIVE; Flyway 6/6 validate, schema v6 up to date. PostgreSQL effimero CI, non Neon Validation e non autorizza ALDI |
 
 | DAT-042 | Avvio demo map-first | Build mobile con EXPO_PUBLIC_API_BASE_URL configurato e backend Validation disponibile | Installare la build, avviare l'app senza toccare Negozi e verificare caricamento nearby | La schermata apre la mappa con i negozi verificati restituiti dall'API; loading/error gestiti; nessun prezzo simulato | Da eseguire | Mobile commit 8c964f91ec54c9c48cab24b7dc678518e1e65674; Mobile CI run 52285218405 SUCCESS; verifica nativa su device ancora da eseguire |
+
+
+### Mobile Android native build gate — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza |
+|---|---|---|---|---|---|---|
+| MOB-012 | Build Android nativa in CI | Mobile main e workflow aggiornato | Expo prebuild Android e Gradle assembleRelease su GitHub Actions | Progetto nativo generato e APK release compilato senza errori | Da eseguire | Workflow commit d4dd12745768ae32fc49a13eeacb4a37ad483cec; Mobile CI run 52285800196 queued |
