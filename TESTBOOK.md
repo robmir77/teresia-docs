@@ -277,3 +277,12 @@ Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel
 |---|---|---|---|---|---|
 | 2026-12-28 | CAT-001 | Superato | DB Neon teresia | Query SQL: fonte DS49 presente, rights_status=APPROVED, enabled=true | Abilitazione limitata al catalogo anagrafico; non autorizza offerte live |
 | 2026-12-28 | CAT-002 | Superato | DB Neon teresia | Query SQL: 5 retailer ACTIVE | Nessun logo pubblicato |
+
+
+### Verifica runtime catalogo — 28/12/2026
+
+- Health endpoint `GET /q/health`: risposta osservata dall'utente con `status=UP` e controllo connessione database `UP`.
+- Ricerca `GET /api/v1/stores/nearby?lat=45.4642&lon=9.1900`: risposta `{"items":[]}`, coerente con il conteggio Neon verificato `stores=0`. Non è un errore della query: non sono ancora stati importati punti vendita.
+- Validazione coordinate: richiesta senza coordinate valide restituisce `INVALID_COORDINATES`; il controllo rifiuta input non WGS84 valido.
+- Verifica SQL aggiuntiva su Neon: 1 fonte DS49 (APPROVED, enabled=true), 5 retailer ACTIVE (Carrefour, Conad, Coop, Esselunga, Tigros), 0 retail_operators, 0 stores. Logo rights per i cinque retailer: NOT_AVAILABLE.
+- La fonte DS49 è registrata esclusivamente per il catalogo anagrafico; non abilita prezzi/offerte né immagini. Il CSV/endpoint dati non è stato acquisito in questa sessione e CAT-003 resta Da eseguire.
