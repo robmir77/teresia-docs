@@ -800,3 +800,9 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - La prima esecuzione del nuovo step Android CI (run 52285800196) è fallita prima dell'installazione dipendenze: android-actions/setup-android@v3 ha invocato il vecchio package SDK 'tools', non più disponibile con il cmdline-tools preinstallato sul runner.
 - Correzione applicata sul mobile main commit 2085bb9ae23c13bebd18b3095737caa8ecbbe53f: rimosso lo step incompatibile e mantenuto l'SDK Android preinstallato nel runner GitHub, con JDK 17.
 - La nuova run sul commit correttivo deve ancora essere acquisita; MOB-012 resta Da eseguire. Non si dichiara superata la build Gradle.
+
+
+### Mobile — gestione errori catalogo negozi (28/12/2026)
+
+- Commit mobile 4a1a31af67e15993a084183973e18efe50854430: la ricerca nearby espone ora errorCode e requestId nelle risposte HTTP non-2xx; le eccezioni di rete sono classificate NETWORK_ERROR. La UI può quindi distinguere un errore dal risultato legittimo di zero negozi.
+- La CI del commit è in attesa di acquisizione; nessun esito dichiarato.
