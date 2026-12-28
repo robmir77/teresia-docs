@@ -63,3 +63,13 @@ Questa è una ricognizione tecnica/commerciale basata su pagine pubbliche, non u
 - Prima di un'adozione commerciale occorre verificare il DPA applicabile, sub-responsabili, retention e region/endpoint effettivo, oltre all'attribution OpenStreetMap e Geoapify.
 
 Nessuna registrazione, API key o richiesta API è stata effettuata. La prova tecnica resta subordinata all'approvazione dell'utente e alla verifica dei termini applicabili.
+
+
+## Aggiornamento 2026-12-28 — condizioni pubbliche Geoapify
+
+- La pagina ufficiale prezzi dichiara un piano Free da 3.000 crediti/giorno e fino a 5 richieste/secondo; il FAQ ammette l'uso commerciale anche in produzione entro quote, limiti funzionali e attribuzioni richieste. Geocoding, reverse geocoding e autocomplete consumano 1 credito per richiesta.
+- Il piano Free richiede attribuzione OpenStreetMap e Geoapify; per Geoapify è indicato un link "Powered by Geoapify" vicino alla mappa o alle informazioni fornite dal servizio.
+- Geoapify documenta l'endpoint EU `api-eu.geoapify.com`, con processing lato servizio nell'infrastruttura EU e rete BunnyCDN; non garantisce che tutto il traffico Internet resti nell'UE e non rende automaticamente conforme l'intera app.
+- Valutazione aggiornata: Geoapify è il candidato raccomandato per un PoC limitato di geocoding/autocomplete, non ancora approvato per integrazione. Prima del PoC: esaminare DPA e sub-responsabili, finalità/categorie dati, retention, endpoint, attribuzione, limiti e gestione della chiave.
+- Fonti ufficiali: https://www.geoapify.com/pricing/ ; https://apidocs.geoapify.com/docs/geocoding/ ; https://www.geoapify.com/maps-geocoding-routing-apis-gdpr-compliant-application/ ; https://www.geoapify.com/terms-and-conditions/ . Consultate il 28 dicembre 2026.
+- Nessun account o API key creato e nessuna chiamata effettuata.
