@@ -737,3 +737,11 @@
 - Aggiunto test specifico `aldiSourceRequiresAldiScopedGrantBeforeAnyEndpointInvocation` per verificare lo scope `aldi` inviato al rights checker e l'assenza di invocazione adapter in caso di grant negato.
 - Backend CI run 52284359673 SUCCESS sul commit aa7a143ad76a9029699ef90b17484f3441ed86da.
 - Nessuna chiamata HTTP ALDI eseguita; test completamente isolato. DAT-039 Superato per il denial gate.
+
+
+### Finalizzazione test gate ALDI — 28/12/2026
+
+- Backend CI run 52284359673 sul commit `aa7a143ad76a9029699ef90b17484f3441ed86da` conclusa SUCCESS (job verify completato).
+- Test `aldiSourceRequiresAldiScopedGrantBeforeAnyEndpointInvocation` prova che l'orchestratore passa il retailer scope `aldi` al rights checker e non invoca il connector quando il grant non è APPROVED.
+- Render deploy `dep-dcp4cbbbc2fs73951qg0` per lo stesso commit è LIVE alle 11:22:46Z. Startup log conferma Flyway validate 6 migrations e schema version 6 up to date.
+- DAT-039 Superato come test automatico negativo; nessuna richiesta HTTP ALDI è stata eseguita.
