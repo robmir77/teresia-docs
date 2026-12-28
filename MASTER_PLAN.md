@@ -531,3 +531,10 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Mobile CI run 52285800196 è queued; nessun esito dichiarato prima della conclusione.
 - Obiettivo: verificare la compilazione nativa di MapLibre e dei moduli Expo, non soltanto l'export JavaScript. MOB-012 aggiunto al Testbook.
 - La build/installazione fisica e il test su smartphone restano comunque necessari per DAT-042.
+
+
+### Correzione bootstrap Android CI — 28/12/2026
+
+- La prima esecuzione del nuovo step Android CI (run 52285800196) è fallita prima dell'installazione dipendenze: android-actions/setup-android@v3 ha invocato il vecchio package SDK 'tools', non più disponibile con il cmdline-tools preinstallato sul runner.
+- Correzione applicata sul mobile main commit 2085bb9ae23c13bebd18b3095737caa8ecbbe53f: rimosso lo step incompatibile e mantenuto l'SDK Android preinstallato nel runner GitHub, con JDK 17.
+- La nuova run sul commit correttivo deve ancora essere acquisita; MOB-012 resta Da eseguire. Non si dichiara superata la build Gradle.
