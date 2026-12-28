@@ -381,7 +381,7 @@
 - Backend CI run 52254260099 sul commit 948399744d4800b02cbfac8053dfe6fa5d409540: success; compilazione e test automatici superati.
 - Mobile CI run 52254318336 sul commit fbce6e1fea851e425a814af14a805110e8a9c6ec: success; TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze superati.
 - Corrette le regressioni emerse nelle prime CI: riferimento variabile nel test dei liquidi, argomenti dei test Offer e stile mancante nella scheda prezzo unitario. Le run correttive finali sono quelle sopra indicate.
-- Render teresia-backend ha autoDeploy=yes su main. Il push backend ha avviato automaticamente dep-dcp1jba9lscs73di3p00 (trigger new_commit), non richiesto manualmente; il deploy risultava ancora update_in_progress al controllo. L'auto-deploy va disabilitato dal Dashboard prima delle prossime modifiche che non devono essere distribuite.
+- Render teresia-backend ha autoDeploy=yes su main. Il push backend ha avviato automaticamente dep-dcp1jba9lscs73di3p00 (trigger new_commit), non richiesto manualmente; il deploy è poi terminato LIVE in Validation alle 08:12:56Z. L'auto-deploy va disabilitato dal Dashboard prima delle prossime modifiche che non devono essere distribuite.
 - I test manuali su dispositivo restano differiti; G1 resta aperto, nessuna fonte autorizzata o attivata, nessun prezzo demo.
 
 
