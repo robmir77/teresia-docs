@@ -140,3 +140,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 
 - CI run **52186942862** fallita al solo step TypeScript per un'espressione opzionale su stato catalogo inferito come `never`. Fix applicato in `d6eaf30`; stato CI del fix ancora non disponibile. VIS-005 resta Da eseguire; nessun aumento percentuale.
+
+### Aggiornamento 2026-12-28 — CI mobile schede risultati
+
+- Mobile CI run **52187006410** sul commit `d6eaf308302551aeef5e9aa839401760ac3ce6a1` completata con esito **success**.
+- TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze produzione superati.
+- La CI della tranche `StoreResultCard` / `InlineStatus` è chiusa; VIS-005 resta Da eseguire per verifica manuale Android/iOS (resa delle schede, stati, selezione, font scaling, touch target e safe area).
+- Avanzamento visuale confermato **55%**; avanzamento complessivo confermato **35%**. Nessuna variazione percentuale: restano aperti device test, smoke test HTTP, asset tecnici e G1 fonti retail.
+- Prossime priorità: (1) verifica UI su device e OPS-007 smoke test runtime; (2) completamento design system e asset launcher/splash; (3) qualificazione fonti autorizzate per G1. Nessun prezzo/demo data, scraping o deploy produzione.
