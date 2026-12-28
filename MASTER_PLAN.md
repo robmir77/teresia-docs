@@ -267,3 +267,11 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - **Deploy Validation aggiornato:** Render dep-dcp1lji9lscs73di6jvg sul commit backend fa48925 terminato **LIVE** alle 08:17:31Z tramite auto-deploy new_commit. Nessuna promozione Production. Il deploy non implica che l'endpoint offerte sia attivo: G1 resta aperto e la route continua a restituire 503 fail-closed.
 
 - TER-08 aggiornato dal 5% al **10%** per le fondazioni verificabili di normalizzazione, DTO e UI mobile con CI verde; non implica disponibilità di confronto live, che resta bloccata da G1.
+
+
+### Diagnostica per fonte dell'orchestrazione live — 28 dicembre 2026
+
+- L'orchestratore ora restituisce uno stato separato per ogni fonte: success, partial, unavailable o not_authorized, con nome, timestamp, latenza, conteggio risultati e nota di copertura quando disponibile.
+- Fonti non configurate e non autorizzate vengono escluse prima dell'invocazione; il gate globale disabilitato continua a terminare prima di ispezionare/invocare gli adapter.
+- Errori runtime dei provider non vengono esposti al client: la diagnostica usa un messaggio neutro e mantiene i risultati delle fonti funzionanti, marcando l'esito complessivo partial.
+- Implementazione commit backend 4f72dcb; CI run 52256242122 in corso al momento dell'aggiornamento. Nessun adapter concreto aggiunto, G1 resta aperto, endpoint pubblico 503 fail-closed.
