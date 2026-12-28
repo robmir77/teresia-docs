@@ -140,3 +140,10 @@ Modifiche da coprire nella campagna:
 - I selettori del raggio annunciano il valore e lo stato selezionato.
 - Verificare che il comportamento resti coerente con i limiti OpenAPI e con tastiera/screen reader su entrambe le piattaforme.
 - Stato: **Da eseguire** nella campagna finale Fase 1.
+
+
+### Aggiornamento — correttezza badge disponibilità offerte
+
+- Aggiunta copertura alla campagna finale: senza risposta valida/ `checkedAt`, la schermata offerte deve mostrare "NON DISPONIBILE" e non "LIVE"; dopo una risposta valida con timestamp deve mostrare "LIVE".
+- In modalità negozi deve restare visibile "CATALOGO" indipendentemente dallo stato offerte.
+- Stato: **Da eseguire** nella campagna manuale finale. CI del commit mobile `cd03f4031e3f4579b07040baac65779f5fca3153` da acquisire.
