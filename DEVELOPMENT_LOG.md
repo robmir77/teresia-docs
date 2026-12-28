@@ -353,3 +353,12 @@
 - Aggiunti test automatici per equivalenze, incompatibilità tra dimensioni e input non validi.
 - Il componente non è ancora collegato al flusso REST e non modifica il comportamento fail-closed delle offerte. G1 resta aperto; nessun deploy.
 - CI dei nuovi commit da verificare. Test manuali rimandati alla campagna finale.
+
+
+## 2026-12-28 — Regola prezzo confezione e unità di riferimento
+
+- Chiarito il modello funzionale del comparatore: il prezzo della confezione resta sempre un dato autonomo; il prezzo unitario di riferimento è un secondo valore calcolato.
+- Esteso `UnitPriceNormalizer` per calcolare il prezzo unitario direttamente dal prezzo confezione e dalla quantità netta dichiarata: kg/g/mg → €/kg; l/cl/ml → €/l; pezzi → €/pz; m/cm → €/m; m²/cm² → €/m².
+- La comparabilità richiede stessa unità di riferimento e stessa valuta. Quantità mancanti, zero/negative o unità sconosciute non generano valori stimati.
+- Test automatici aggiunti per esempi confezione, equivalenze metriche, unità alternative, valuta e dimensioni incompatibili. Corretto anche un errore sintattico nei nomi delle variabili dei test.
+- La logica non è ancora collegata alla REST API o alla UI; nessun provider live attivato e G1 resta aperto. CI da verificare; nessun deploy.
