@@ -131,4 +131,14 @@ Prossime verifiche G1:
 - verificare se i risultati hanno localizzazione di filiale esatta o solo online/CAP/nazionale;
 - decidere se la prima integrazione può essere limitata a prezzi online o promozioni chiaramente etichettate, separati dal confronto fisico per negozio.
 
-**Decisione corrente:** nessuna chiave API richiesta o inserita; nessuna chiamata a pagamento; nessun adapter attivato; G1 resta aperto. AZ Labs è il candidato prioritario per una prova gratuita controllata, subordinata alle verifiche upstream e di granularità geografica.
+**Decisione corrente:** chiave gratuita configurata, copertura account verificata; nessun adapter attivato e nessuna ricerca prodotto ancora eseguita. G1 resta aperto, subordinato alle verifiche upstream e di granularità geografica.
+
+
+## Aggiornamento verifica account AZ Labs — 28/12/2026
+
+- La chiave gratuita è stata configurata dall'utente in Render Validation; il segreto non è riportato nella documentazione.
+- Il probe di sola lettura `GET /api/v1/grocery/stores?country=it` ha risposto HTTP 200 e ha restituito `plan=free`, 7 insegne.
+- Insegne incluse: Esselunga (`it_esselunga`), Lidl (`it_lidl`), Aldi (`it_aldi`). Escluse: Iperal, Conad, Carrefour e Coop.
+- Deploy verificato LIVE: `dep-dcp3camt77fs73a6ce1g`. La chiamata al catalogo non consuma crediti; non è stata effettuata alcuna ricerca prodotto.
+- G1 resta aperto: il provider non concede diritti retailer upstream. Occorre qualificare i termini delle tre insegne incluse e la semantica dei singoli prezzi (`sourceKind`, `locationStatus`, `priceChannel`, `pricingScope`) prima di esporre offerte. Prezzi online/CAP/zone/nazionali non vanno associati a una filiale fisica.
+- Prossimo step: implementare adapter con query esclusivamente shopper-initiated, `require_exact` dove supportato, nessuna persistenza prezzi, filtro anti-sample e provenance completa. La prima ricerca controllata `latte` è pianificata nel test SRC-002 e consumerà un credito del piano gratuito.
