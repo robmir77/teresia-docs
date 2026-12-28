@@ -212,3 +212,10 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - CI del commit test da acquisire; nessun esito dichiarato al momento dell'aggiornamento.
 
 - Hardening modello offerta: `OfferSourceAdapter.Offer` valida campi obbligatori, prezzo/valuta, EAN/GTIN e date di validità (`d589aaf`); test dedicati aggiunti (`43b7506`). CI in attesa di acquisizione. Nessuna fonte attivata.
+
+
+### Aggiornamento — comparabilità prezzi unitari (28 dicembre 2026)
+
+- Backend `UnitPriceNormalizer` aggiunto su `main`: conversioni rigorose verso €/kg, €/l e €/pezzo a partire da denominatori espliciti.
+- Unità ambigue/non supportate non producono un prezzo comparabile. La logica non assume equivalenza tra formati confezione.
+- Test automatici dedicati aggiunti; esito CI della nuova tranche da acquisire. Nessun provider attivato, G1 ancora aperto; nessun deploy.
