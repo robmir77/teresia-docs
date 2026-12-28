@@ -261,3 +261,19 @@ Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel
 
 
 - Runtime OPS: deploy Validation `dep-dcp22961egvs73c86vhg` LIVE e bootstrap Quarkus/Neon/Flyway confermato dai log. Smoke test HTTP su `/q/health` e `/api/v1/offers/map` ancora Da eseguire da client esterno; nessuna verifica manuale dichiarata.
+
+## Catalogo retailer e fonte open data Milano — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Passi automatici | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| CAT-001 | Registrazione fonte catalogo DS49 | Dataset Comune di Milano DS49 e licenza CC BY 4.0 verificati | Verificare record catalog_sources per nome, owner, access_mode, terms_reference, rights_status ed enabled | Fonte registrata con attribuzione/licenza esplicita, diritti approvati e abilitazione limitata al catalogo negozi | Superato | Neon project late-star-34855323, DB teresia; source id c093238b-ba00-4345-a806-cc13d6121357; verifica SQL 2026-12-28 |
+| CAT-002 | Anagrafica insegne pilot | Fonte regionale/comunale e locator ufficiali confermano le insegne | Verificare retailers per brand_key Esselunga, Carrefour, Conad, Coop e Tigros | Cinque anagrafiche retailer attive, senza loghi non autorizzati | Superato | Neon SQL 2026-12-28; 5 retailer inseriti; logo_rights_status NOT_AVAILABLE |
+| CAT-003 | Catalogo negozi effettivi | CSV DS49 acquisito, record filtrati per settore alimentare e classificazione verificata | Importare solo record pertinenti; verificare insegna, indirizzo, coordinate, accuratezza e stato; chiamare nearby | Nessun esercizio non alimentare o record incerto viene attivato; nearby espone solo store verificati | Da eseguire | CSV non ancora acquisito/importato; stores=0 |
+| CAT-004 | Attribuzione e copertura fonte | Dataset DS49 CC BY 4.0 | Verificare attribuzione, data rilevazione, copertura e caveat per record importati | Attribuzione Comune di Milano; limite esercizi di vicinato dichiarato; nessuna pretesa di copertura completa | Da eseguire | Metadati ufficiali dataset verificati 2026-12-28 |
+
+### Registro esecuzioni — 28/12/2026
+
+| Data | Test ID | Esito | Versione / commit | Evidenza | Note |
+|---|---|---|---|---|---|
+| 2026-12-28 | CAT-001 | Superato | DB Neon teresia | Query SQL: fonte DS49 presente, rights_status=APPROVED, enabled=true | Abilitazione limitata al catalogo anagrafico; non autorizza offerte live |
+| 2026-12-28 | CAT-002 | Superato | DB Neon teresia | Query SQL: 5 retailer ACTIVE | Nessun logo pubblicato |
