@@ -383,3 +383,12 @@ Verifica Neon: 4 stores totali/attivi; 8.004 candidati in staging, 4 ACCEPTED e 
 
 - GitHub Actions Mobile CI run **52268883228** sul commit `6af9c5fe`: **success**. Superati install dependencies, TypeScript, Expo Doctor, Android JavaScript export e production dependency audit.
 - La CI non esegue ancora `expo prebuild` né `gradlew assembleRelease`: il codice JavaScript/config è verificato, ma la compilazione nativa Android e la verifica su dispositivo restano aperte (MOB-011).
+
+
+## G1 — Candidato provider API prezzi (2026-12-28)
+
+AZ Labs Grocery API è stato identificato come candidato prioritario per una prova tecnica senza costi ricorrenti obbligatori: piano Free con 250 richieste/mese e 50/giorno, senza carta. La documentazione dichiara sette insegne italiane ma solo tre store flagship fissi sul piano Free.
+
+**Non è una fonte ancora approvata.** AZ Labs specifica di non avere accordi con i retailer e di non poter concedere diritti sui contenuti upstream. Restano da verificare i termini delle singole insegne, la copertura reale del CAP di Milano, la distinzione tra prezzi online/promozionali/di filiale e la possibilità di associare una quotazione a un negozio Teresia. Nessun prezzo online o di zona sarà presentato come prezzo di una filiale fisica senza corrispondenza verificata.
+
+Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenuto, nessun adapter abilitato. G1 resta bloccante; TER-01 25%, TER-05 0%, avanzamento complessivo invariato al 38%.
