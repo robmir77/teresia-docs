@@ -452,3 +452,6 @@
 - Backend CI run **52259125430** sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`: **success** (Maven verify e suite completa). Il primo run 52258876564 aveva una sola asserzione errata nel test sulle condizioni promozionali; corretta l'aspettativa da comparable a conditional.
 - API-030–API-034 registrati Superato per i test automatici del servizio/contratto con adapter e repository sintetici. La query PostGIS vera, con catalogo popolato, resta da verificare via test DB/runtime.
 - Il deploy Render Validation per il commit 36261980 è stato avviato automaticamente da new_commit; al momento dell'aggiornamento è in corso. Nessuna promozione Production.
+
+
+- **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.

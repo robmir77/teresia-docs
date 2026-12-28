@@ -308,3 +308,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - **CI tranche contratto offerte:** backend commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`, run 52259125430 **success**. I test automatici API-030–API-034 sono superati per assemblaggio/ordinamenti/DTO con repository sintetico. La verifica della query PostGIS contro un catalogo popolato e lo smoke test HTTP restano aperti. Percentuali TER-05/TER-08 e complessiva invariate; G1 resta bloccante.
+
+
+- **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.

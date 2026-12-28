@@ -312,3 +312,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 - Backend CI run **52259125430** sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`: **success**. I test API-030–API-034 superano l'assemblaggio del contratto, associazione applicativa, ordinamenti, prezzo/validità/condizioni e provenienza usando adapter e repository sintetici.
 - Limite noto: il test non popola il catalogo PostGIS e non esegue ancora la query SQL di associazione su record reali. Lo smoke test DB/runtime resta da eseguire. G1 è ancora chiuso, il flag live resta false e nessuna offerta live viene restituita.
+
+
+- **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.

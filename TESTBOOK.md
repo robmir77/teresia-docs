@@ -258,3 +258,6 @@ Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel
 
 
 - API-030–API-034: suite automatica backend completata con esito **Superato** nella CI 52259125430 sul commit correttivo 36261980. Copertura: assemblaggio del servizio con adapter/repository sintetici, mismatch retailer, ordinamento per prezzo unitario e distanza, prezzo confezione/unitario, validità, condizioni e provenienza. La query PostGIS vera è compilata ma resta da verificare con smoke test DB/runtime su catalogo reale; nessun record retail è stato inserito.
+
+
+- Runtime OPS: deploy Validation `dep-dcp22961egvs73c86vhg` LIVE e bootstrap Quarkus/Neon/Flyway confermato dai log. Smoke test HTTP su `/q/health` e `/api/v1/offers/map` ancora Da eseguire da client esterno; nessuna verifica manuale dichiarata.
