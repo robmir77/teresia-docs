@@ -289,3 +289,7 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Aggiunta OfferSourceStatusView per mappare i risultati interni dell'orchestratore al contratto OpenAPI SourceStatus, inclusi gli stati not_authorized e unavailable.
 - Il DTO espone solo diagnostica controllata, non eccezioni/provider internals. Test automatici aggiunti; CI da acquisire.
 - Commit backend 63bff75. Render auto-deploy dep-dcp1qha9lscs73dicmbg avviato (build_in_progress) dal push su main; il precedente deploy Validation resta LIVE finché quello nuovo non termina. Nessun deploy Production.
+
+- Backend CI run 52256615417 sul commit 63bff75: **success** (job verify e tutti gli step verdi); API-029 superato.
+- Render Validation dep-dcp1qha9lscs73dicmbg sul commit 63bff75 terminato **LIVE** alle 08:28:04Z tramite auto-deploy su main. Nessun nuovo warning Vert.x BlockedThreadChecker nella finestra log immediatamente successiva.
+- Il DTO REST dei source status è distribuito, ma non è ancora collegato all'endpoint offerte. /api/v1/offers/map continua a restare fail-closed 503 finché G1 non è superato; nessun provider live attivo.
