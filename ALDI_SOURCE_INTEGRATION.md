@@ -90,7 +90,7 @@ Il provider endpoint non viene considerato autorizzazione sufficiente in assenza
 - DAT-036: mapping servicePoint/store — Bloccato.
 - DAT-037: autorizzazione downstream documentata — Bloccato.
 - DAT-038: copertura e paginazione — Bloccato.
-- DAT-039: prova runtime protetta da rights gate — Da eseguire.
+- DAT-039: prova negativa del rights gate con retailer scope ALDI — Superato (Backend CI 52284359673 SUCCESS; nessuna chiamata HTTP eseguita).
 
 ## Avanzamento
 
