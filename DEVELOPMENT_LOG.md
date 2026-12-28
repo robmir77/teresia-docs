@@ -404,3 +404,5 @@
 - Il DTO non è ancora collegato all'endpoint /api/v1/offers/map; nessuna fonte autorizzata, G1 aperto e risposta 503 fail-closed invariata.
 
 - Render Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 completato LIVE alle 08:17:31Z tramite auto-deploy su main. Nessuna promozione Production; l'endpoint offerte resta fail-closed perché G1 non è superato.
+
+- Controllo successivo dei log dopo dep-dcp1lji9lscs73di6jvg: non è stata rilevata una nuova occorrenza del warning Vert.x BlockedThreadChecker nella finestra di avvio del deploy più recente.
