@@ -608,3 +608,11 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - Render deploy dep-dcp4eog2206s73bl72gg sul commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df completato LIVE alle 11:29:16Z.
 - Log di avvio: Quarkus 3.40.2.1 avviato; Flyway ha validato tutte le 6 migrazioni e confermato schema v6 aggiornato.
 - Questo deploy include solo test e rifiniture non invasive rispetto al runtime precedente; global gate prezzi resta OFF. La CI backend 52285187418 è SUCCESS con 63 test, inclusa l'integrazione PostgreSQL dell'authorizer.
+
+
+### Rafforzamento Mobile CI — build Android nativa (28/12/2026)
+
+- Aggiornato il workflow mobile sul commit d4dd12745768ae32fc49a13eeacb4a37ad483cec: setup JDK 17 e Android SDK, Expo prebuild per Android e Gradle assembleRelease.
+- Mobile CI run 52285800196 è queued; nessun esito dichiarato prima della conclusione.
+- Obiettivo: verificare la compilazione nativa di MapLibre e dei moduli Expo, non soltanto l'export JavaScript. MOB-012 aggiunto al Testbook.
+- La build/installazione fisica e il test su smartphone restano comunque necessari per DAT-042.
