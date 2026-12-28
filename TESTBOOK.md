@@ -184,3 +184,9 @@ Modifiche da coprire nella campagna:
 | ID | Area | Prerequisiti | Procedura | Risultato atteso | Esito | Evidenza / commit |
 |---|---|---|---|---|---|---|
 | API-018 | Validazione payload offerta | Record Offer normalizzato | Costruire payload con identità/prezzo/valuta/EAN/date validi e casi malformati | Payload coerenti accettati; prezzo negativo, valuta/EAN non validi e intervallo invertito rifiutati | Da eseguire | Backend `d589aaf`; test `43b7506`; CI da acquisire |
+
+
+| ID | Area | Caso | Prerequisiti / passi | Risultato atteso | Stato |
+|---|---|---|---|---|---|
+| API-019 | Prezzi unitari | Normalizzazione denominatori espliciti | Eseguire i test UnitPriceNormalizerTest su g/kg, ml/l e pezzi | Prezzi normalizzati solo all'interno della stessa dimensione fisica | Da verificare in CI |
+| API-020 | Prezzi unitari | Rifiuto unità ambigue | Eseguire test con unità mancanti, negative, zero o non riconosciute | Nessun valore comparabile viene prodotto | Da verificare in CI |
