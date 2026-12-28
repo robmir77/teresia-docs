@@ -461,3 +461,14 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - CI backend run 52278666623 in corso; nessun esito dichiarato.
 - Render Validation deploy V5 in coda dietro un precedente deploy ancora update_in_progress; applicazione Flyway V5 non verificata.
 - La policy è al momento una fondazione testata in isolamento: non è ancora collegata al runtime adapter/orchestrator né a un pannello amministrativo. Il gate globale offerte resta OFF.
+
+
+## Price Engine — enforcement runtime del registro diritti (28/12/2026)
+
+- Backend commit `b2cdeafba476b6a82b09d8522c26f4de1fe68fde`: aggiunti `SourceRightsChecker` e `SourceRightsAuthorizer`, che leggono il registro PostgreSQL prima dell'invocazione dell'adapter.
+- La ricerca filtrata richiede autorizzazione per ciascuna insegna richiesta; la ricerca senza filtro richiede un grant source-wide. Sono richiesti entrambi gli usi FETCH e DISPLAY, territorio e finalità configurati.
+- Aggiunta migration V6 per la chiave stabile `catalog_sources.source_key`, collegata al sourceId degli adapter. Le fonti esistenti non ricevono chiavi automaticamente.
+- Il controllo è fail-closed in caso di grant mancante, errore DB, scope parziale o fonte sconosciuta.
+- Commit di test `01845e5626a5a1332b409808f185ff345931d5ab`: test d'integrazione PostgreSQL dell'autorizzatore e test che verifica che un diniego del registro impedisca la chiamata all'adapter.
+- Backend CI run `52279151656` in corso; esito non ancora acquisito. Render Validation è in coda per un precedente deploy bloccato; V5/V6 non ancora verificate su Neon.
+- Nessun adapter prezzi è attivo e `teresia.sources.live.enabled=false` resta invariato.
