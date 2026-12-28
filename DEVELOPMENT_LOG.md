@@ -619,3 +619,14 @@
 - Commit test `01845e5626a5a1332b409808f185ff345931d5ab`: test PostgreSQL dell'autorizzatore e test di blocco dell'adapter in caso di diniego.
 - CI run `52279151656` in corso al momento della registrazione. Render Validation resta in coda per un precedente deploy ancora bloccato; V5/V6 non risultano applicate su Neon.
 - Nessuna fonte prezzi abilitata, nessun adapter commerciale attivo, nessuna query o raccolta live eseguita.
+
+
+### Verifica CI — enforcement runtime diritti fonte (28/12/2026)
+
+- Backend CI run `52279151656` sul commit `01845e5626a5a1332b409808f185ff345931d5ab`: **success**, 47 test, 0 failure/error.
+- SourceRightsAuthorizerTest 1/1: grant specifico per retailer autorizza solo la ricerca filtrata coperta; ricerca non filtrata e retailer sconosciuto sono negati.
+- OfferSearchOrchestratorTest 6/6: il controllo del registro avviene prima dell'adapter; un diniego impedisce l'invocazione.
+- SourceRightsPolicyTest 6/6. DAT-011, DAT-012 e DAT-014 Superato.
+- Aggiunto un ulteriore test DB negativo nel commit `2ea4043cc911e444155fb0c2d28c3a562c5c16d2` per verificare che PostgreSQL rifiuti APPROVED senza conferma upstream ed evidenza. CI run `52279376685` in corso.
+- TER-05 aggiornato all'12%; progetto complessivo indicativo 38%.
+- Render Validation: build/deploy del commit `01845e5` in corso; `d850e4c` terminato `update_failed`; commit `2ea4043` in coda. Nessuna conferma di applicazione V5/V6 su Neon.
