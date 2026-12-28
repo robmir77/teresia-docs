@@ -353,3 +353,17 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Controllo PostGIS: query di distanza da Piazza Duomo eseguita sui candidati con coordinate. Alcuni record dimostrano perché la revisione è necessaria (es. farmacia classificata con settore alimentare e flag `SPECIAL_CATEGORY`).
 - Tabella separata e non esposta via API; `stores=0` invariato. Nessuna attività è comparsa nella mappa pubblica.
 - TER-04 aggiornato al 55%; avanzamento complessivo 37%. TER-01 resta 25%; G1 offerte live resta separato e non superato.
+
+
+### Primo lotto di punti vendita verificati — 28/12/2026
+
+Quattro Carrefour Express sono stati verificati tramite store locator ufficiale Carrefour, con coordinate tratte dal link Google Maps della pagina ufficiale, e inseriti nel catalogo:
+- Via Cosseria 1, 20136 — 45.4521118, 9.1843883.
+- Via Fontana 22, 20122 — 45.4615021482, 9.2054688971.
+- Via Giovanni da Milano 7, 20133 — 45.4695659276, 9.2246395962.
+- Viale Gran Sasso 3, 20131 — 45.4837723, 9.2180559.
+
+Tutti e quattro sono `ACTIVE`, associati al retailer Carrefour e alla fonte DS49 approvata; le pagine ufficiali sono registrate nel campo website. Nessun logo è stato abilitato. Il confronto delle coordinate ufficiali con DS49 mostra scarti tra 19 e 40 metri; l'accuratezza metrica resta non dichiarata.
+
+Verifica Neon: 4 stores totali/attivi; 8.004 candidati in staging, 4 ACCEPTED e 8.000 PENDING_REVIEW. La query PostGIS per un raggio di 5 km da Piazza Duomo restituisce i quattro negozi con distanze 1,25 / 1,41 / 2,77 / 3,09 km. La route HTTP pubblica e il test su device devono ancora essere verificati.
+- TER-04 aggiornato al 60%; avanzamento complessivo 38%. TER-01 25%; G1 offerte live ancora aperto.
