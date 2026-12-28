@@ -12,7 +12,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | **25%** | Dieci piste mappate; dataset open data comunale Milano DS49 qualificato CC BY 4.0 per esercizi di vicinato; nessun feed, licenza o diritto d'interrogazione live ancora qualificato; G1 bloccante |
 | TER-02 | Specifiche di dominio e UX | Flusso map-first, modello dati, API e regole confronto live | **75%** | Flussi UX, dizionario dati e OpenAPI preliminare pubblicati; allineamento completo e validazione tooling ancora aperti |
 | TER-03 | Fondazioni tecniche | Expo/Quarkus, CI, PostgreSQL/PostGIS, API catalogo, runtime e osservabilità | **85%** | CI backend/mobile verde, Neon/PostGIS operativo, Render LIVE e Flyway V1 verificata; backup, monitoraggio e smoke test HTTP da completare |
-| TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **55%** | Schema/API PostGIS e mobile implementati; DS49 acquisito e 8.004 candidati importati in staging non pubblico; riconciliazione, verifica operatività e promozione a stores ancora aperte |
+| TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **60%** | DS49 acquisito; 8.004 candidati in staging e 4 Carrefour Express verificati/attivi nel catalogo PostGIS; copertura restante, verifica HTTP/mobile e attribuzione UI ancora aperte |
 | TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri | **0%** | Non avviata: dipende dal gate G1 e dai diritti sulle fonti |
 | TER-06 | Preferiti e personalizzazione | Preferiti, impostazioni e privacy; eventuale account Fase 2 | **0%** | Non avviata; registrazione esclusa dalla Fase 1 |
 | TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione | **0%** | Non avviata |
@@ -20,7 +20,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | **20%** | CI e test automatici iniziali verdi; campagna E2E, sicurezza e device non eseguita |
 | TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | **0%** | Non avviata; nessun rilascio pilot autorizzato |
 
-**Avanzamento complessivo indicativo: 37%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
+**Avanzamento complessivo indicativo: 38%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
 
 ## Gate di avanzamento
 
@@ -44,7 +44,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 
 ## Tranche attiva — TER-03 / TER-04
 
-**Avanzamento tranche: TER-03 85% · TER-04 55%.**
+**Avanzamento tranche: TER-03 85% · TER-04 60%.**
 
 1. Formalizzare PostgreSQL + PostGIS come motore dati geografico; Neon selezionato e istanza dedicata creata.
 2. Definire schema relazionale retailer/store, provenienza coordinate, verifica indirizzo e diritti immagine.
@@ -328,3 +328,12 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - TER-04 passa dal 50% al **55%**: dataset ufficiale acquisito e profilato; migration V2 e staging non pubblico deployati; 8.004 record candidati inseriti e verificati su Neon.
 - L'avanzamento complessivo passa dal 36% al **37%** secondo la media semplice delle dieci fasi conteggiate.
 - Non sono stati promossi record in `stores`: la ricerca pubblica resta vuota fino a verifica puntuale di insegna, attività, coordinate e stato. CAT-003, CAT-004 e CAT-007 restano aperti.
+
+
+## 2026-12-28 — Primo lotto negozi verificati pubblicabili
+
+- TER-04 passa al **60%**: quattro punti vendita Carrefour Express sono stati riconciliati con candidati DS49, verificati sullo store locator ufficiale e inseriti come ACTIVE in `stores`.
+- Le coordinate sono state prese dal link Google Maps collegato alle pagine ufficiali Carrefour; scostamento rispetto alle coordinate DS49: 19–40 m. Nessuna accuratezza metrica viene dichiarata nel DB (`coordinate_accuracy_meters=NULL`).
+- La query PostGIS equivalente a nearby su raggio 5 km dal centro di Milano restituisce quattro negozi con distanze 1,25–3,09 km.
+- 8.000 candidati restano PENDING_REVIEW; nessuna promozione automatica. Test HTTP esterno e verifica su device ancora aperti.
+- Avanzamento complessivo indicativo **38%**; G1 offerte live resta separato e non superato.
