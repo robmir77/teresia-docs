@@ -660,4 +660,6 @@
 - CI backend run `52280997164` sul commit `7961e94ffdbf5090fa262ce44abfa0c46c83c88a`: **53 test, 0 failure, 0 error, 0 skipped; BUILD SUCCESS**.
 - 4 test parser Esselunga e 7 test orchestratore/rights scope superati.
 - DAT-020, DAT-021 e DAT-022 marcati Superato. DAT-015 (scope scritto), DAT-017 (search/paginazione upstream), DAT-018 (applicabilità geografica) e DAT-019 (test live protetto da grant) restano aperti.
-- Render Validation deploy `dep-dcp42nmt77fs73a6oti0` in build; attesa LIVE e smoke health. Il gate globale resta OFF e il grant Esselunga resta PENDING.
+- Render Validation deploy `dep-dcp42nmt77fs73a6oti0`: build completata con BUILD SUCCESS, deployment in corso/health check non ancora confermato; attesa LIVE e smoke health. Il gate globale resta OFF e il grant Esselunga resta PENDING.
+
+- Stato Render aggiornato: build Docker/Quarkus del commit `7961e94` terminata con BUILD SUCCESS; deploy `dep-dcp42nmt77fs73a6oti0` ancora `update_in_progress`, smoke health non ancora verificato.
