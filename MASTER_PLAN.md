@@ -12,7 +12,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | **25%** | Dieci piste mappate; dataset open data comunale Milano DS49 qualificato CC BY 4.0 per esercizi di vicinato; nessun feed, licenza o diritto d'interrogazione live ancora qualificato; G1 bloccante |
 | TER-02 | Specifiche di dominio e UX | Flusso map-first, modello dati, API e regole confronto live | **75%** | Flussi UX, dizionario dati e OpenAPI preliminare pubblicati; allineamento completo e validazione tooling ancora aperti |
 | TER-03 | Fondazioni tecniche | Expo/Quarkus, CI, PostgreSQL/PostGIS, API catalogo, runtime e osservabilità | **85%** | CI backend/mobile verde, Neon/PostGIS operativo, Render LIVE e Flyway V1 verificata; backup, monitoraggio e smoke test HTTP da completare |
-| TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **50%** | Schema/API PostGIS e test CI superati; consultazione mobile implementata e CI verde; catalogo vuoto, fonti/coordinate e test device ancora aperti |
+| TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **55%** | Schema/API PostGIS e mobile implementati; DS49 acquisito e 8.004 candidati importati in staging non pubblico; riconciliazione, verifica operatività e promozione a stores ancora aperte |
 | TER-05 | Verticale offerte live | Adapter autorizzati, interrogazione real time, normalizzazione transitoria, ricerca e filtri | **0%** | Non avviata: dipende dal gate G1 e dai diritti sulle fonti |
 | TER-06 | Preferiti e personalizzazione | Preferiti, impostazioni e privacy; eventuale account Fase 2 | **0%** | Non avviata; registrazione esclusa dalla Fase 1 |
 | TER-07 | Qualità e amministrazione | Monitor fonti, latenza, disponibilità, copertura, segnalazioni e riconciliazione | **0%** | Non avviata |
@@ -20,7 +20,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | **20%** | CI e test automatici iniziali verdi; campagna E2E, sicurezza e device non eseguita |
 | TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | **0%** | Non avviata; nessun rilascio pilot autorizzato |
 
-**Avanzamento complessivo indicativo: 36%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
+**Avanzamento complessivo indicativo: 37%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
 
 ## Gate di avanzamento
 
@@ -44,7 +44,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 
 ## Tranche attiva — TER-03 / TER-04
 
-**Avanzamento tranche: TER-03 85% · TER-04 50%.**
+**Avanzamento tranche: TER-03 85% · TER-04 55%.**
 
 1. Formalizzare PostgreSQL + PostGIS come motore dati geografico; Neon selezionato e istanza dedicata creata.
 2. Definire schema relazionale retailer/store, provenienza coordinate, verifica indirizzo e diritti immagine.
@@ -321,3 +321,10 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Verifica DB: 1 fonte e 5 retailer; 0 operatori e 0 negozi. Nessun negozio è stato inventato o attivato. La query nearby continua correttamente a restituire items: [] finché non vengono importati record verificati.
 - Download automatico del CSV non completato nell'ambiente di lavoro; non è stata eseguita alcuna importazione massiva. Il prossimo passo è acquisire il CSV ufficiale, filtrare solo esercizi alimentari pertinenti e verificare i record/coordinate.
 - TER-01 aggiornato al 25%; TER-04 resta 50% perché non esistono ancora negozi importati e verificati. Avanzamento complessivo arrotondato al 36%. G1 per offerte live resta separato e aperto.
+
+
+## 2026-12-28 — DS49 acquisito e candidati in staging
+
+- TER-04 passa dal 50% al **55%**: dataset ufficiale acquisito e profilato; migration V2 e staging non pubblico deployati; 8.004 record candidati inseriti e verificati su Neon.
+- L'avanzamento complessivo passa dal 36% al **37%** secondo la media semplice delle dieci fasi conteggiate.
+- Non sono stati promossi record in `stores`: la ricerca pubblica resta vuota fino a verifica puntuale di insegna, attività, coordinate e stato. CAT-003, CAT-004 e CAT-007 restano aperti.
