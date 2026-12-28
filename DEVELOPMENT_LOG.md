@@ -276,3 +276,10 @@
 - Nessun test manuale eseguito: per decisione utente saranno consolidati a fine Fase 1. La CI automatica resta attiva sui commit.
 - Nessuna fonte live attivata, nessun prezzo dimostrativo e nessun deploy produzione.
 - Percentuali invariate: progetto **35%**, design system **55%**.
+
+## 2026-12-28 — Integrazione dettaglio punto vendita mobile
+
+- `teresia-mobile` commit `99c81f7f32c08eab09ab1111d39bdf4a68f6baaf`: chiamata a `GET /api/v1/stores/{storeId}` alla selezione di un negozio da mappa/lista; visualizzazione condizionale di telefono e sito.
+- `teresia-mobile` commit `14e14e25e652a6c728177952d1e8ec37f76c424f`: protezione da race condition tra selezioni rapide tramite request counter; dati dettaglio associati all'ID del negozio corrente.
+- In caso di errore il riepilogo rimane disponibile.
+- Verifiche manuali rinviate a fine Fase 1 come richiesto; percentuali non modificate.
