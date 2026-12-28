@@ -325,3 +325,13 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Conteggi verificati dopo il seed: 1 catalog source, 5 retailer, 0 operatori, 0 stores. Nessun negozio attivo inserito; nearby restituisce ancora lista vuota.
 - Il CSV non è stato scaricato/importato in questa tranche; nessun record o coordinata è stato inventato. TER-04 resta 50%; TER-01 sale al 25%; avanzamento complessivo indicativo 36%.
 - La fonte DS49 riguarda esclusivamente il catalogo negozi e non abilita acquisizione o redistribuzione di offerte/prezzi promozionali: G1 offerte live resta aperto.
+
+
+### Verifica operativa aggiuntiva — 28 dicembre 2026
+
+- `GET /q/health` verificato dal browser dell'utente: Quarkus `status=UP`, database connection health check `UP`.
+- `GET /api/v1/stores/nearby?lat=45.4642&lon=9.1900` verificato: `items=[]`. Risultato atteso perché il DB contiene 0 stores; non è un difetto dell'endpoint.
+- Richiesta con coordinate assenti/non valide verificata: `INVALID_COORDINATES`.
+- Schema e dati Neon ricontrollati direttamente: 1 fonte DS49 APPROVED/enabled, 5 retailer ACTIVE, 0 operatori, 0 stores.
+- Restano da eseguire: verifica dettaglio negozio con record reale, test PostGIS su catalogo popolato, smoke test offerte (che deve rimanere fail-closed con G1 non superato), campagna manuale mobile.
+- Il tentativo di acquisizione del CSV DS49 non è riuscito per indisponibilità di accesso rete/DNS nell'ambiente; la scheda ufficiale documenta in alternativa la DataStore API CKAN. CAT-003 resta bloccato in attesa del CSV/export completo. Percentuali invariate: TER-01 25%, TER-04 50%, progetto 36%.
