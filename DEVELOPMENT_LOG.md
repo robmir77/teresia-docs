@@ -533,3 +533,11 @@
 - Confronto: Prisy dichiara licenza per pubblicazione consumer solo su Enterprise da €600/mese; non è coerente con il vincolo attuale di non sostenere costi ricorrenti.
 - Nessuna API key creata, nessuna richiesta live o spesa, nessuna modifica runtime. Nessun adapter abilitato; G1 resta aperto.
 - Testbook aggiornato con SRC-001…SRC-005; i test live restano bloccati finché non sarà disponibile una chiave gratuita e non saranno verificate le condizioni upstream.
+
+
+## 2026-12-28 — AZ Labs account coverage probe
+
+- Added startup probe `AzLabsStoreCatalogProbe` in backend. It uses the configured secret only in the Authorization header and calls the provider's documented zero-credit Italy retailer directory endpoint.
+- Logs are restricted to sanitized retailer IDs/names and plan inclusion flags; no credentials or raw response body are logged.
+- The probe does not call `/search`, does not consume product credits, does not persist data and does not enable the source gate.
+- Commits `1cb32d5` and `68ce7b1`; Render build/deploy still being verified. SRC-006 added to Testbook.
