@@ -232,3 +232,5 @@ Modifiche da coprire nella campagna:
 | API-028 | Orchestrazione fonti | Adapter mock configurati/non configurati/autorizzati e adapter con risposta parziale/errore | Eseguire la ricerca con gate OFF e ON, verificando la diagnostica per fonte | Gate OFF non invoca adapter; non configurati/non autorizzati esclusi; latenza, timestamp e conteggio registrati per le fonti interrogate; errore isolato e risultato complessivo partial; dettagli interni non esposti | Superato | Backend commit 4f72dcb; CI 52256242122 success |
 
 - API-028: test automatici superati nella Backend CI run 52256242122 (commit 4f72dcb). La prova usa adapter mock; nessuna fonte commerciale reale è stata attivata.
+
+- Deploy Validation dep-dcp1pc29lscs73dibabg LIVE; i test automatici API-028 sono superati. Il deploy non sostituisce test HTTP dell'endpoint né test end-to-end con provider reale. Due warning Vert.x BlockedThreadChecker solo durante bootstrap (circa 3 s); nessuna ricorrenza immediata nei log consultati.
