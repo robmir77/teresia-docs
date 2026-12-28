@@ -397,12 +397,12 @@ Nota: DAT-008 verifica solo la logica di identità in memoria. Non dimostra anco
 
 | ID | Area | Prerequisiti / scenario | Passi | Risultato atteso | Stato | Evidenza |
 |---|---|---|---|---|---|---|
-| DAT-010 | Schema registro diritti per categoria | Backend V5 migration applicata su PostgreSQL | Verificare tabella, FK fonte/retailer, categorie, status, scope e vincoli APPROVED | Una fonte non può risultare APPROVED senza operazioni, territorio, finalità, conferma diritti provider/upstream, evidenza, versione termini e revisione | Da eseguire | Migration V5 nel commit backend 46367a2; deploy e verifica DB pending |
+| DAT-010 | Schema registro diritti per categoria | Backend V5 migration applicata su PostgreSQL | Verificare tabella, FK fonte/retailer, categorie, status, scope e vincoli APPROVED | Una fonte non può risultare APPROVED senza operazioni, territorio, finalità, conferma diritti provider/upstream, evidenza, versione termini e revisione | Superato | Neon Validation SQL 28/12/2026: `source_data_rights` presente; commit `2ea4043cc911e444155fb0c2d28c3a562c5c16d2`; Render deploy `dep-dcp3tpg3o20c739revp0` LIVE |
 | DAT-011 | Policy autorizzazione fail-closed | JUnit SourceRightsPolicyTest | Verificare fonte pending, evidenze mancanti, diritti upstream mancanti, categoria, retailer, operazione, finalità, territorio e scadenza | Solo grant completo, approvato, attivo e coerente con la richiesta è ammesso | Superato | CI backend run 52278666623: 45 test, 0 failure/error; SourceRightsPolicyTest 6/6 |
 | DAT-012 | Integrazione runtime del registro | DAT-010 e DAT-011 superati | Verificare che OfferSearchOrchestrator consulti SourceRightsChecker prima di chiamare l'adapter | Nessun adapter viene invocato senza grant valido per il perimetro richiesto | Superato | CI backend run 52279151656: 47 test, 0 failure/error; test rights denial prevents adapter invocation |
 
 
-| DAT-013 | Chiave stabile fonte-adapter | Migration V6 applicata | Verificare source_key univoca, formato e comportamento null per fonti non onboarded | Solo fonti esplicitamente mappate possono essere cercate nel registro | Da eseguire | Migration V6 nel commit b2cdeaf; deploy Validation pending |
+| DAT-013 | Chiave stabile fonte-adapter | Migration V6 applicata | Verificare source_key univoca, formato e comportamento null per fonti non onboarded | Solo fonti esplicitamente mappate possono essere cercate nel registro | Superato | Neon Validation SQL 28/12/2026: `catalog_sources.source_key` presente e nullable; deploy `dep-dcp3tpg3o20c739revp0` LIVE |
 | DAT-014 | Autorizzazione runtime per retailer | DAT-010…013 e CI superati | Verificare grant per ogni retailer selezionato, grant source-wide per ricerca non filtrata, FETCH+DISPLAY, territorio e finalità | Scope incompleto o fonte non mappata non invoca l'adapter | Superato | CI backend run 52279151656: SourceRightsAuthorizerTest e test orchestrator superati |
 
 
@@ -418,8 +418,5 @@ Nota: DAT-008 verifica solo la logica di identità in memoria. Non dimostra anco
 
 ### Verifiche infrastrutturali diritti — 28/12/2026
 
-| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza / commit |
-|---|---|---|---|---|---|---|
-| DAT-010 | Schema registro diritti per categoria | Backend V5 migration applicata su PostgreSQL | Verificare tabella, FK fonte/retailer, categorie, status, scope e vincoli APPROVED | Una fonte non può risultare APPROVED senza operazioni, territorio, finalità, conferma diritti provider/upstream, evidenza, versione termini e revisione | Superato | Neon Validation SQL 28/12/2026: `source_data_rights` presente; commit `2ea4043cc911e444155fb0c2d28c3a562c5c16d2`; Render deploy `dep-dcp3tpg3o20c739revp0` LIVE |
-| DAT-013 | Chiave stabile fonte-adapter | Migration V6 applicata | Verificare source_key univoca, formato e comportamento null per fonti non onboarded | Solo fonti esplicitamente mappate possono essere cercate nel registro | Superato | Neon Validation SQL 28/12/2026: `catalog_sources.source_key` presente e nullable; deploy `dep-dcp3tpg3o20c739revp0` LIVE |
+DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono riportate nelle rispettive righe del registro. La presenza delle tabelle non equivale a un'autorizzazione commerciale per una fonte.
 
