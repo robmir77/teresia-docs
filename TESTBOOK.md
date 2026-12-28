@@ -106,3 +106,13 @@ Il pilot non può essere dichiarato pronto se i casi bloccanti relativi a fonti 
 - VIS-005: **CI Superata**, verifica manuale su dispositivo ancora **Da eseguire**. La run 52187006410 sul commit mobile `d6eaf308302551aeef5e9aa839401760ac3ce6a1` ha superato installazione dipendenze, TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze produzione.
 - VIS-005 non è complessivamente superato finché non vengono verificati su Android/iOS schede negozi/offerte, stati loading/empty/error, selezione, font scaling, touch target e safe area.
 - Registro esecuzioni: 2026-12-28 | VIS-005 | CI Superata; device Da eseguire | mobile commit `d6eaf30`, GitHub Actions run `52187006410` | job verify success, tutti gli step di controllo verdi | La CI non sostituisce la verifica UI nativa.
+
+### Nota di pianificazione — 2026-12-28
+
+Su indicazione utente, la campagna di test manuali (VIS-003/004/005, OPS-007 ed E2E) viene consolidata alla fine della Fase 1, anziché eseguita dopo ogni tranche. Gli esiti CI automatici continuano a essere acquisiti dai workflow, ma i casi manuali restano **Da eseguire** fino alla campagna finale.
+
+Modifiche da coprire nella campagna:
+- Layout mobile: campo ricerca a larghezza piena, azioni Cerca prezzi/Negozi affiancate e resa su viewport stretti.
+- Pannello risultati scrollabile con mappa sempre fruibile.
+- Annunci accessibili, label/hint dei controlli, chip ordinamento e schede risultato.
+- API offerte: query 2–160 caratteri, coordinate e raggio finiti, sort ammesso, massimo 20 filtri retailer, limit 1–100; risposta 503 fail-closed senza fonti autorizzate.
