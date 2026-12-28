@@ -277,3 +277,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Implementazione commit backend 4f72dcb; CI run 52256242122 in corso al momento dell'aggiornamento. Nessun adapter concreto aggiunto, G1 resta aperto, endpoint pubblico 503 fail-closed.
 
 - **CI diagnostica fonti:** Backend CI run 52256242122 sul commit 4f72dcb completata con esito success. I test di orchestrazione per gate, autorizzazioni, errori parziali, identità fonte e risposte incomplete sono verdi.
+
+
+- **Deploy Validation completato:** dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato LIVE alle 08:25:45Z. Log runtime confermano PostgreSQL 17.12, Flyway valida 1 migration e schema V1 up-to-date, Quarkus 3.40.2.1 avviato. Durante il bootstrap sono stati emessi due warning Vert.x BlockedThreadChecker (circa 3 s); nessuna nuova occorrenza nella finestra immediatamente successiva. Da monitorare nelle prossime verifiche.
