@@ -713,3 +713,20 @@
 - Neon confermato: source aldi presente, enabled=false, rights_status=PENDING; retailer aldi presente ACTIVE con logo_rights_status=NOT_AVAILABLE; grant PRICE APPROVED count=0.
 - Non è stata eseguita alcuna richiesta ALDI live. La raggiungibilità diretta dell'health URL non è stata verificata dal runtime di analisi; lo stato LIVE e i log di startup sono evidenza deploy, non prova di chiamata API.
 - DAT-034 e DAT-035 Superato; DAT-036/037/038 restano Bloccati; DAT-039 resta Da eseguire per una prova negativa specifica del gate.
+
+
+### Evidenza ufficiale service point H371 — 28/12/2026
+
+- La ricerca sul locator ufficiale ALDI ha identificato il percorso store `/Milano/Via-Cenisio-11/H371`: ALDI Via Cenisio 11, 20154 Milano. Fonte ufficiale: https://www.aldi.it/punti-vendita-e-orari-di-apertura/l/Milano/Via-Cenisio-11/H371
+- Il codice `H371` coincide quindi con l'identificativo del punto vendita ALDI di Via Cenisio 11, Milano. La corrispondenza tra il codice e la filiale è verificata dal locator ufficiale; non è ancora una prova sufficiente che il payload del product-search-suggestion sia prezzo specifico per quella filiale o che ogni prodotto sia fisicamente disponibile.
+- Il retailer ALDI è già presente in Neon come `brand_key=aldi`, ID `006b55fe-6233-4675-aeb5-e1562042b43b`, ACTIVE; `logo_rights_status=NOT_AVAILABLE`. Non usare logo ALDI finché non autorizzato.
+- Non esiste ancora un record in `stores` per Via Cenisio 11. Le coordinate reperite da directory terze non sono state considerate coordinate verificate e non sono state inserite. Nessuna riga negozio creata, nessuna offerta associata.
+- Prossimo gate geografico: acquisire coordinate affidabili e verificare la semantica del campo `servicePoint` con ALDI; poi creare il record negozio con provenienza e accuratezza documentate. La fonte prezzi rimane PENDING/disabilitata e il gate globale OFF.
+
+
+### Qualificazione service point ALDI H371 — 28/12/2026
+
+- Identificato H371 nel locator ufficiale ALDI: Via Cenisio 11, 20154 Milano (pagina ufficiale store con codice H371).
+- Retailer ALDI esistente in Neon: 006b55fe-6233-4675-aeb5-e1562042b43b, brand_key aldi, ACTIVE; logo rights NOT_AVAILABLE.
+- Nessun record store è stato inserito: le coordinate disponibili da fonti directory non sono considerate sufficientemente affidabili per valorizzare location_verified_at. Nessuna offerta viene mappata.
+- La relazione codice H371 -> filiale è verificata; restano da verificare che servicePoint nel feed prezzi applichi effettivamente i prezzi a quella filiale e le coordinate geografiche verificate.
