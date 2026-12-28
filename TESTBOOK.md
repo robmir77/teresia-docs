@@ -380,3 +380,14 @@ Nota: DAT-008 verifica solo la logica di identità in memoria. Non dimostra anco
 
 
 | DAT-009 | Schema catalogo canonico prodotti e validazione GTIN DB | Backend commit `651a6efa63f58b14ebf2166befe59bd6f44010ff`; migration V3/V4; Neon Validation | Eseguire CI; verificare tabelle `products` e `product_identifiers`, vincolo GTIN con check digit, assenza di dati seed; verificare deploy Render e log Flyway fino a V4 | Catalogo prodotto vuoto e pronto per identità canoniche; GTIN validi accettati, check digit errati rifiutati; nessuna tabella o persistenza di prezzi/offerte; servizio LIVE | Da eseguire | CI run `52276896227` success, 39 test (schema 2/2); V3 applicata su Validation; deploy V4 Render in attesa |
+
+
+## Autorizzazioni retailer — discovery canali ufficiali (28/12/2026)
+
+| ID | Area | Prerequisiti / scenario | Passi | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| AUTH-001 | Canale partnership Esselunga | Ricognizione su pagine ufficiali | Verificare pagina partnership e contatti societari; distinguere da ufficio stampa | Canale ufficiale di instradamento individuato; nessun invio implicito | Superato | Area stampa ufficiale rinvia le partnership a modulo dedicato; sede amministrativa e centralino identificati |
+| AUTH-002 | Canale corporate Lidl Italia | Ricognizione su pagine ufficiali | Verificare Direzione Generale, centralino, PEC e ufficio comunicazione | Contatti ufficiali distinti per instradamento, senza confondere stampa con partnership | Superato | Direzione Generale, centralino e PEC societaria pubblicati; stampa@lidl.it classificata come Ufficio Comunicazione |
+| AUTH-003 | Canale corporate ALDI Italia | Ricognizione su pagine ufficiali | Verificare sede societaria, PEC e contatto ufficio stampa | Contatti ufficiali individuati; assenza di recapito diretto data partnership esplicitata | Superato | Sede e PEC societaria pubblicate; ufficio stampa identificato solo come possibile instradamento |
+| AUTH-004 | Invio delle prime richieste | AUTH-001…003 completati; destinatario business corretto identificato | Inviare messaggi personalizzati solo dopo avere individuato il destinatario competente; registrare data e ricevuta | Invio tracciato e stato REQUESTED; nessun invio a caselle stampa generiche per finalità non pertinenti | Da eseguire | Nessuna richiesta inviata in questa tranche |
+| AUTH-005 | Autorizzazione test privato | Risposta scritta del titolare competente | Verificare soggetto concedente, categorie dati, ambiente, finalità, accesso, territorio, conservazione, attribuzione e revoca | Perimetro scritto verificato e registrato prima di qualsiasi raccolta | Bloccato | In attesa di riscontro dei retailer |
