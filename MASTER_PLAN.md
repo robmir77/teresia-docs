@@ -275,3 +275,5 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Fonti non configurate e non autorizzate vengono escluse prima dell'invocazione; il gate globale disabilitato continua a terminare prima di ispezionare/invocare gli adapter.
 - Errori runtime dei provider non vengono esposti al client: la diagnostica usa un messaggio neutro e mantiene i risultati delle fonti funzionanti, marcando l'esito complessivo partial.
 - Implementazione commit backend 4f72dcb; CI run 52256242122 in corso al momento dell'aggiornamento. Nessun adapter concreto aggiunto, G1 resta aperto, endpoint pubblico 503 fail-closed.
+
+- **CI diagnostica fonti:** Backend CI run 52256242122 sul commit 4f72dcb completata con esito success. I test di orchestrazione per gate, autorizzazioni, errori parziali, identità fonte e risposte incomplete sono verdi.
