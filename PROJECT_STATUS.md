@@ -19,14 +19,14 @@ Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e all
 |---|---|---:|
 | Repository GitHub e baseline documentale | Tre repository su main; documenti canonici pubblicati e mantenuti | **100%** |
 | Requisiti prodotto e API | PRD, UX flows, dizionario dati e OpenAPI preliminare presenti; validazione tooling/allineamento ancora aperti | **75%** |
-| Fonti dati e diritti | Dieci piste mappate; feed, licenze e modalità d'interrogazione live non qualificati | **20%** |
+| Fonti dati e diritti | Dieci piste mappate; dataset comunale Milano DS49 qualificato CC BY 4.0 per esercizi di vicinato; fonti offerte live ancora non qualificate | **25%** |
 | UX e flussi map-first | Flusso primario e stati documentati; prototipo parziale implementato, validazione utente/device aperta | **75%** |
 | Backend Quarkus | API catalogo PostGIS e CI backend run 52254260099 superata; Render deploy automatico più recente dep-dcp1lji9lscs73di6jvg LIVE; Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
 | Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; prezzo confezione/unitario e sort unitario aggiunti; Mobile CI run 52254641618 superata (commit 82df858); build nativa e test device aperti | **65%** |
 | CI/CD e ambienti | CI backend/mobile verde, Neon e Render LIVE; build nativa, backup/retention e monitoraggio da completare | **85%** |
 | Testbook e qualità | Casi API/catalogo e operativi registrati; smoke test HTTP, device, E2E e campagna completa ancora da eseguire | **30%** |
 
-**Avanzamento complessivo indicativo: 35%**, calcolato come media semplice delle fasi principali nel MASTER_PLAN (TER-00…TER-07, TER-09 e TER-10; TER-08 è trasversale e non viene conteggiata due volte).
+**Avanzamento complessivo indicativo: 36%**, calcolato come media semplice delle fasi principali nel MASTER_PLAN (TER-00…TER-07, TER-09 e TER-10; TER-08 è trasversale e non viene conteggiata due volte).
 
 ## Fatti verificati
 
@@ -315,3 +315,13 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 
 
 - **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.
+
+## Aggiornamento catalogo Milano — 28 dicembre 2026
+
+- Fonte qualificata per il catalogo anagrafico: Comune di Milano, dataset DS49 “Attività commerciali: esercizi di vicinato in sede fissa”, aggiornato 03/12/2026, licenza CC BY 4.0.
+- Copertura e campi: Milano; esercizi di vicinato fino a 250 m²; insegna, settore merceologico, codice ATECO, indirizzo, CAP e coordinate WGS84.
+- Caveat: dataset amministrativo, non necessariamente omogeneo/aggiornato per ogni record; non rappresenta da solo le medie/grandi strutture né certifica l'operatività attuale di ciascun esercizio. Filtraggio e verifica puntuale obbligatori.
+- Neon: registrata 1 fonte DS49 (APPROVED, enabled=true, OPEN_DATA_CC_BY_4_0) e 5 retailer master (Esselunga, Carrefour, Conad, Coop, Tigros). Logo rights restano NOT_AVAILABLE.
+- Conteggi verificati dopo il seed: 1 catalog source, 5 retailer, 0 operatori, 0 stores. Nessun negozio attivo inserito; nearby restituisce ancora lista vuota.
+- Il CSV non è stato scaricato/importato in questa tranche; nessun record o coordinata è stato inventato. TER-04 resta 50%; TER-01 sale al 25%; avanzamento complessivo indicativo 36%.
+- La fonte DS49 riguarda esclusivamente il catalogo negozi e non abilita acquisizione o redistribuzione di offerte/prezzi promozionali: G1 offerte live resta aperto.
