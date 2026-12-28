@@ -475,3 +475,13 @@
 - La scheda risorsa DS49 documenta anche il CKAN Data API: `datastore_search` e `datastore_search_sql`, con resource_id `95ef10f2-c825-451d-aa3d-6ff4ed7fd267`. La documentazione pubblica mostra la query di esempio con `limit=5`.
 - Tentato il recupero del CSV dalla URL ufficiale: il download non è riuscito nell'ambiente disponibile; anche le richieste HTTP dirette non hanno avuto accesso di rete/DNS. Non sono stati importati dati parziali o non verificati.
 - Prossimo blocco circoscritto: ottenere il CSV ufficiale (o una risposta esportata dalla DataStore API) per filtrare e validare record alimentari, insegna, indirizzo e coordinate prima dell'import. Nessun aumento percentuale finché CAT-003 non produce record verificati.
+
+
+## 2026-12-28 — Acquisizione CSV DS49 e staging non pubblico
+
+- L'utente ha committato il CSV ufficiale nel repository docs su `main`; il file è stato letto da GitHub: 6.263.069 byte, 18 colonne, 28.387 record.
+- Profilazione: 8.004 record con settore Alimentare/Alimentare ittico; 2.854 sono anche non alimentari; 7.378 non riportano ATECO; 120 senza coordinate; 1.170 senza CAP.
+- ATECO 47.11.20: 14 record, tre insegna di per di, uno gs e dieci senza insegna. ATECO 47.11.40: 164 record, con anomalie di settore/classificazione. Nessun mapping automatico ai cinque retailer seed.
+- Introdotta migration backend V2 `store_import_candidates` per conservare i record in staging, con raw_record, fonte, data snapshot, flag qualità e stato PENDING_REVIEW. La tabella è separata da stores e non ha esposizione pubblica.
+- Backend CI run 52264968732: success. Render deploy Validation dep-dcp2jp15efls73fhm6v0 avviato automaticamente sul commit 8b004ffd; completamento da verificare.
+- Nessun record ancora promosso al catalogo pubblico; nessuna percentuale aumentata.
