@@ -9,7 +9,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | ID | Fase | Contenuto | Avanzamento | Stato / evidenza sintetica |
 |---|---|---|---:|---|
 | TER-00 | Bootstrap documentale | Visione, PRD, architettura, piano, Testbook, decisioni | **100%** | Completata: baseline e documenti canonici pubblicati su main |
-| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | **20%** | Dieci piste mappate; nessun feed, licenza o diritto d'interrogazione live ancora qualificato; G1 bloccante |
+| TER-01 | Discovery fonti e mercato | Mappatura insegne, fonti dati, licenze e copertura del pilot Milano e hinterland | **25%** | Dieci piste mappate; dataset open data comunale Milano DS49 qualificato CC BY 4.0 per esercizi di vicinato; nessun feed, licenza o diritto d'interrogazione live ancora qualificato; G1 bloccante |
 | TER-02 | Specifiche di dominio e UX | Flusso map-first, modello dati, API e regole confronto live | **75%** | Flussi UX, dizionario dati e OpenAPI preliminare pubblicati; allineamento completo e validazione tooling ancora aperti |
 | TER-03 | Fondazioni tecniche | Expo/Quarkus, CI, PostgreSQL/PostGIS, API catalogo, runtime e osservabilità | **85%** | CI backend/mobile verde, Neon/PostGIS operativo, Render LIVE e Flyway V1 verificata; backup, monitoraggio e smoke test HTTP da completare |
 | TER-04 | Verticale punti vendita | Catalogo verificato retailer/store, ricerca geografica, dettaglio, geocoding e immagini autorizzate | **50%** | Schema/API PostGIS e test CI superati; consultazione mobile implementata e CI verde; catalogo vuoto, fonti/coordinate e test device ancora aperti |
@@ -20,7 +20,7 @@ Specifiche prima del codice. Sviluppo per verticali funzionali complete, coordin
 | TER-09 | Qualità integrata | Testbook completo, sicurezza, performance, accessibilità, E2E e device | **20%** | CI e test automatici iniziali verdi; campagna E2E, sicurezza e device non eseguita |
 | TER-10 | Pilot e rilascio | Pilot geografico, monitoraggio, criteri di uscita e promozione | **0%** | Non avviata; nessun rilascio pilot autorizzato |
 
-**Avanzamento complessivo indicativo: 35%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
+**Avanzamento complessivo indicativo: 36%** (media semplice delle dieci fasi TER-00…TER-07, TER-09 e TER-10; TER-08 è una fase trasversale e non viene conteggiata due volte). Il dato misura il completamento del piano, non la percentuale di funzionalità già utilizzabili dagli utenti.
 
 ## Gate di avanzamento
 
@@ -267,3 +267,57 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - **Deploy Validation aggiornato:** Render dep-dcp1lji9lscs73di6jvg sul commit backend fa48925 terminato **LIVE** alle 08:17:31Z tramite auto-deploy new_commit. Nessuna promozione Production. Il deploy non implica che l'endpoint offerte sia attivo: G1 resta aperto e la route continua a restituire 503 fail-closed.
 
 - TER-08 aggiornato dal 5% al **10%** per le fondazioni verificabili di normalizzazione, DTO e UI mobile con CI verde; non implica disponibilità di confronto live, che resta bloccata da G1.
+
+
+### Diagnostica per fonte dell'orchestrazione live — 28 dicembre 2026
+
+- L'orchestratore ora restituisce uno stato separato per ogni fonte: success, partial, unavailable o not_authorized, con nome, timestamp, latenza, conteggio risultati e nota di copertura quando disponibile.
+- Fonti non configurate e non autorizzate vengono escluse prima dell'invocazione; il gate globale disabilitato continua a terminare prima di ispezionare/invocare gli adapter.
+- Errori runtime dei provider non vengono esposti al client: la diagnostica usa un messaggio neutro e mantiene i risultati delle fonti funzionanti, marcando l'esito complessivo partial.
+- Implementazione commit backend 4f72dcb; CI run 52256242122 in corso al momento dell'aggiornamento. Nessun adapter concreto aggiunto, G1 resta aperto, endpoint pubblico 503 fail-closed.
+
+- **CI diagnostica fonti:** Backend CI run 52256242122 sul commit 4f72dcb completata con esito success. I test di orchestrazione per gate, autorizzazioni, errori parziali, identità fonte e risposte incomplete sono verdi.
+
+
+- **Deploy Validation completato:** dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato LIVE alle 08:25:45Z. Log runtime confermano PostgreSQL 17.12, Flyway valida 1 migration e schema V1 up-to-date, Quarkus 3.40.2.1 avviato. Durante il bootstrap sono stati emessi due warning Vert.x BlockedThreadChecker (circa 3 s); nessuna nuova occorrenza nella finestra immediatamente successiva. Da monitorare nelle prossime verifiche.
+
+
+### Proiezione diagnostica fonti nel contratto REST — 28 dicembre 2026
+
+- Aggiunta OfferSourceStatusView che traduce gli stati interni dell'orchestratore nei valori previsti da OpenAPI: success, partial, unavailable, not_authorized.
+- Espone solo metadati operativi (id/nome, timestamp, latenza, conteggio, nota copertura), senza dettagli delle eccezioni interne.
+- Test automatici aggiunti; backend CI run da acquisire. DTO non ancora collegato alla route pubblica; nessuna fonte reale abilitata.
+
+- **CI mapping REST fonti:** Backend CI run 52256615417 sul commit 63bff75 completata con esito success. Il DTO OfferSourceStatusView è verificato per success, not_authorized e unavailable.
+- Deploy Render Validation dep-dcp1qha9lscs73dicmbg sul commit 63bff75 terminato LIVE alle 08:28:04Z. Nessun nuovo warning BlockedThreadChecker rilevato nella finestra immediatamente successiva al bootstrap.
+
+
+## 2026-12-28 — Contratto REST offerte collegato (in verifica CI)
+
+- Backend `6704843dbd0ffecf95d24cc1835a933fdfe5174e` su `main`: collegato l'orchestratore alla route `GET /api/v1/offers/map` tramite `OfferMapSearchService`.
+- L'orchestratore mantiene l'identità della fonte accanto a ogni offerta aggregata (`SourcedOffer`), evitando di perdere la provenienza durante il merge.
+- L'associazione offerta–negozio è fail-closed: UUID negozio, `retailerKey`, stato attivo, fonte catalogo abilitata/approvata, coordinate verificate e raggio vengono controllati insieme da una query PostGIS. Le offerte non associate non vengono restituite.
+- Distanza in metri e tipo `straight_line` provengono dal catalogo PostGIS. Ordinamento prezzo raggruppa per valuta; prezzo unitario raggruppa per unità di riferimento e valuta; distanza ordina per metri. Valori mancanti restano in coda.
+- La risposta 200 proietta prodotto, prezzo confezione, prezzo unitario normalizzato, quantità/unità, validità, condizioni, loyalty, fonte, timestamp, negozio e distanza. Le risposte parziali segnalano `completeness=partial`.
+- Le risposte 503 possono includere la diagnostica sintetica delle fonti. Il gate `teresia.sources.live.enabled=false` resta invariato; nessun adapter non autorizzato viene invocato e nessuna offerta demo viene introdotta.
+- Aggiunto test automatico di assemblaggio del contratto con adapter e repository sintetici. CI Backend run **52258876564** avviata, esito ancora da verificare.
+- Percentuali TER-05/TER-08 e avanzamento complessivo **invariati** fino a CI e verifica runtime. Il test SQL PostGIS contro catalogo reale e i test manuali restano da eseguire.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
+
+
+- **CI tranche contratto offerte:** backend commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`, run 52259125430 **success**. I test automatici API-030–API-034 sono superati per assemblaggio/ordinamenti/DTO con repository sintetico. La verifica della query PostGIS contro un catalogo popolato e lo smoke test HTTP restano aperti. Percentuali TER-05/TER-08 e complessiva invariate; G1 resta bloccante.
+
+
+- **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.
+
+## 2026-12-28 — Prima qualificazione fonte e anagrafica retailer Milano
+
+- Individuato il dataset ufficiale del Comune di Milano DS49 – Attività commerciali: esercizi di vicinato in sede fissa, aggiornato al 03/12/2026 e distribuito in CSV con licenza CC BY 4.0.
+- Il dataset dichiara copertura Milano, esercizi di vicinato (superficie di vendita fino a 250 m²), insegna, settore merceologico, indirizzo/CAP e coordinate LONG_X_4326/LAT_Y_4326.
+- Limiti: archivio amministrativo non necessariamente omogeneo o aggiornato alla stessa data per ogni attività; non copre da solo medie/grandi strutture e non prova da solo che ogni record sia un supermercato attivo. I record vanno filtrati per settore/ATECO e verificati prima dell'attivazione.
+- Registrata in Neon la fonte catalogo DS49 con diritti APPROVED, modalità OPEN_DATA_CC_BY_4_0, abilitata e riferimento esplicito a dataset/licenza. Registrate cinque anagrafiche retailer: Esselunga, Carrefour, Conad, Coop e Tigros. Nessun logo è stato abilitato.
+- Verifica DB: 1 fonte e 5 retailer; 0 operatori e 0 negozi. Nessun negozio è stato inventato o attivato. La query nearby continua correttamente a restituire items: [] finché non vengono importati record verificati.
+- Download automatico del CSV non completato nell'ambiente di lavoro; non è stata eseguita alcuna importazione massiva. Il prossimo passo è acquisire il CSV ufficiale, filtrare solo esercizi alimentari pertinenti e verificare i record/coordinate.
+- TER-01 aggiornato al 25%; TER-04 resta 50% perché non esistono ancora negozi importati e verificati. Avanzamento complessivo arrotondato al 36%. G1 per offerte live resta separato e aperto.

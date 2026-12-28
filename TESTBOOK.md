@@ -227,3 +227,62 @@ Modifiche da coprire nella campagna:
 - API-027: test automatici OfferPriceViewTest Superati nella Backend CI run 52255002761 (commit fa48925). La verifica riguarda la proiezione DTO, non l'invocazione dell'endpoint pubblico.
 
 - OPS: deploy automatico Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 terminato LIVE. Non considerare questo come test dell'endpoint offerte: G1 è ancora aperto e la route resta 503; smoke test HTTP diretti da eseguire.
+
+
+| API-028 | Orchestrazione fonti | Adapter mock configurati/non configurati/autorizzati e adapter con risposta parziale/errore | Eseguire la ricerca con gate OFF e ON, verificando la diagnostica per fonte | Gate OFF non invoca adapter; non configurati/non autorizzati esclusi; latenza, timestamp e conteggio registrati per le fonti interrogate; errore isolato e risultato complessivo partial; dettagli interni non esposti | Superato | Backend commit 4f72dcb; CI 52256242122 success |
+
+- API-028: test automatici superati nella Backend CI run 52256242122 (commit 4f72dcb). La prova usa adapter mock; nessuna fonte commerciale reale è stata attivata.
+
+- Deploy Validation dep-dcp1pc29lscs73dibabg LIVE; i test automatici API-028 sono superati. Il deploy non sostituisce test HTTP dell'endpoint né test end-to-end con provider reale. Due warning Vert.x BlockedThreadChecker solo durante bootstrap (circa 3 s); nessuna ricorrenza immediata nei log consultati.
+
+
+| API-029 | Mapping stato fonti REST | OfferSourceStatusView e SourceStatus dell'orchestratore | Mappare fonti success, partial, unavailable e not_authorized | Valori e campi allineati allo schema OpenAPI SourceStatus; nessun dettaglio eccezione esposto | Superato | Backend commit 63bff75; CI 52256615417 success |
+
+- API-029: test automatici OfferSourceStatusViewTest Superati nella Backend CI run 52256615417 (commit 63bff75). DTO REST non ancora invocato dalla route pubblica.
+
+
+## API offerte — contratto completo (tranche 28/12/2026)
+
+| ID | Area | Prerequisiti / scenario | Passi automatici | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| API-030 | Associazione offerta–negozio | Adapter sintetico; store con retailerKey corrispondente e store mismatch | Assemblare risultati con UUID valido, retailer corretto e retailer errato | Solo l'offerta associata a negozio verificato è restituita; mismatch escluso e completezza parziale | Superato | Backend commit 6704843 + 36261980; CI 52259125430 success; OfferMapSearchServiceTest |
+| API-031 | Distanza e ordinamenti | Negozi sintetici con distanze PostGIS note | Ordinare per distanza, prezzo e prezzo unitario | Distanza crescente; prezzo per valuta; unit price per unità di riferimento e valuta | Superato | Backend commit 6704843 + 36261980; CI 52259125430 success; OfferMapSearchServiceTest |
+| API-032 | Stato e copertura fonti | Adapter successivo/parziale/non autorizzato/non configurato | Verificare mapping SourceStatus e risposta 503 diagnostica | Stati REST ammessi, latenza/checkedAt/resultCount/coverageNote; nessun dettaglio eccezione | Superato | Backend commit 6704843 + 36261980; CI 52259125430 success; OfferSourceStatusViewTest + route |
+| API-033 | Prezzo e promozione | Offerta con quantità netta, validità, condizioni e loyalty | Assemblare il DTO REST e verificare i campi | Prezzo confezione distinto dal prezzo unitario; validità/condizioni/loyalty fedeli alla fonte | Superato | Backend commit 6704843 + 36261980; CI 52259125430 success; OfferMapSearchServiceTest |
+| API-034 | Contratto completo | Adapter e repository sintetici; gate live attivo solo nel test | Eseguire assemblaggio servizio completo e test route fail-closed | Schema LiveMapResponse coerente; fonte sempre associata; risultati filtrati; gate produzione invariato | Superato | Backend commit 6704843 + 36261980; CI 52259125430 success; OfferMapSearchServiceTest + OffersMapResourceTest |
+
+Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel test. Non validano ancora la query PostGIS contro un catalogo popolato; lo smoke test DB/runtime e la campagna manuale restano separati. La CI 52258876564 è in corso.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
+
+
+- API-030–API-034: suite automatica backend completata con esito **Superato** nella CI 52259125430 sul commit correttivo 36261980. Copertura: assemblaggio del servizio con adapter/repository sintetici, mismatch retailer, ordinamento per prezzo unitario e distanza, prezzo confezione/unitario, validità, condizioni e provenienza. La query PostGIS vera è compilata ma resta da verificare con smoke test DB/runtime su catalogo reale; nessun record retail è stato inserito.
+
+
+- Runtime OPS: deploy Validation `dep-dcp22961egvs73c86vhg` LIVE e bootstrap Quarkus/Neon/Flyway confermato dai log. Smoke test HTTP su `/q/health` e `/api/v1/offers/map` ancora Da eseguire da client esterno; nessuna verifica manuale dichiarata.
+
+## Catalogo retailer e fonte open data Milano — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Passi automatici | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| CAT-001 | Registrazione fonte catalogo DS49 | Dataset Comune di Milano DS49 e licenza CC BY 4.0 verificati | Verificare record catalog_sources per nome, owner, access_mode, terms_reference, rights_status ed enabled | Fonte registrata con attribuzione/licenza esplicita, diritti approvati e abilitazione limitata al catalogo negozi | Superato | Neon project late-star-34855323, DB teresia; source id c093238b-ba00-4345-a806-cc13d6121357; verifica SQL 2026-12-28 |
+| CAT-002 | Anagrafica insegne pilot | Fonte regionale/comunale e locator ufficiali confermano le insegne | Verificare retailers per brand_key Esselunga, Carrefour, Conad, Coop e Tigros | Cinque anagrafiche retailer attive, senza loghi non autorizzati | Superato | Neon SQL 2026-12-28; 5 retailer inseriti; logo_rights_status NOT_AVAILABLE |
+| CAT-003 | Catalogo negozi effettivi | CSV DS49 acquisito, record filtrati per settore alimentare e classificazione verificata | Importare solo record pertinenti; verificare insegna, indirizzo, coordinate, accuratezza e stato; chiamare nearby | Nessun esercizio non alimentare o record incerto viene attivato; nearby espone solo store verificati | Da eseguire | CSV non ancora acquisito/importato; stores=0 |
+| CAT-004 | Attribuzione e copertura fonte | Dataset DS49 CC BY 4.0 | Verificare attribuzione, data rilevazione, copertura e caveat per record importati | Attribuzione Comune di Milano; limite esercizi di vicinato dichiarato; nessuna pretesa di copertura completa | Da eseguire | Metadati ufficiali dataset verificati 2026-12-28 |
+
+### Registro esecuzioni — 28/12/2026
+
+| Data | Test ID | Esito | Versione / commit | Evidenza | Note |
+|---|---|---|---|---|---|
+| 2026-12-28 | CAT-001 | Superato | DB Neon teresia | Query SQL: fonte DS49 presente, rights_status=APPROVED, enabled=true | Abilitazione limitata al catalogo anagrafico; non autorizza offerte live |
+| 2026-12-28 | CAT-002 | Superato | DB Neon teresia | Query SQL: 5 retailer ACTIVE | Nessun logo pubblicato |
+
+
+### Verifica runtime catalogo — 28/12/2026
+
+- Health endpoint `GET /q/health`: risposta osservata dall'utente con `status=UP` e controllo connessione database `UP`.
+- Ricerca `GET /api/v1/stores/nearby?lat=45.4642&lon=9.1900`: risposta `{"items":[]}`, coerente con il conteggio Neon verificato `stores=0`. Non è un errore della query: non sono ancora stati importati punti vendita.
+- Validazione coordinate: richiesta senza coordinate valide restituisce `INVALID_COORDINATES`; il controllo rifiuta input non WGS84 valido.
+- Verifica SQL aggiuntiva su Neon: 1 fonte DS49 (APPROVED, enabled=true), 5 retailer ACTIVE (Carrefour, Conad, Coop, Esselunga, Tigros), 0 retail_operators, 0 stores. Logo rights per i cinque retailer: NOT_AVAILABLE.
+- La fonte DS49 è registrata esclusivamente per il catalogo anagrafico; non abilita prezzi/offerte né immagini. Il CSV/endpoint dati non è stato acquisito in questa sessione e CAT-003 resta Da eseguire.

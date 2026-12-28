@@ -232,3 +232,7 @@ components:
         message: { type: string }
         requestId: { type: string, format: uuid }
         occurredAt: { type: string, format: date-time }
+        sources:
+          type: array
+          description: Diagnostica sintetica delle fonti nelle risposte 503 quando il gate live è aperto ma nessuna fonte autorizzata è disponibile.
+          items: { $ref: '#/components/schemas/SourceStatus' }

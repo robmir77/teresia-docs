@@ -406,3 +406,72 @@
 - Render Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 completato LIVE alle 08:17:31Z tramite auto-deploy su main. Nessuna promozione Production; l'endpoint offerte resta fail-closed perché G1 non è superato.
 
 - Controllo successivo dei log dopo dep-dcp1lji9lscs73di6jvg: non è stata rilevata una nuova occorrenza del warning Vert.x BlockedThreadChecker nella finestra di avvio del deploy più recente.
+
+
+## 2026-12-28 — Diagnostica per fonte nell'orchestratore
+
+- Aggiornato OfferSearchOrchestrator per produrre SourceStatus per ogni adapter, con sourceId, nome, stato, timestamp, latenza, numero risultati e nota di copertura.
+- Distinti i casi non configurato, non autorizzato, risposta completa, risposta parziale, risposta non valida ed errore runtime. I dettagli delle eccezioni non vengono propagati; un errore isolato non elimina i risultati delle altre fonti.
+- Rafforzato il gate globale: quando liveSourcesEnabled è false l'orchestratore non ispeziona né invoca gli adapter.
+- Aggiunti test per gate OFF, fonti non configurate/non autorizzate, errore parziale, identità fonte errata e risposta incompleta.
+- Commit backend 4f72dcb; CI run 52256242122 in corso. Nessun deploy richiesto manualmente; Render auto-deploy su main è ancora attivo e va gestito prima delle prossime modifiche non destinate a Validation.
+
+- Backend CI run 52256242122 sul commit 4f72dcb completata con esito success; job verify e tutti gli step verdi. API-028 registrato Superato.
+- Render Validation deploy dep-dcp1pc29lscs73dibabg avviato automaticamente dal commit (trigger new_commit), non manualmente; ancora update_in_progress al momento del controllo. Nessuna promozione Production.
+
+- Render deploy dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato LIVE alle 08:25:45Z. I log confermano connessione PostgreSQL 17.12, validazione di una migration Flyway e schema V1 aggiornato; Quarkus 3.40.2.1 avviato.
+- Durante il bootstrap sono comparsi due warning Vert.x BlockedThreadChecker per blocchi di circa 3002 ms su entrambi gli event-loop (limite 2000 ms). Una successiva ricerca log nella finestra immediatamente successiva non ha trovato nuove occorrenze. Da monitorare nelle prossime tranche.
+- Il deploy non è stato lanciato manualmente: auto-deploy su main. Nessuna promozione Production. Endpoint offerte resta fail-closed 503 finché G1 non è superato.
+
+
+- Backend commit 63bff75: aggiunto OfferSourceStatusView per convertire SourceStatus interni nei valori REST/OpenAPI previsti. Test per success, not_authorized e unavailable. CI da acquisire.
+- Render auto-deploy dep-dcp1qha9lscs73dicmbg avviato automaticamente da new_commit sul commit 63bff75, stato build_in_progress al momento del controllo; nessun deploy Production.
+
+- Backend CI run 52256615417 sul commit 63bff75 completata con esito success; test OfferSourceStatusViewTest superati.
+- Render Validation deploy dep-dcp1qha9lscs73dicmbg terminato LIVE alle 08:28:04Z tramite auto-deploy su main. Nessun nuovo warning Vert.x BlockedThreadChecker nella finestra immediatamente successiva al bootstrap.
+- Il DTO OfferSourceStatusView è distribuito ma non collegato alla route pubblica; l'endpoint offerte resta fail-closed 503 e nessuna fonte reale è attiva.
+
+
+## 2026-12-28 — Collegamento end-to-end del contratto offerte REST
+
+- Backend commit `6704843dbd0ffecf95d24cc1835a933fdfe5174e` su `main`.
+- `OfferSearchOrchestrator` conserva il sourceId/sourceName/timestamp per ogni offerta aggregata (`SourcedOffer`).
+- `StoreCatalogRepository.findVerifiedOfferStore` risolve il negozio solo con retailer key corrispondente, store attivo, coordinate verificate, fonte catalogo abilitata e diritti catalogo approvati; PostGIS applica raggio e distanza.
+- `OfferMapSearchService` assembla il contratto REST completo, applica gli ordinamenti per prezzo, prezzo unitario o distanza e scarta le offerte prive di associazione verificata.
+- `OfferPriceView` ora espone prezzo confezione, valuta, prezzo unitario normalizzato, unità e requisito loyalty. La risposta include validità, condizioni, fonte, timestamp, distanza e completezza.
+- `OffersMapResource` usa il servizio; il gate `teresia.sources.live.enabled=false` resta chiuso. Le risposte 503 includono stati fonte sintetici quando disponibili.
+- Aggiunto `OfferMapSearchServiceTest` con adapter e repository sintetici: associazione/mismatch retailer, ordinamento unitario e geografico, prezzo, validità, condizioni e provenienza.
+- Aggiornato OpenAPI: la risposta ApiError può includere l'array opzionale `sources`.
+- Backend CI run 52258876564: in corso al momento della registrazione. Nessuna CI dichiarata superata e nessun dato retail live/demo aggiunto.
+- G1 resta bloccante; nessuna fonte reale abilitata. Percentuali di progetto invariate fino a CI e verifica PostGIS runtime.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
+
+
+- Backend CI run **52259125430** sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`: **success** (Maven verify e suite completa). Il primo run 52258876564 aveva una sola asserzione errata nel test sulle condizioni promozionali; corretta l'aspettativa da comparable a conditional.
+- API-030–API-034 registrati Superato per i test automatici del servizio/contratto con adapter e repository sintetici. La query PostGIS vera, con catalogo popolato, resta da verificare via test DB/runtime.
+- Il deploy Render Validation per il commit 36261980 è stato avviato automaticamente da new_commit; al momento dell'aggiornamento è in corso. Nessuna promozione Production.
+
+
+- **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.
+
+## 2026-12-28 — Prima fonte catalogo Milano e seed retailer
+
+- Verificato il dataset ufficiale Comune di Milano DS49: esercizi di vicinato in sede fissa, ultimo aggiornamento 03/12/2026, distribuzione CSV, licenza CC BY 4.0. Campi disponibili includono insegna, codice ATECO, settore merceologico, indirizzo, CAP e coordinate LONG_X_4326/LAT_Y_4326.
+- Documentati i limiti: esercizi fino a 250 m²; non è una lista completa di supermercati e non copre da sola medie/grandi strutture; i dati amministrativi possono non essere omogenei o aggiornati alla stessa data.
+- Registrata su Neon la fonte DS49 come APPROVED e enabled=true per l'uso anagrafico, con licenza e URL nei termini di riferimento.
+- Inseriti cinque retailer master (Esselunga, Carrefour, Conad, Coop, Tigros), tutti ACTIVE e senza loghi, perché i diritti immagine non sono stati qualificati.
+- Conteggi DB verificati: 1 catalog_source, 5 retailers, 0 retail_operators, 0 stores.
+- Il download del CSV non è riuscito nell'ambiente di esecuzione; nessun import massivo è stato avviato. Nessun indirizzo/coordinate/store inventato.
+- CAT-001 e CAT-002 superati; CAT-003 e CAT-004 restano da eseguire.
+- TER-01 passa al 25%; TER-04 resta 50%; avanzamento complessivo indicativo arrotondato al 36%. G1 offerte live non cambia.
+
+
+## 2026-12-28 — Verifica runtime e accesso DataStore DS49
+
+- Verificato nuovamente lo stato Neon: fonte DS49 APPROVED/enabled, cinque retailer ACTIVE, zero operatori e zero negozi. I loghi restano non disponibili per assenza di diritti verificati.
+- Registrato nel Testbook il controllo eseguito dall'utente: `/q/health` UP con database UP; nearby su coordinate centrali di Milano restituisce `items: []`, coerente con stores=0; coordinate mancanti/non valide vengono rifiutate.
+- La scheda risorsa DS49 documenta anche il CKAN Data API: `datastore_search` e `datastore_search_sql`, con resource_id `95ef10f2-c825-451d-aa3d-6ff4ed7fd267`. La documentazione pubblica mostra la query di esempio con `limit=5`.
+- Tentato il recupero del CSV dalla URL ufficiale: il download non è riuscito nell'ambiente disponibile; anche le richieste HTTP dirette non hanno avuto accesso di rete/DNS. Non sono stati importati dati parziali o non verificati.
+- Prossimo blocco circoscritto: ottenere il CSV ufficiale (o una risposta esportata dalla DataStore API) per filtrare e validare record alimentari, insegna, indirizzo e coordinate prima dell'import. Nessun aumento percentuale finché CAT-003 non produce record verificati.

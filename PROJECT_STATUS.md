@@ -19,14 +19,14 @@ Percentuali aggiornate al 2026-12-27 sulla base dei deliverable verificati e all
 |---|---|---:|
 | Repository GitHub e baseline documentale | Tre repository su main; documenti canonici pubblicati e mantenuti | **100%** |
 | Requisiti prodotto e API | PRD, UX flows, dizionario dati e OpenAPI preliminare presenti; validazione tooling/allineamento ancora aperti | **75%** |
-| Fonti dati e diritti | Dieci piste mappate; feed, licenze e modalità d'interrogazione live non qualificati | **20%** |
+| Fonti dati e diritti | Dieci piste mappate; dataset comunale Milano DS49 qualificato CC BY 4.0 per esercizi di vicinato; fonti offerte live ancora non qualificate | **25%** |
 | UX e flussi map-first | Flusso primario e stati documentati; prototipo parziale implementato, validazione utente/device aperta | **75%** |
 | Backend Quarkus | API catalogo PostGIS e CI backend run 52254260099 superata; Render deploy automatico più recente dep-dcp1lji9lscs73di6jvg LIVE; Neon PostgreSQL 17 e Flyway V1 verificate; backup/monitoraggio e smoke test HTTP aperti | **85%** |
 | Mobile Expo | Mappa, GPS, distanze, ordinamento e consultazione catalogo negozi implementati; prezzo confezione/unitario e sort unitario aggiunti; Mobile CI run 52254641618 superata (commit 82df858); build nativa e test device aperti | **65%** |
 | CI/CD e ambienti | CI backend/mobile verde, Neon e Render LIVE; build nativa, backup/retention e monitoraggio da completare | **85%** |
 | Testbook e qualità | Casi API/catalogo e operativi registrati; smoke test HTTP, device, E2E e campagna completa ancora da eseguire | **30%** |
 
-**Avanzamento complessivo indicativo: 35%**, calcolato come media semplice delle fasi principali nel MASTER_PLAN (TER-00…TER-07, TER-09 e TER-10; TER-08 è trasversale e non viene conteggiata due volte).
+**Avanzamento complessivo indicativo: 36%**, calcolato come media semplice delle fasi principali nel MASTER_PLAN (TER-00…TER-07, TER-09 e TER-10; TER-08 è trasversale e non viene conteggiata due volte).
 
 ## Fatti verificati
 
@@ -268,3 +268,70 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Secondo deploy automatico Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 completato **LIVE** alle 08:17:31Z. Nessun deploy Production; il DTO è distribuito ma non è collegato all'endpoint live offerte. G1 aperto e smoke test HTTP applicativi ancora da eseguire.
 
 - Controllo log del deploy più recente dep-dcp1lji9lscs73di6jvg: nessuna nuova occorrenza del warning Vert.x BlockedThreadChecker nella finestra di avvio consultata; il singolo warning del deploy precedente resta monitorato.
+
+
+### Aggiornamento — 28 dicembre 2026, diagnostica delle fonti
+
+- OfferSearchOrchestrator arricchito con diagnostica per singola fonte: stato, nome, checkedAt, latenza, resultCount e coverageNote.
+- Adapter non configurati o non autorizzati sono esplicitamente riportati e non invocati. Il gate globale OFF non ispeziona né invoca alcun adapter.
+- Un errore di una fonte non annulla i risultati delle altre; stato complessivo PARTIAL e messaggio diagnostico neutro, senza propagare eccezioni interne.
+- Backend commit 4f72dcb; CI 52256242122 in corso. G1 resta aperto; nessun provider concreto e nessun dato offerta. Endpoint pubblico resta fail-closed 503.
+
+- Backend CI run 52256242122 sul commit 4f72dcb: **success** (job verify e tutti gli step completati). Test automatici di diagnostica per fonte superati.
+- Deploy Render Validation dep-dcp1pc29lscs73dibabg avviato automaticamente da new_commit sul commit 4f72dcb; al momento di questo aggiornamento ancora update_in_progress. Nessun deploy manuale o Production.
+
+- Render Validation deploy dep-dcp1pc29lscs73dibabg sul commit 4f72dcb terminato **LIVE** alle 08:25:45Z. Runtime: PostgreSQL 17.12 connesso, Flyway 1 migration validata, schema V1 up-to-date, Quarkus 3.40.2.1 avviato.
+- Due warning Vert.x BlockedThreadChecker hanno segnalato un blocco di circa 3 secondi su entrambi gli event-loop durante il bootstrap; non sono state trovate nuove occorrenze nella finestra successiva. Da monitorare, non equivale a un crash: Render ha marcato il deploy LIVE. Nessun test HTTP applicativo diretto eseguito.
+
+
+### Aggiornamento — 28 dicembre 2026, mapping diagnostica REST
+
+- Aggiunta OfferSourceStatusView per mappare i risultati interni dell'orchestratore al contratto OpenAPI SourceStatus, inclusi gli stati not_authorized e unavailable.
+- Il DTO espone solo diagnostica controllata, non eccezioni/provider internals. Test automatici aggiunti; CI da acquisire.
+- Commit backend 63bff75. Render auto-deploy dep-dcp1qha9lscs73dicmbg avviato (build_in_progress) dal push su main; il precedente deploy Validation resta LIVE finché quello nuovo non termina. Nessun deploy Production.
+
+- Backend CI run 52256615417 sul commit 63bff75: **success** (job verify e tutti gli step verdi); API-029 superato.
+- Render Validation dep-dcp1qha9lscs73dicmbg sul commit 63bff75 terminato **LIVE** alle 08:28:04Z tramite auto-deploy su main. Nessun nuovo warning Vert.x BlockedThreadChecker nella finestra log immediatamente successiva.
+- Il DTO REST dei source status è distribuito, ma non è ancora collegato all'endpoint offerte. /api/v1/offers/map continua a restare fail-closed 503 finché G1 non è superato; nessun provider live attivo.
+
+
+## Tranche offerte REST — 28 dicembre 2026 (in verifica CI)
+
+- Backend main: `6704843dbd0ffecf95d24cc1835a933fdfe5174e`.
+- Collegati orchestratore, catalogo PostGIS e risposta REST `/api/v1/offers/map`.
+- Ogni offerta mantiene il proprio sourceId; viene restituita solo se store UUID e retailerKey corrispondono a un punto vendita attivo, con coordinate verificate e fonte catalogo approvata, entro il raggio richiesto.
+- La distanza è calcolata in PostGIS e dichiarata come `straight_line`. Ordinamenti distinti per prezzo/valuta, prezzo unitario/unità+valuta e distanza.
+- Payload REST include prezzo confezione, prezzo unitario normalizzato, quantità, validità, condizioni, loyalty, provenienza, stato fonti e completezza.
+- Il 503 resta attivo quando non esistono fonti autorizzate; se il gate è aperto ma le fonti non sono disponibili, include gli stati sintetici delle fonti.
+- Test di assemblaggio con adapter/repository sintetici aggiunto. Backend CI run 52258876564: in corso al momento dell'aggiornamento.
+- Non sono stati aggiunti feed reali, dati demo o credenziali. G1 resta aperto. Test PostGIS runtime e manuali ancora da eseguire; percentuali non modificate.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
+
+
+- Backend CI run **52259125430** sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`: **success**. I test API-030–API-034 superano l'assemblaggio del contratto, associazione applicativa, ordinamenti, prezzo/validità/condizioni e provenienza usando adapter e repository sintetici.
+- Limite noto: il test non popola il catalogo PostGIS e non esegue ancora la query SQL di associazione su record reali. Lo smoke test DB/runtime resta da eseguire. G1 è ancora chiuso, il flag live resta false e nessuna offerta live viene restituita.
+
+
+- **Deploy Validation verificato:** Render deploy `dep-dcp22961egvs73c86vhg` sul commit `36261980bbb1cb77f5d04a6f54bb85ad1f73de83` terminato **LIVE** alle 08:44:42Z. Log di avvio: connessione Neon PostgreSQL 17.12, Flyway V1 validata e schema aggiornato, Quarkus 3.40.2.1 avviato su `0.0.0.0:10000`. Non è stato possibile eseguire da questa sessione una richiesta HTTP esterna di smoke test; resta nel Testbook. Nessuna promozione Production.
+
+## Aggiornamento catalogo Milano — 28 dicembre 2026
+
+- Fonte qualificata per il catalogo anagrafico: Comune di Milano, dataset DS49 “Attività commerciali: esercizi di vicinato in sede fissa”, aggiornato 03/12/2026, licenza CC BY 4.0.
+- Copertura e campi: Milano; esercizi di vicinato fino a 250 m²; insegna, settore merceologico, codice ATECO, indirizzo, CAP e coordinate WGS84.
+- Caveat: dataset amministrativo, non necessariamente omogeneo/aggiornato per ogni record; non rappresenta da solo le medie/grandi strutture né certifica l'operatività attuale di ciascun esercizio. Filtraggio e verifica puntuale obbligatori.
+- Neon: registrata 1 fonte DS49 (APPROVED, enabled=true, OPEN_DATA_CC_BY_4_0) e 5 retailer master (Esselunga, Carrefour, Conad, Coop, Tigros). Logo rights restano NOT_AVAILABLE.
+- Conteggi verificati dopo il seed: 1 catalog source, 5 retailer, 0 operatori, 0 stores. Nessun negozio attivo inserito; nearby restituisce ancora lista vuota.
+- Il CSV non è stato scaricato/importato in questa tranche; nessun record o coordinata è stato inventato. TER-04 resta 50%; TER-01 sale al 25%; avanzamento complessivo indicativo 36%.
+- La fonte DS49 riguarda esclusivamente il catalogo negozi e non abilita acquisizione o redistribuzione di offerte/prezzi promozionali: G1 offerte live resta aperto.
+
+
+### Verifica operativa aggiuntiva — 28 dicembre 2026
+
+- `GET /q/health` verificato dal browser dell'utente: Quarkus `status=UP`, database connection health check `UP`.
+- `GET /api/v1/stores/nearby?lat=45.4642&lon=9.1900` verificato: `items=[]`. Risultato atteso perché il DB contiene 0 stores; non è un difetto dell'endpoint.
+- Richiesta con coordinate assenti/non valide verificata: `INVALID_COORDINATES`.
+- Schema e dati Neon ricontrollati direttamente: 1 fonte DS49 APPROVED/enabled, 5 retailer ACTIVE, 0 operatori, 0 stores.
+- Restano da eseguire: verifica dettaglio negozio con record reale, test PostGIS su catalogo popolato, smoke test offerte (che deve rimanere fail-closed con G1 non superato), campagna manuale mobile.
+- Il tentativo di acquisizione del CSV DS49 non è riuscito per indisponibilità di accesso rete/DNS nell'ambiente; la scheda ufficiale documenta in alternativa la DataStore API CKAN. CAT-003 resta bloccato in attesa del CSV/export completo. Percentuali invariate: TER-01 25%, TER-04 50%, progetto 36%.

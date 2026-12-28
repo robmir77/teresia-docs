@@ -93,3 +93,48 @@ Individuare fonti di informazioni su punti vendita e offerte che possano sostene
 ## 7. Esito della ricognizione
 
 Sono state individuate dieci piste di fonte ufficiali o di marchio per il pilot (Esselunga, Carrefour, Lidl, MD, ALDI, Conad, Eurospin, PAM, Tigros e Coop). Per alcune sono state verificate anche schede di singoli negozi milanesi; per Coop resta da identificare l'operatore locale. La fattibilità di riuso dei dati rimane **non verificata**. G1 resta aperto e bloccante.
+
+## 2026-12-28 — Dataset open data Comune di Milano DS49
+
+**Fonte:** Comune di Milano, “Attività commerciali: esercizi di vicinato in sede fissa” (DS49).  
+Pagina dataset: https://dati.comune.milano.it/dataset/ds49-economia-esercizi-vicinato-sede-fissa  
+Risorsa CSV: https://dati.comune.milano.it/dataset/f6764e63-4a8c-46f0-9dc8-7a671e0a3950/resource/95ef10f2-c825-451d-aa3d-6ff4ed7fd267/download/ds49_commercio_esercizi_vicinato_sede_fissa.csv  
+Licenza dichiarata nella scheda risorsa: **Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)**.  
+Ultimo aggiornamento dataset indicato: **03/12/2026**.
+
+### Copertura e campi
+- Copertura geografica: Comune di Milano.
+- Oggetto: esercizi di vicinato con superficie di vendita non superiore a 250 m².
+- Campi utili: insegna, codice ATECO, settore merceologico, ubicazione/indirizzo, civico, CAP, superficie, coordinate LONG_X_4326 e LAT_Y_4326.
+- La scheda precisa che i dati amministrativi possono riflettere l'ultima comunicazione del titolare e non sono necessariamente omogenei/aggiornati alla stessa data.
+- Non è un censimento completo dei supermercati: medie e grandi strutture richiedono le rispettive fonti regionali; gli esercizi di vicinato vanno filtrati per settore alimentare e classificazione ATECO.
+
+### Valutazione Teresia
+- **Riutilizzo anagrafico:** qualificato in base alla licenza CC BY 4.0 pubblicata sulla risorsa, con obbligo di attribuzione.
+- **Attivazione del singolo store:** non automatica. Prima dell'esposizione occorre verificare che il record sia un esercizio alimentare pertinente, associare correttamente l'insegna, controllare indirizzo/coordinate e validare l'operatività.
+- **Offerte e prezzi:** la licenza del dataset DS49 non autorizza contenuti promozionali dei retailer; G1 offerte resta separato.
+- **Immagini/loghi:** nessun diritto acquisito tramite questo dataset; fallback neutro.
+- **Stato tecnico:** fonte registrata su Neon come APPROVED per il catalogo; CSV non ancora scaricato né importato. Cinque retailer master creati; nessun negozio attivato.
+
+
+### Accesso programmatico ufficiale (CKAN Data API) — verifica 28/12/2026
+
+La scheda della risorsa espone la Data API CKAN del portale:
+- Root API: `https://dati.comune.milano.it/api/3/action/`
+- Azione di ricerca: `datastore_search`
+- Azione SQL: `datastore_search_sql`
+- Resource ID: `95ef10f2-c825-451d-aa3d-6ff4ed7fd267`
+- Esempio ufficiale documentato: `https://dati.comune.milano.it/api/3/action/datastore_search?resource_id=95ef10f2-c825-451d-aa3d-6ff4ed7fd267&limit=5`
+
+Questa è una modalità di accesso documentata dal portale, ma in questa sessione le richieste HTTP/API non sono risultate raggiungibili dall'ambiente di esecuzione. Il CSV non è quindi considerato acquisito. Per procedere all'import occorre avere il file CSV originale o un export completo della DataStore API; non basta un campione di cinque righe. I record saranno filtrati e verificati prima dell'attivazione.
+
+
+## Fonte complementare per medie e grandi strutture — Regione Lombardia 2026
+
+- Pagina ufficiale: https://www.regione.lombardia.it/attivita-produttive-imprese/commercio/commercio-al-dettaglio-in-sede-fissa/consistenza-commercio-al-dettaglio-sede-fissa
+- Rilevazione: 30/06/2026, decreto D.D.U.O. 12 ottobre 2026 n. 13384.
+- Archivio ZIP pubblicato: https://www.regione.lombardia.it/content/dam/rl/canali-tematici-servizi/11-attivita-produttive-imprese/01-commercio/01-commercio-al-dettaglio-in-sede-fissa/red-consistenza-commercio-al-dettaglio-sede-fissa/allegati/Rilevaz_OssCom_30062026.zip
+- La Regione dichiara che il pacchetto contiene anagrafiche di medie e grandi strutture, incluse denominazione, indirizzo e superfici alimentari/non alimentari; per gli esercizi di vicinato il dettaglio anagrafico è integrativo e può essere parziale.
+- Qualità geospaziale: la Regione specifica che le coordinate delle grandi strutture sono georeferenziate puntualmente, mentre per esercizi di vicinato e medie strutture la georeferenziazione è massiva/automatica. Non trattare quindi tutte le coordinate come equivalenti.
+- Il download ZIP non è riuscito nell'ambiente di questa sessione; nessun record è stato importato. La fonte è identificata come candidata ufficiale complementare, non ancora acquisita né riconciliata con i retailer.
+- Regola d'import: medie/grandi strutture alimentari possono diventare candidati solo dopo parsing del pacchetto, verifica indirizzo, classificazione alimentare, insegna/operatore e controllo puntuale delle coordinate; stato iniziale PENDING_VERIFICATION finché non completati i controlli.
