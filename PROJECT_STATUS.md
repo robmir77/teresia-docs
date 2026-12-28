@@ -579,7 +579,7 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - La schermata mobile ora avvia automaticamente la ricerca dei punti vendita verificati, purché l'URL backend sia presente nella build. Il primo avvio mostra quindi il catalogo negozi e la mappa invece di una mappa vuota; la ricerca prezzi resta separata.
 - Commit mobile: 8c964f91ec54c9c48cab24b7dc678518e1e65674. CI non ancora acquisita al momento dell'aggiornamento; build Android nativa e prova su device non eseguite.
 - Backend: aggiunto SourceRightsAuthorizerPostgresTest con PostgreSQL reale in CI. Copre denial per grant PENDING e mancata chiamata adapter, poi autorizzazione per grant APPROVED con scope retailer, FETCH/DISPLAY, territorio IT, finalità PRIVATE_TEST ed evidenza completa.
-- Commit backend finale: 075b2cc7f760cb4f8db36ca6fd3b5782899675df; Backend CI run 52285187418 ancora queued. Render autodeploy del commit in coda.
+- Commit backend finale: 075b2cc7f760cb4f8db36ca6fd3b5782899675df; Backend CI run 52285187418 ancora queued. Render deploy dep-dcp4eog2206s73bl72gg LIVE; startup Quarkus confermato, Flyway 6/6 validate e schema v6 up to date.
 - La prova PostgreSQL è isolata e usa record temporanei in CI. Neon Validation non è stato modificato: ALDI, Lidl ed Esselunga restano PENDING/disabilitate, zero grant PRICE APPROVED; gate globale live OFF.
 - Il catalogo attualmente contiene quattro Carrefour Express verificati nell'area Milano. Non vengono aggiunti ALDI H371 o altri negozi finché coordinate e applicabilità non sono documentate.
 - Stato prodotto: la demo può dimostrare mappa, ricerca negozi, filtri e dettaglio dei punti vendita verificati. La ricerca prezzi live resta correttamente indisponibile fino al superamento di G1; non mostra dati fittizi.
@@ -601,3 +601,10 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - DAT-041 marcato Superato. La prova non scrive su Neon Validation e non rappresenta un'autorizzazione commerciale per i retailer.
 - Neon Validation ricontrollato: ALDI, Esselunga e Lidl sono tutte enabled=false, rights_status=PENDING, approved PRICE grants=0. Global live gate resta OFF.
 - Render autodeploy del commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df ancora queued; il deploy precedente 4c7d9a7 è update_in_progress. Nessun LIVE dichiarato per il nuovo commit.
+
+
+### Deploy backend demo — 28/12/2026
+
+- Render deploy dep-dcp4eog2206s73bl72gg sul commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df completato LIVE alle 11:29:16Z.
+- Log di avvio: Quarkus 3.40.2.1 avviato; Flyway ha validato tutte le 6 migrazioni e confermato schema v6 aggiornato.
+- Questo deploy include solo test e rifiniture non invasive rispetto al runtime precedente; global gate prezzi resta OFF. La CI backend 52285187418 è SUCCESS con 63 test, inclusa l'integrazione PostgreSQL dell'authorizer.
