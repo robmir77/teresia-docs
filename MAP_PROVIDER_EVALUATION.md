@@ -54,3 +54,12 @@ Ambito: pilot Milano e hinterland, app commerciale in Italia (SEE).
 ## Limiti della valutazione
 
 Questa è una ricognizione tecnica/commerciale basata su pagine pubbliche, non un parere legale né una conferma contrattuale. Quote e prezzi possono cambiare. Prima di produzione occorre rileggere i termini applicabili al contratto/account effettivo, verificare la copertura sul campo e documentare la base giuridica e i diritti sui dati del catalogo.
+
+## Addendum verifica 28 dicembre 2026
+
+- Geoapify conferma nella pagina pricing il piano Free a 3.000 crediti/giorno, fino a 5 richieste/secondo e uso commerciale anche in produzione entro quote, funzionalità e attribution richieste. Il piano API 10 è pubblicato a $59/mese per 10.000 crediti/giorno; i piani a pagamento dichiarano SLA standard 99,5%. Fonte: https://www.geoapify.com/pricing/
+- La documentazione ufficiale indica che una richiesta Geocoding/Reverse Geocoding/Autocomplete costa 1 credito. Fonte: https://apidocs.geoapify.com/docs/geocoding/
+- Geoapify pubblica informazioni su una configurazione EU-focused con endpoint `api-eu.geoapify.com`; l'uso dell'endpoint EU va concordato/verificato nel DPA e nella configurazione effettiva, non è automatico. Fonte: https://www.geoapify.com/maps-geocoding-routing-apis-gdpr-compliant-application/
+- Prima di un'adozione commerciale occorre verificare il DPA applicabile, sub-responsabili, retention e region/endpoint effettivo, oltre all'attribution OpenStreetMap e Geoapify.
+
+Nessuna registrazione, API key o richiesta API è stata effettuata. La prova tecnica resta subordinata all'approvazione dell'utente e alla verifica dei termini applicabili.
