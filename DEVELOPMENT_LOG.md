@@ -761,3 +761,11 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - Mobile CI per 8c964f9 non ancora acquisita. Nessuna build Android nativa o verifica fisica eseguita.
 - Il test usa un PostgreSQL effimero in GitHub Actions e non cambia Neon Validation. La fonte ALDI in Neon resta PENDING, disabilitata e senza grant PRICE APPROVED. Global gate resta OFF.
 - Aggiornato Testbook con DAT-041 (integrazione PostgreSQL) e DAT-042 (startup automatico mappa su device). Nessuna percentuale aumentata.
+
+
+### Verifica Mobile CI — avvio demo map-first (28/12/2026)
+
+- Mobile CI run 52285218405 sul commit 8c964f91ec54c9c48cab24b7dc678518e1e65674 completata con esito SUCCESS.
+- Il controllo automatico include TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze di produzione.
+- DAT-042 resta Da eseguire per la verifica su build Android nativa e device: la CI non esegue Gradle assembleRelease né installa l'app su smartphone.
+- La nuova schermata iniziale carica il catalogo negozi solo quando EXPO_PUBLIC_API_BASE_URL è configurato; il test su device deve confermare risposta backend, marker, lista e comportamento di errore.
