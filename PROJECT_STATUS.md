@@ -1,6 +1,6 @@
 # Teresia — Project Status
 
-- Data baseline: 2026-12-27 (aggiornato dopo deploy runtime)
+- Data baseline: 2026-12-27; ultimo aggiornamento: 2026-12-28
 - Tranche attiva: TER-03 / TER-04 / TER-08 — fondazioni, catalogo e comparatore prezzi unitari
 - Prodotto: Teresia
 - Mercato iniziale: Italia
@@ -266,3 +266,5 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - API-027: Backend CI run 52255002761 sul commit fa48925 Superata; proiezione REST mantiene prezzo confezione e restituisce prezzo unitario normalizzato solo quando supportato. Endpoint pubblico ancora non collegato.
 
 - Secondo deploy automatico Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 completato **LIVE** alle 08:17:31Z. Nessun deploy Production; il DTO è distribuito ma non è collegato all'endpoint live offerte. G1 aperto e smoke test HTTP applicativi ancora da eseguire.
+
+- Controllo log del deploy più recente dep-dcp1lji9lscs73di6jvg: nessuna nuova occorrenza del warning Vert.x BlockedThreadChecker nella finestra di avvio consultata; il singolo warning del deploy precedente resta monitorato.
