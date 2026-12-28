@@ -495,7 +495,7 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 
 - Mobile teresia-mobile commit 8c964f91ec54c9c48cab24b7dc678518e1e65674: all'avvio, se EXPO_PUBLIC_API_BASE_URL è configurato, la schermata carica automaticamente il catalogo dei punti vendita verificati e apre la mappa in modalità negozi. La ricerca prezzi resta esplicita e separata; nessun prezzo demo o sintetico viene mostrato.
 - Backend teresia-backend commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df: aggiunto test @QuarkusTest con PostgreSQL reale del servizio CI. Il test crea una fonte e un retailer isolati, verifica che un grant PRICE PENDING neghi la ricerca e impedisca l'invocazione dell'adapter, poi promuove il grant di test ad APPROVED con evidenza completa e verifica che FETCH/DISPLAY scoped autorizzi la chiamata.
-- Backend CI run 52285187418 è stata acquisita ma risulta ancora queued; non si dichiara superata. Render autodeploy del commit backend è in coda. Mobile CI del commit 8c964f9 non ancora acquisita.
+- Backend CI run 52285187418 è stata acquisita ma risulta ancora queued; non si dichiara superata. Render deploy dep-dcp4eog2206s73bl72gg per il commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df è LIVE; startup Quarkus confermato, Flyway 6/6 validate e schema v6 up to date. Mobile CI del commit 8c964f9 non ancora acquisita.
 - Questo test usa PostgreSQL in CI, non modifica il registro Neon Validation e non costituisce prova di autorizzazione commerciale per ALDI. In Neon ALDI resta PENDING, senza grant PRICE APPROVED; teresia.sources.live.enabled=false.
 - Testbook: DAT-041 aggiornato come integrazione PostgreSQL CI; DAT-042 aggiunto per la verifica manuale del caricamento automatico mappa/negozi su dispositivo.
 - Percentuali TER-05 (12%) e complessiva (38%) invariate fino a CI superata e gate di prodotto effettivamente chiusi. Nessun prezzo o negozio non verificato aggiunto.
@@ -516,3 +516,10 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - DAT-041 marcato Superato. La prova non scrive su Neon Validation e non rappresenta un'autorizzazione commerciale per i retailer.
 - Neon Validation ricontrollato: ALDI, Esselunga e Lidl sono tutte enabled=false, rights_status=PENDING, approved PRICE grants=0. Global live gate resta OFF.
 - Render autodeploy del commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df ancora queued; il deploy precedente 4c7d9a7 è update_in_progress. Nessun LIVE dichiarato per il nuovo commit.
+
+
+### Deploy backend demo — 28/12/2026
+
+- Render deploy dep-dcp4eog2206s73bl72gg sul commit 075b2cc7f760cb4f8db36ca6fd3b5782899675df completato LIVE alle 11:29:16Z.
+- Log di avvio: Quarkus 3.40.2.1 avviato; Flyway ha validato tutte le 6 migrazioni e confermato schema v6 aggiornato.
+- Questo deploy include solo test e rifiniture non invasive rispetto al runtime precedente; global gate prezzi resta OFF. La CI backend 52285187418 è SUCCESS con 63 test, inclusa l'integrazione PostgreSQL dell'authorizer.
