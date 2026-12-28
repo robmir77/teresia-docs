@@ -406,3 +406,12 @@
 - Render Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 completato LIVE alle 08:17:31Z tramite auto-deploy su main. Nessuna promozione Production; l'endpoint offerte resta fail-closed perché G1 non è superato.
 
 - Controllo successivo dei log dopo dep-dcp1lji9lscs73di6jvg: non è stata rilevata una nuova occorrenza del warning Vert.x BlockedThreadChecker nella finestra di avvio del deploy più recente.
+
+
+## 2026-12-28 — Diagnostica per fonte nell'orchestratore
+
+- Aggiornato OfferSearchOrchestrator per produrre SourceStatus per ogni adapter, con sourceId, nome, stato, timestamp, latenza, numero risultati e nota di copertura.
+- Distinti i casi non configurato, non autorizzato, risposta completa, risposta parziale, risposta non valida ed errore runtime. I dettagli delle eccezioni non vengono propagati; un errore isolato non elimina i risultati delle altre fonti.
+- Rafforzato il gate globale: quando liveSourcesEnabled è false l'orchestratore non ispeziona né invoca gli adapter.
+- Aggiunti test per gate OFF, fonti non configurate/non autorizzate, errore parziale, identità fonte errata e risposta incompleta.
+- Commit backend 4f72dcb; CI run 52256242122 in corso. Nessun deploy richiesto manualmente; Render auto-deploy su main è ancora attivo e va gestito prima delle prossime modifiche non destinate a Validation.
