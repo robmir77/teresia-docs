@@ -482,3 +482,13 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - DAT-011, DAT-012 e DAT-014 marcati Superato. DAT-010 attende il test DB negativo aggiunto nel commit 2ea4043; DAT-013 attende deploy Validation.
 - TER-05 aggiornato al 12%; avanzamento complessivo indicativo resta 38% (arrotondamento del piano).
 - Render: deploy 01845e5 in build; deploy precedente d850e4 terminato update_failed. Il commit successivo 2ea4043 è in coda. Nessuna migrazione V5/V6 è ancora confermata su Neon.
+
+
+## Aggiornamento 2026-12-28 — fonte Esselunga
+
+- Il project owner riferisce che Esselunga ha dato il consenso all'uso di due endpoint Digital Grid e ha fornito esempi JSON. Dettaglio tecnico e scope in `ESSELUNGA_SOURCE_INTEGRATION.md`.
+- La fonte è il primo candidato retailer con endpoint indicati direttamente. La comunicazione originale e il perimetro di utilizzo downstream non sono ancora registrati nel rights registry; non è stato creato un grant APPROVED.
+- Neon Validation verificato: `source_data_rights` e `catalog_sources.source_key` esistono dopo il deploy Render `dep-dcp3tpg3o20c739revp0` LIVE (commit backend `2ea4043cc911e444155fb0c2d28c3a562c5c16d2`).
+- L'endpoint di catalogo campione restituisce campi prezzo e promozione, ma non un ID filiale. Le offerte non possono ancora essere associate a marker o punti vendita specifici.
+- Adapter Esselunga non implementato; nessuna chiamata automatica/prodotto live eseguita; `teresia.sources.live.enabled=false` invariato.
+- TER-05 resta 12%, avanzamento complessivo 38%. La tranche è in qualificazione tecnica e documentale, non in produzione.
