@@ -219,3 +219,11 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Backend `UnitPriceNormalizer` aggiunto su `main`: conversioni rigorose verso €/kg, €/l e €/pezzo a partire da denominatori espliciti.
 - Unità ambigue/non supportate non producono un prezzo comparabile. La logica non assume equivalenza tra formati confezione.
 - Test automatici dedicati aggiunti; esito CI della nuova tranche da acquisire. Nessun provider attivato, G1 ancora aperto; nessun deploy.
+
+
+### Regola prezzo unitario — decisione funzionale (28 dicembre 2026)
+
+- Regola confermata: mostrare sempre il prezzo della confezione e, quando calcolabile, il prezzo normalizzato per unità di riferimento.
+- Unità di riferimento previste: kg, litro, pezzo, metro e metro quadrato; confronti solo tra stessa dimensione e valuta.
+- Il calcolo usa prezzo confezione e quantità netta esplicita. Se quantità o unità mancano/non sono interpretabili, il prezzo unitario resta non disponibile.
+- Backend aggiornato con `UnitPriceNormalizer.fromPackage`; CI della tranche da verificare. La funzione è ancora una fondazione di dominio, non collegata all'endpoint offerte.
