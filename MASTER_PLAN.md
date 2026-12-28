@@ -262,3 +262,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - Verifica proiezione REST: Backend CI run 52255002761 sul commit fa48925 completata con esito success. Test OfferPriceViewTest superati per quantità netta, denominatore quotato e quantità/denominatore mancanti. Il DTO resta non collegato all'endpoint pubblico, che continua a essere fail-closed fino a G1.
+
+
+- **Deploy Validation aggiornato:** Render dep-dcp1lji9lscs73di6jvg sul commit backend fa48925 terminato **LIVE** alle 08:17:31Z tramite auto-deploy new_commit. Nessuna promozione Production. Il deploy non implica che l'endpoint offerte sia attivo: G1 resta aperto e la route continua a restituire 503 fail-closed.
