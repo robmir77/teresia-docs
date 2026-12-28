@@ -225,3 +225,5 @@ Modifiche da coprire nella campagna:
 | API-027 | DTO prezzo REST | OfferPriceView e OfferSourceAdapter disponibili | Proiettare offerte con quantità confezione, denominatore fonte esplicito e dati insufficienti | Prezzo confezione/currency sempre mantenuti; unitAmount/unit normalizzati solo se supportati; campi null se non confrontabile | Superato | Backend commit fa48925; CI 52255002761 success |
 
 - API-027: test automatici OfferPriceViewTest Superati nella Backend CI run 52255002761 (commit fa48925). La verifica riguarda la proiezione DTO, non l'invocazione dell'endpoint pubblico.
+
+- OPS: deploy automatico Validation dep-dcp1lji9lscs73di6jvg sul commit fa48925 terminato LIVE. Non considerare questo come test dell'endpoint offerte: G1 è ancora aperto e la route resta 503; smoke test HTTP diretti da eseguire.
