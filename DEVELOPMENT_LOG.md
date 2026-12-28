@@ -750,3 +750,14 @@
 ### Chiarimento copertura test diritti ALDI
 
 Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stub che nega la richiesta. Dimostra la propagazione dello scope `aldi` e che il connector non viene invocato in caso di denial; non è un test d'integrazione del `SourceRightsAuthorizer` contro Neon/PostgreSQL. Il test d'integrazione reale resta DAT-041 Da eseguire. In ogni caso il registro Neon attuale mostra la fonte PENDING e zero grant PRICE APPROVED.
+
+
+## 2026-12-28 — Demo map-first e integrazione PostgreSQL dei diritti
+
+- Mobile commit 8c964f91ec54c9c48cab24b7dc678518e1e65674: aggiunto useEffect iniziale che richiama il catalogo nearby se EXPO_PUBLIC_API_BASE_URL è configurato. La schermata si apre direttamente sui negozi verificati; l'utente può comunque avviare manualmente Cerca prezzi. Nessun dato prezzo fittizio introdotto.
+- Backend commit 4c7d9a7d199287815854310b172b376770ef188d e rifinitura 075b2cc7f760cb4f8db36ca6fd3b5782899675df: aggiunto SourceRightsAuthorizerPostgresTest con @QuarkusTest, Agroal e PostgreSQL CI.
+- Il test usa source_key e retailer_key isolati, crea un grant PRICE PENDING, chiama l'authorizer DB reale, passa il risultato all'orchestrator e asserisce che l'adapter non venga invocato. Poi aggiorna il grant di test a APPROVED con FETCH/DISPLAY, IT, PRIVATE_TEST, validità e prove, e verifica l'autorizzazione e una sola invocazione.
+- Backend CI run 52285187418 ancora queued al momento del log; Render deploy automatico per 075b2cc in coda. Nessuna CI viene dichiarata verde prima dell'esito.
+- Mobile CI per 8c964f9 non ancora acquisita. Nessuna build Android nativa o verifica fisica eseguita.
+- Il test usa un PostgreSQL effimero in GitHub Actions e non cambia Neon Validation. La fonte ALDI in Neon resta PENDING, disabilitata e senza grant PRICE APPROVED. Global gate resta OFF.
+- Aggiornato Testbook con DAT-041 (integrazione PostgreSQL) e DAT-042 (startup automatico mappa su device). Nessuna percentuale aumentata.
