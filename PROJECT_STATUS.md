@@ -392,3 +392,12 @@ AZ Labs Grocery API è stato identificato come candidato prioritario per una pro
 **Non è una fonte ancora approvata.** AZ Labs specifica di non avere accordi con i retailer e di non poter concedere diritti sui contenuti upstream. Restano da verificare i termini delle singole insegne, la copertura reale del CAP di Milano, la distinzione tra prezzi online/promozionali/di filiale e la possibilità di associare una quotazione a un negozio Teresia. Nessun prezzo online o di zona sarà presentato come prezzo di una filiale fisica senza corrispondenza verificata.
 
 Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenuto, nessun adapter abilitato. G1 resta bloccante; TER-01 25%, TER-05 0%, avanzamento complessivo invariato al 38%.
+
+
+### Configurazione credenziale AZ Labs — 2026-12-28
+
+- L'utente ha configurato la variabile segreta `AZLABS_API_KEY` sul servizio Render `teresia-backend` (Validation).
+- Deploy Render `dep-dcp3b34s728c73auc9jg` completato con stato **LIVE** alle 10:11:26Z; trigger `service_updated`.
+- Il valore della chiave non è stato letto, copiato, registrato o inserito nel repository.
+- La configurazione è presente nel runtime deployato, ma il backend attuale non contiene ancora un adapter AZ Labs e il gate `teresia.sources.live.enabled` resta `false`. La chiave da sola non abilita la ricerca.
+- Prossimo deliverable: adapter AZ Labs con chiamata shopper-initiated, parsing di provenienza/localizzazione/freschezza, protezione da caching e mapping esplicito retailer/store. Prima di mostrare offerte, verificare la copertura effettiva del piano Free e i termini upstream; i prezzi online o di zona non devono essere attribuiti ai quattro store fisici Carrefour.
