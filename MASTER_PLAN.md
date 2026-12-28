@@ -200,3 +200,10 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Il coordinatore distingue `UNAVAILABLE`, `AVAILABLE` e `PARTIAL`, conserva timestamp e identificativi delle fonti riuscite, scarta risposte con identità fonte incoerente e tollera il fallimento di una fonte quando altre restituiscono risultati validi.
 - Commit test `627232b10c756b1879ee9a59473813f90926b1e0`: test per gate disabilitato, fonte non autorizzata, risposta parziale e identità fonte incoerente.
 - L'orchestratore è infrastruttura non collegata all'endpoint pubblico; la proprietà deployment `teresia.sources.live.enabled` resta false e `/api/v1/offers/map` resta fail-closed 503. Nessun provider attivato.
+
+
+### Validazione payload offerta normalizzato — 28 dicembre 2026
+
+- Backend `d589aaf`: il record normalizzato Offer ora valida identità/prodotto obbligatori, prezzo non negativo, valuta ISO alfabetica a tre caratteri, EAN/GTIN con lunghezza ammessa e intervallo temporale coerente.
+- Backend test `43b7506`: aggiunti casi validi, prezzo negativo, valuta non valida, EAN malformato e finestra di validità invertita.
+- CI del commit test da acquisire. Queste validazioni sono a livello del contratto, non implicano ingestione o attivazione di fonti.
