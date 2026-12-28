@@ -522,3 +522,14 @@
 
 
 - **CI migrazione MapLibre:** GitHub Actions Mobile CI run **52268883228** sul commit `6af9c5fe8f9c429f8ffc29d952170b30c3d256ea` terminata **success**. Install dependencies, TypeScript, Expo Doctor, Android JS export e npm audit production superati. Nessun build Gradle nativo eseguito in CI; la prova APK/device resta a carico della prossima verifica manuale (MOB-011).
+
+
+## 2026-12-28 — G1: discovery AZ Labs Grocery API
+
+- Ricerca fonti commerciali: individuato AZ Labs Grocery API come candidato per prova gratuita controllata (Free: 250 richieste/mese, 50/giorno, tre store flagship fissi, nessuna carta).
+- Verificata la documentazione API: ricerca shopper-initiated per query/paese/retailer e postcode; campi distinti per prezzo, loyalty, promozione, URL prodotto, tipo canale, posizione, data di osservazione/recupero, stato cache e attribuzione.
+- Verificata la dichiarazione di utilizzo in app consumer nei piani Free/Starter/Pro, con limiti su scraping massivo, archivi propri, sincronizzazione cataloghi e caching. La documentazione impone di preservare timestamp, attribuzione e link retailer.
+- Verificato il limite legale: il provider si descrive come intermediario di normalizzazione, senza accordi con i retailer e senza facoltà di concedere diritti sui contenuti upstream. Occorre quindi qualificare le condizioni dei retailer restituiti e non confondere prezzo online/CAP/nazionale con prezzo di filiale.
+- Confronto: Prisy dichiara licenza per pubblicazione consumer solo su Enterprise da €600/mese; non è coerente con il vincolo attuale di non sostenere costi ricorrenti.
+- Nessuna API key creata, nessuna richiesta live o spesa, nessuna modifica runtime. Nessun adapter abilitato; G1 resta aperto.
+- Testbook aggiornato con SRC-001…SRC-005; i test live restano bloccati finché non sarà disponibile una chiave gratuita e non saranno verificate le condizioni upstream.
