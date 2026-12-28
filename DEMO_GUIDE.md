@@ -14,6 +14,7 @@ $env:NODE_ENV = "production"
 npm install
 npx tsc --noEmit
 npm run doctor
+npx expo prebuild --platform android
 
 cd android
 .\gradlew assembleRelease
@@ -40,7 +41,7 @@ If Android reports that the app is already installed, the `-r` option reinstalls
 - Distance currently means straight-line distance, not driving/walking route distance.
 - No prices are fabricated or seeded. The live price endpoint remains fail-closed (HTTP 503) while source rights are pending.
 - Esselunga, Lidl and ALDI remain disabled/PENDING in the source registry. ALDI H371 identifies Via Cenisio 11, but it is not yet a verified Teresia store record and the feed's store-price applicability is not yet proven.
-- The map-first startup change passed Mobile CI run 52285218405. A further CI update now adds Expo Android prebuild and Gradle assembleRelease (commit d4dd12745768ae32fc49a13eeacb4a37ad483cec; run 52285800196 queued). Backend CI run 52285187418 passed 63/63 tests, including the PostgreSQL rights integration test; Render deploy dep-dcp4eog2206s73bl72gg is LIVE with Flyway schema v6 up to date. Native Android assembly and device verification remain manual Testbook item DAT-042.
+- The map-first startup change passed Mobile CI run 52285218405. Run Expo prebuild before entering android because the native project is generated from app.config.ts and is not committed in the repository. A further CI update now adds Expo Android prebuild and Gradle assembleRelease (commit d4dd12745768ae32fc49a13eeacb4a37ad483cec; run 52285800196 queued). Backend CI run 52285187418 passed 63/63 tests, including the PostgreSQL rights integration test; Render deploy dep-dcp4eog2206s73bl72gg is LIVE with Flyway schema v6 up to date. Native Android assembly and device verification remain manual Testbook item DAT-042.
 
 ## Backend and database
 
