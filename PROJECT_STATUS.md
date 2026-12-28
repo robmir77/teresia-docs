@@ -401,3 +401,13 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Il valore della chiave non è stato letto, copiato, registrato o inserito nel repository.
 - La configurazione è presente nel runtime deployato, ma il backend attuale non contiene ancora un adapter AZ Labs e il gate `teresia.sources.live.enabled` resta `false`. La chiave da sola non abilita la ricerca.
 - Prossimo deliverable: adapter AZ Labs con chiamata shopper-initiated, parsing di provenienza/localizzazione/freschezza, protezione da caching e mapping esplicito retailer/store. Prima di mostrare offerte, verificare la copertura effettiva del piano Free e i termini upstream; i prezzi online o di zona non devono essere attribuiti ai quattro store fisici Carrefour.
+
+
+### AZ Labs coverage probe — implementation in progress (2026-12-28)
+
+- Backend `AzLabsStoreCatalogProbe` added on `teresia-backend/main` to call only `GET /api/v1/grocery/stores?country=it` at startup, using `AZLABS_API_KEY` from environment.
+- The retailer-directory endpoint is documented as zero-credit. No product search, price payload, or paid endpoint is called by this probe.
+- Logs are sanitized to status, plan, retailer id/name and `includedInPlan`; the API key and raw response are never logged.
+- The global offer gate remains disabled; this probe does not authorize retailer content or expose prices.
+- Commits: `1cb32d51a8da86a11c2080faa0a0ac1105e25850` and safety fix `68ce7b107bcd46c0d2ec9e02bdce629c0111dadc`. Render build for the first commit was in progress at the time of this update; the follow-up commit is queued.
+- Next: verify deploy and inspect sanitized startup diagnostics; then implement the shopper-initiated adapter and map-safe location policy.
