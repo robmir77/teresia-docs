@@ -179,3 +179,13 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Verifica CI tranche: Backend CI run **52247178309** sul commit `d03b7b9` completata con esito **success**. Mobile CI run **52248014089** sul commit `cd03f40` è ancora **in progress** al momento dell'aggiornamento.
 
 - Aggiornamento CI: mobile run **52248014089** sul commit `cd03f4031e3f4579b07040baac65779f5fca3153` completata con esito **success**. Restano rinviate le verifiche manuali su dispositivo.
+
+
+### Tranche ricerca robusta e contratto adapter offerte — 28 dicembre 2026
+
+- Mobile 1b4e7bd3cd4e7d178d1ad1c99f7f38d14a4b0c92: la ricerca distingue errori applicativi, assenza di fonti autorizzate e problemi di rete; visualizza codice errore e request ID quando restituiti dal backend.
+- Il caso NO_AUTHORIZED_LIVE_SOURCES è presentato come indisponibilità legata al gate G1, non come ricerca vuota o risultato live.
+- Backend be5a2c2ce2591baa56501332c59e9baac3c48689: aggiunto il contratto provider-neutral OfferSourceAdapter, con richiesta normalizzata e payload offerta comprensivo di prezzo, prezzo unitario, validità, loyalty, condizioni e provenienza.
+- Il contratto non è collegato a un provider, non è registrato/invocato dal runtime e non abilita interrogazioni. Il fail-closed 503 resta invariato finché G1 non è superato.
+- CI backend avviata (run 52248626893 queued). La CI mobile per l'ultimo commit non è ancora comparsa nei risultati consultati; da acquisire senza dichiararla superata.
+- Test manuali invariati: rinviati alla campagna finale. Percentuali invariate (progetto 35%, design system 55%).
