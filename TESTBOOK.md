@@ -391,3 +391,12 @@ Nota: DAT-008 verifica solo la logica di identità in memoria. Non dimostra anco
 | AUTH-003 | Canale corporate ALDI Italia | Ricognizione su pagine ufficiali | Verificare sede societaria, PEC e contatto ufficio stampa | Contatti ufficiali individuati; assenza di recapito diretto data partnership esplicitata | Superato | Sede e PEC societaria pubblicate; ufficio stampa identificato solo come possibile instradamento |
 | AUTH-004 | Invio delle prime richieste | AUTH-001…003 completati; destinatario business corretto identificato | Inviare messaggi personalizzati solo dopo avere individuato il destinatario competente; registrare data e ricevuta | Invio tracciato e stato REQUESTED; nessun invio a caselle stampa generiche per finalità non pertinenti | Da eseguire | Nessuna richiesta inviata in questa tranche |
 | AUTH-005 | Autorizzazione test privato | Risposta scritta del titolare competente | Verificare soggetto concedente, categorie dati, ambiente, finalità, accesso, territorio, conservazione, attribuzione e revoca | Perimetro scritto verificato e registrato prima di qualsiasi raccolta | Bloccato | In attesa di riscontro dei retailer |
+
+
+## Registro granulare autorizzazioni fonti — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Passi | Risultato atteso | Stato | Evidenza |
+|---|---|---|---|---|---|---|
+| DAT-010 | Schema registro diritti per categoria | Backend V5 migration applicata su PostgreSQL | Verificare tabella, FK fonte/retailer, categorie, status, scope e vincoli APPROVED | Una fonte non può risultare APPROVED senza operazioni, territorio, finalità, conferma diritti provider/upstream, evidenza, versione termini e revisione | Da eseguire | Migration V5 nel commit backend 46367a2; deploy e verifica DB pending |
+| DAT-011 | Policy autorizzazione fail-closed | JUnit SourceRightsPolicyTest | Verificare fonte pending, evidenze mancanti, diritti upstream mancanti, categoria, retailer, operazione, finalità, territorio e scadenza | Solo grant completo, approvato, attivo e coerente con la richiesta è ammesso | Da eseguire | CI backend run 52278666623 in corso |
+| DAT-012 | Integrazione runtime del registro | DAT-010 e DAT-011 superati | Collegare il repository dei diritti all'orchestrator e verificare blocco prima dell'invocazione adapter | Nessun adapter viene invocato senza grant valido per il perimetro richiesto | Bloccato | Integrazione runtime non ancora implementata |
