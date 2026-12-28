@@ -137,4 +137,4 @@ Le decisioni vengono registrate con ID, stato, contesto, alternative, scelta e c
 - Prezzi: mantenere ADR-008 come default Fase 1, con risultati live/transitori e senza persistenza locale. Ogni futura cache o archiviazione richiede diritti specifici e una nuova decisione.
 - Geografia: una quotazione viene associata a un negozio fisico solo con identificativo e applicabilità di filiale esatti e verificati; prezzi online/CAP/nazionali non sono mappati a una filiale.
 - Conseguenze: il gate G1 resta obbligatorio per ciascuna fonte e ciascun uso. La presenza di una chiave o un endpoint tecnicamente accessibile non costituisce autorizzazione. Il motore può progredire indipendentemente dal completamento commerciale dei connettori.
-- Riferimento: `PRICE_ENGINE_ARCHITECTURE.md`; primo componente `ProductIdentityMatcher` nel backend commit `223f8ca6eec8c23cca9bdd430a9761758f613157`.
+- Riferimento: `PRICE_ENGINE_ARCHITECTURE.md`; primo componente `ProductIdentityMatcher` nel backend commit `08cd48f268308b856ef9154e620ca08c1955dc3e`, con verifica della cifra di controllo GTIN; CI finale in attesa.

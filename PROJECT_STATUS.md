@@ -425,8 +425,8 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 
 - Decisione di prodotto: Teresia sviluppa e possiede motore, modello prodotto, matching, normalizzazione, ricerca e API. Non si adotta un aggregatore esterno come dipendenza core; eventuali feed terzi sono ingressi opzionali e sostituibili.
 - Specifica canonica: `PRICE_ENGINE_ARCHITECTURE.md`; decisione ADR-016.
-- Backend: commit `223f8ca6eec8c23cca9bdd430a9761758f613157` aggiunge `ProductIdentityMatcher` e test JUnit.
+- Backend: commit `08cd48f268308b856ef9154e620ca08c1955dc3e` aggiunge `ProductIdentityMatcher` e test JUnit.
 - Matching: GTIN/EAN identico per corrispondenza esatta; in assenza di GTIN, nome, marca e quantità/unità normalizzate devono coincidere. GTIN diversi, marche/formati discordanti e dati incompleti non producono merge automatico. Nessun fuzzy matching.
-- CI backend run `52275387210` avviata; esito da acquisire. DAT-007 resta Da eseguire fino a CI verde.
+- CI iniziale run `52275387210` ha rilevato errori di compilazione sugli accessor; correzioni applicate fino al commit `08cd48f268308b856ef9154e620ca08c1955dc3e`. CI finale run `52275784927` queued/in attesa; DAT-007 resta Da eseguire.
 - Il matcher è una fondazione di dominio, non abilita prezzi live né persistenza. `teresia.sources.live.enabled=false`; nessun adapter prezzi attivo; G1 resta bloccante.
 - Avanzamento TER-05 **5%** per il primo deliverable di matching su main; avanzamento complessivo **38%**. Nessun deploy Render richiesto per questa libreria pura e nessuna modifica runtime.

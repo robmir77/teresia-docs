@@ -557,8 +557,16 @@
 - Confermata la direzione originaria del prodotto: Teresia possiede il proprio motore di raccolta autorizzata, normalizzazione, matching, ranking e ricerca. Nessun aggregatore esterno è una dipendenza core; eventuali provider terzi possono essere solo fonti opzionali e sostituibili.
 - Creato `PRICE_ENGINE_ARCHITECTURE.md` con moduli, flusso di ricerca, schema concettuale, regole geografiche, provenance, sicurezza e roadmap.
 - Registrata ADR-016 in `DECISIONS.md`.
-- Backend commit `223f8ca6eec8c23cca9bdd430a9761758f613157`: aggiunti `ProductIdentityMatcher` e test JUnit.
+- Backend commit `08cd48f268308b856ef9154e620ca08c1955dc3e`: aggiunti `ProductIdentityMatcher` e test JUnit.
 - Matching conservativo: GTIN identico; in assenza di GTIN, nome, marca e quantità/unità normalizzate; GTIN discordanti e attributi conflittuali non vengono uniti. Nessun fuzzy matching automatico.
 - CI backend run `52275387210` in verifica al momento della registrazione; DAT-007 non è ancora marcato Superato.
 - Nessun adapter retailer prezzi attivato, nessuna query commerciale eseguita, nessun prezzo persistito, nessun deploy. Il global gate `teresia.sources.live.enabled=false` resta OFF e G1 resta bloccante.
 - TER-05 avviata al 5%; avanzamento complessivo resta 38% secondo il calcolo del Master Plan.
+
+
+### Correzione CI matcher prodotti — 28/12/2026
+
+- La prima CI backend run `52275387210` ha trovato errori di compilazione relativi ai nomi degli accessor del record prodotto; non è stata dichiarata superata.
+- Correzioni successive: commit `5422d59b2424fc45bc75d7298befa28584ada852` e `2ad0a25745e0b3376e38b2a91024fbabc97e6686`.
+- Rafforzata la validazione GTIN: oltre al formato (8, 12, 13 o 14 cifre), viene verificata la cifra di controllo. Test aggiornati con GTIN validi e caso di check digit errato.
+- Commit corrente `08cd48f268308b856ef9154e620ca08c1955dc3e`; CI finale run `52275784927` queued/in attesa. DAT-007 resta Da eseguire fino al completamento con esito success.

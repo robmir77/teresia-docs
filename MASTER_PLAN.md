@@ -390,7 +390,7 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 
 ### Sequenza immediata
 
-- Completato primo componente `ProductIdentityMatcher` nel backend (commit `223f8ca6eec8c23cca9bdd430a9761758f613157`): GTIN esatto, fallback attributi forti e conflitti espliciti.
-- CI backend run `52275387210` in verifica al momento dell'aggiornamento; DAT-007 resta Da eseguire fino a esito CI.
+- Completato primo componente `ProductIdentityMatcher` nel backend (commit `08cd48f268308b856ef9154e620ca08c1955dc3e`): GTIN esatto, fallback attributi forti e conflitti espliciti.
+- CI iniziale run `52275387210` ha rilevato errori di compilazione negli accessor del nuovo matcher; corretti nei commit successivi. CI finale run `52275784927` sul commit `08cd48f268308b856ef9154e620ca08c1955dc3e` queued/in attesa; DAT-007 resta Da eseguire fino a esito verde.
 - Prossimo: catalogo/prodotto canonico e DTO di provenienza; poi policy di source registry e primo connettore autorizzato.
 - G1 resta indipendente dal completamento tecnico: nessuna fonte viene interrogata prima dell'autorizzazione.
