@@ -499,3 +499,11 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Questo test usa PostgreSQL in CI, non modifica il registro Neon Validation e non costituisce prova di autorizzazione commerciale per ALDI. In Neon ALDI resta PENDING, senza grant PRICE APPROVED; teresia.sources.live.enabled=false.
 - Testbook: DAT-041 aggiornato come integrazione PostgreSQL CI; DAT-042 aggiunto per la verifica manuale del caricamento automatico mappa/negozi su dispositivo.
 - Percentuali TER-05 (12%) e complessiva (38%) invariate fino a CI superata e gate di prodotto effettivamente chiusi. Nessun prezzo o negozio non verificato aggiunto.
+
+
+### Verifica Mobile CI — avvio demo map-first (28/12/2026)
+
+- Mobile CI run 52285218405 sul commit 8c964f91ec54c9c48cab24b7dc678518e1e65674 completata con esito SUCCESS.
+- Il controllo automatico include TypeScript, Expo Doctor, export JavaScript Android e audit dipendenze di produzione.
+- DAT-042 resta Da eseguire per la verifica su build Android nativa e device: la CI non esegue Gradle assembleRelease né installa l'app su smartphone.
+- La nuova schermata iniziale carica il catalogo negozi solo quando EXPO_PUBLIC_API_BASE_URL è configurato; il test su device deve confermare risposta backend, marker, lista e comportamento di errore.
