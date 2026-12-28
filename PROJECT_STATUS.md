@@ -472,3 +472,13 @@ Nessuna chiave API creata, nessuna chiamata live eseguita, nessun costo sostenut
 - Commit di test `01845e5626a5a1332b409808f185ff345931d5ab`: test d'integrazione PostgreSQL dell'autorizzatore e test che verifica che un diniego del registro impedisca la chiamata all'adapter.
 - Backend CI run `52279151656` in corso; esito non ancora acquisito. Render Validation è in coda per un precedente deploy bloccato; V5/V6 non ancora verificate su Neon.
 - Nessun adapter prezzi è attivo e `teresia.sources.live.enabled=false` resta invariato.
+
+
+### Verifica CI — enforcement runtime diritti fonte (28/12/2026)
+
+- Backend CI run 52279151656 sul commit 01845e5626a5a1332b409808f185ff345931d5ab: **success**, 47 test, 0 failure/error.
+- SourceRightsAuthorizerTest superato: grant specifico retailer consente ricerca solo per l'insegna coperta; ricerca non filtrata e retailer sconosciuto sono negati.
+- OfferSearchOrchestratorTest superato: un diniego del rights registry impedisce la chiamata all'adapter.
+- DAT-011, DAT-012 e DAT-014 marcati Superato. DAT-010 attende il test DB negativo aggiunto nel commit 2ea4043; DAT-013 attende deploy Validation.
+- TER-05 aggiornato al 12%; avanzamento complessivo indicativo resta 38% (arrotondamento del piano).
+- Render: deploy 01845e5 in build; deploy precedente d850e4 terminato update_failed. Il commit successivo 2ea4043 è in coda. Nessuna migrazione V5/V6 è ancora confermata su Neon.
