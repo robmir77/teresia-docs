@@ -444,3 +444,6 @@
 - Aggiornato OpenAPI: la risposta ApiError può includere l'array opzionale `sources`.
 - Backend CI run 52258876564: in corso al momento della registrazione. Nessuna CI dichiarata superata e nessun dato retail live/demo aggiunto.
 - G1 resta bloccante; nessuna fonte reale abilitata. Percentuali di progetto invariate fino a CI e verifica PostGIS runtime.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.

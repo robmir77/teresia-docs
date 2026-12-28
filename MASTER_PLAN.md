@@ -302,3 +302,6 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 - Le risposte 503 possono includere la diagnostica sintetica delle fonti. Il gate `teresia.sources.live.enabled=false` resta invariato; nessun adapter non autorizzato viene invocato e nessuna offerta demo viene introdotta.
 - Aggiunto test automatico di assemblaggio del contratto con adapter e repository sintetici. CI Backend run **52258876564** avviata, esito ancora da verificare.
 - Percentuali TER-05/TER-08 e avanzamento complessivo **invariati** fino a CI e verifica runtime. Il test SQL PostGIS contro catalogo reale e i test manuali restano da eseguire.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.

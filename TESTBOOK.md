@@ -252,3 +252,6 @@ Modifiche da coprire nella campagna:
 | API-034 | Contratto completo | Adapter e repository sintetici; gate live attivo solo nel test | Eseguire assemblaggio servizio completo e test route fail-closed | Schema LiveMapResponse coerente; fonte sempre associata; risultati filtrati; gate produzione invariato | Da eseguire | Backend commit 6704843; OfferMapSearchServiceTest + OffersMapResourceTest |
 
 Nota: i test di assemblaggio usano adapter e negozi sintetici esclusivamente nel test. Non validano ancora la query PostGIS contro un catalogo popolato; lo smoke test DB/runtime e la campagna manuale restano separati. La CI 52258876564 è in corso.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.

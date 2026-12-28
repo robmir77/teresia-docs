@@ -305,3 +305,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Il 503 resta attivo quando non esistono fonti autorizzate; se il gate è aperto ma le fonti non sono disponibili, include gli stati sintetici delle fonti.
 - Test di assemblaggio con adapter/repository sintetici aggiunto. Backend CI run 52258876564: in corso al momento dell'aggiornamento.
 - Non sono stati aggiunti feed reali, dati demo o credenziali. G1 resta aperto. Test PostGIS runtime e manuali ancora da eseguire; percentuali non modificate.
+
+
+- Aggiornamento CI: la prima run backend 52258876564 ha compilato correttamente il progetto e ha eseguito 30 test; un'unica asserzione del test nuovo si aspettava `comparable` invece di `conditional` per un'offerta con condizioni promozionali. Corretta l'aspettativa nel commit backend `36261980bbb1cb77f5d04a6f54bb85ad1f73de83`; nuova CI 52259125430 avviata, esito ancora da verificare. La logica applicativa è coerente: una condizione promozionale rende il confronto `conditional`.
