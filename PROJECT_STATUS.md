@@ -200,3 +200,5 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Nessun provider implementato o attivato; nessun payload commerciale richiesto o persistito. L'endpoint /api/v1/offers/map continua a rispondere fail-closed 503 senza fonti autorizzate.
 - Backend CI run 52248626893 in stato queued al controllo. Mobile CI dell'ultimo commit non ancora restituita dal controllo; da acquisire.
 - Test manuali restano Da eseguire nella campagna finale. Percentuali prudenti invariate: progetto 35%, design system 55%.
+
+- Verifica CI: Mobile CI run 52248640601 sul commit 1b4e7bd è Superata. Backend CI run 52248759994 sul commit c37a71a è queued; nessun esito backend ancora dichiarato.
