@@ -404,3 +404,22 @@ Nota: DAT-008 verifica solo la logica di identità in memoria. Non dimostra anco
 
 | DAT-013 | Chiave stabile fonte-adapter | Migration V6 applicata | Verificare source_key univoca, formato e comportamento null per fonti non onboarded | Solo fonti esplicitamente mappate possono essere cercate nel registro | Da eseguire | Migration V6 nel commit b2cdeaf; deploy Validation pending |
 | DAT-014 | Autorizzazione runtime per retailer | DAT-010…013 e CI superati | Verificare grant per ogni retailer selezionato, grant source-wide per ricerca non filtrata, FETCH+DISPLAY, territorio e finalità | Scope incompleto o fonte non mappata non invoca l'adapter | Superato | CI backend run 52279151656: SourceRightsAuthorizerTest e test orchestrator superati |
+
+
+## Fonte Esselunga — qualificazione e adapter (28/12/2026)
+
+| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza / commit |
+|---|---|---|---|---|---|---|
+| DAT-015 | Evidenza autorizzazione Esselunga | Comunicazione del titolare competente ricevuta dal project owner | Archiviare testo originale; verificare soggetto, app consumer, finalità commerciali, prezzi/promozioni, immagini, attribution, territorio, durata/revoca e rate limit | Grant DB APPROVED solo per scope esplicitamente concesso; scope non coperto negato | Bloccato | Il project owner riferisce consenso e indicazione endpoint il 28/12/2026; testo originale e scope completo non ancora allegati |
+| DAT-016 | Parser Digital Grid Esselunga | Fixture JSON rappresentativa fornita dal project owner | Testare mapping code/id/title/prezzo, array promozionali allineati, date ISO-8601, valori vuoti/zero, percentuali e payload incompleti | Parsing deterministico; nessun EAN inventato; nessun prezzo promo non valido; nessuna immagine esposta senza diritto | Da eseguire | Specifica `ESSELUNGA_SOURCE_INTEGRATION.md`; adapter non ancora implementato |
+| DAT-017 | Ricerca e paginazione Digital Grid | Parametri di ricerca e paginazione confermati da Esselunga | Verificare ricerca testuale, categorie, codPromo, page/rows, limite massimo e gestione item_found | Risultati completi per query senza scansioni arbitrarie o parametri dedotti | Bloccato | Gli esempi mostrano `page`, `rows`, `category`, `codPromo`; semantica ricerca/paginazione non ancora verificata |
+| DAT-018 | Applicabilità geografica Esselunga | Definizione ufficiale di `abbrev:ADR` e scope territoriale/prezzo | Verificare se il prezzo è nazionale, area, CAP, online o filiale; cercare un identificativo store affidabile | Prezzo su mappa solo con corrispondenza filiale esatta; altrimenti non viene associato a un negozio | Bloccato | Payload esempio non contiene storeId né prova di applicabilità a filiale |
+| DAT-019 | Adapter live Esselunga con rights gate | DAT-015…018 completati; source registry approvato; adapter testato | Abilitare in ambiente controllato una query autorizzata, verificare rights checker prima dell'HTTP e spegnere in caso di revoca/errore | Nessuna chiamata senza grant; nessuna persistenza prezzi; provenienza e checkedAt presenti | Da eseguire | Gate globale live OFF; nessuna query automatica eseguita |
+
+### Verifiche infrastrutturali diritti — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza / commit |
+|---|---|---|---|---|---|---|
+| DAT-010 | Schema registro diritti per categoria | Backend V5 migration applicata su PostgreSQL | Verificare tabella, FK fonte/retailer, categorie, status, scope e vincoli APPROVED | Una fonte non può risultare APPROVED senza operazioni, territorio, finalità, conferma diritti provider/upstream, evidenza, versione termini e revisione | Superato | Neon Validation SQL 28/12/2026: `source_data_rights` presente; commit `2ea4043cc911e444155fb0c2d28c3a562c5c16d2`; Render deploy `dep-dcp3tpg3o20c739revp0` LIVE |
+| DAT-013 | Chiave stabile fonte-adapter | Migration V6 applicata | Verificare source_key univoca, formato e comportamento null per fonti non onboarded | Solo fonti esplicitamente mappate possono essere cercate nel registro | Superato | Neon Validation SQL 28/12/2026: `catalog_sources.source_key` presente e nullable; deploy `dep-dcp3tpg3o20c739revp0` LIVE |
+
