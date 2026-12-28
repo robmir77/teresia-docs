@@ -693,7 +693,7 @@
 - Il project owner chiarisce che notForSale=true significa non acquistabile online. Corretto il parser/adapter: il flag non esclude il prodotto dal potenziale canale fisico; viene conservato come condizione informativa. Prodotti dismessi e astratti restano esclusi.
 - Nessuna associazione tra servicePoint=H371 e negozio Teresia: il payload non contiene un identificatore di filiale verificato. Le offerte rimangono fuori dalla mappa finché non viene provata l'applicabilità locale.
 - Endpoint e service point hanno default disabled; global gate live resta OFF. Nessuna chiamata live, nessun prezzo acquisito o persistito.
-- Test CI run 52283193384 sul commit e91d2b8 queued al momento dell'aggiornamento; attendere esito. Deploy Render Validation non ancora dichiarato.
+- Backend CI run 52283545708 SUCCESS sul commit 5cc0086. Render Validation deploy dep-dcp49obki81s73aqcfcg LIVE; log verificano Quarkus 3.40.2.1 e 6 migrazioni Flyway validate, schema up to date.
 - DAT-033 Superato per registrazione DB; DAT-034/035 in attesa CI; DAT-036/037/038 bloccati da evidenza retailer; DAT-039 da verificare in test runtime protetto.
 - TER-05 invariato al 12%, avanzamento complessivo 38%.
 
@@ -704,3 +704,12 @@
 - Corretto il test; aggiunta inoltre la distinzione tra flag notForSale esplicitamente presente e flag assente/unknown, per evitare inferenze sul canale online.
 - Commit correttivi backend: 74a5cc0 (asserzione) e 55b34f8/328f1ce7/91dcb36/5cc0086 (flag unknown e adapter). CI run 52283545708 sul commit 5cc0086 in progress; nessun esito success dichiarato.
 - Render deploy dep-dcp49obki81s73aqcfcg sul commit 5cc0086 queued. Global gate live OFF e fonte ALDI PENDING/disabilitata.
+
+
+### Validazione CI/deploy ALDI — 28/12/2026
+
+- Backend CI 52283545708 sul commit 5cc0086 SUCCESS; job verify completato.
+- Render Validation deploy dep-dcp49obki81s73aqcfcg LIVE alle 11:18:28Z; startup Quarkus confermato dai log, Flyway valida 6 migrazioni e dichiara schema aggiornato.
+- Neon confermato: source aldi presente, enabled=false, rights_status=PENDING; retailer aldi presente ACTIVE con logo_rights_status=NOT_AVAILABLE; grant PRICE APPROVED count=0.
+- Non è stata eseguita alcuna richiesta ALDI live. La raggiungibilità diretta dell'health URL non è stata verificata dal runtime di analisi; lo stato LIVE e i log di startup sono evidenza deploy, non prova di chiamata API.
+- DAT-034 e DAT-035 Superato; DAT-036/037/038 restano Bloccati; DAT-039 resta Da eseguire per una prova negativa specifica del gate.
