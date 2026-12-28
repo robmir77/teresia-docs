@@ -113,3 +113,19 @@ La definizione UX e del modello concettuale può avanzare in parallelo alla qual
 
 
 - Verifica CI della tranche schede: run **52186942862** ha rilevato un errore TypeScript nella nuova espressione di selezione catalogo (`selectedCatalogStore?.id`, stato inferito come `never`). Correzione applicata nel commit `d6eaf30` rimuovendo un flag di selezione non necessario nella lista catalogo (la scheda selezionata è già resa nel pannello dedicato). Esito CI del commit correttivo ancora da acquisire; gate resta aperto.
+
+### Aggiornamento tranche UI — 28 dicembre 2026
+
+- Mobile CI run **52187006410** sul commit correttivo `d6eaf30` completata con esito **success**.
+- Step superati: installazione dipendenze, TypeScript, Expo Doctor, Android JavaScript export e audit dipendenze di produzione.
+- Il gate CI della tranche `StoreResultCard` / `InlineStatus` è chiuso. La verifica manuale VIS-005 su Android/iOS resta aperta.
+- Avanzamento invariato: design system **55%**, progetto complessivo **35%**.
+
+### Sequenza operativa successiva
+
+1. **Chiudere la tranche UI su device**: verificare schede, stati loading/empty/error, selezione, font scaling, touch target e safe area su Android e iOS; registrare VIS-003/004/005.
+2. **Chiudere i controlli runtime**: eseguire smoke test HTTP su `/q/health`, `/api/v1/stores/nearby` (incluso risultato vuoto e input non valido) e `/api/v1/stores/{storeId}` (record inesistente); registrare OPS-007.
+3. **Completare design system**: estendere componenti e stili alle schermate rimanenti, poi produrre asset separati launcher/adaptive icon/splash e verificare build native.
+4. **Qualificare G1**: contattare/valutare provider e fonti ufficiali, completare matrice diritti/costi/copertura/freschezza/modalità live. Nessun adapter o scraping prima dell'autorizzazione.
+5. **Solo dopo G1**: avviare TER-05 motore offerte live e collegare il comparatore; mantenere l'esperienza Fase 1 senza account.
+6. **Preparare qualità operativa**: backup/retention, monitoraggio, limiti di spesa e test E2E; nessuna promozione in produzione prima di G6.
