@@ -276,3 +276,6 @@ Priorità immediate coerenti con il piano: smoke test HTTP runtime; test mobile 
 - Adapter non configurati o non autorizzati sono esplicitamente riportati e non invocati. Il gate globale OFF non ispeziona né invoca alcun adapter.
 - Un errore di una fonte non annulla i risultati delle altre; stato complessivo PARTIAL e messaggio diagnostico neutro, senza propagare eccezioni interne.
 - Backend commit 4f72dcb; CI 52256242122 in corso. G1 resta aperto; nessun provider concreto e nessun dato offerta. Endpoint pubblico resta fail-closed 503.
+
+- Backend CI run 52256242122 sul commit 4f72dcb: **success** (job verify e tutti gli step completati). Test automatici di diagnostica per fonte superati.
+- Deploy Render Validation dep-dcp1pc29lscs73dibabg avviato automaticamente da new_commit sul commit 4f72dcb; al momento di questo aggiornamento ancora update_in_progress. Nessun deploy manuale o Production.
