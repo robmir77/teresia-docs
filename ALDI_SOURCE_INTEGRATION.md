@@ -1,0 +1,97 @@
+# ALDI Italia — integrazione fonte diretta
+
+## Stato
+
+- Fonte registrata in Neon Validation: source_key `aldi`, ID `b51d5c53-41e5-42ca-893b-1d459c5b3fb4`.
+- Stato: `enabled=false`, `rights_status=PENDING`, nessun grant PRICE APPROVED.
+- Il project owner riferisce conferma da ALDI. La comunicazione scritta originale e il perimetro di utilizzo downstream devono essere archiviati prima dell'approvazione nel registro diritti.
+- Configurazione backend disabilitata per default; global gate `teresia.sources.live.enabled=false`.
+- Nessuna chiamata prezzi live effettuata dal backend, nessuna offerta persistita o pubblicata.
+
+## Endpoint comunicato
+
+```text
+https://asl.api.aldi.it/commerce/v3/product-search-suggestion
+  ?serviceType=walk-in
+  &q={query}
+  &servicePoint={servicePoint}
+```
+
+Campione fornito per `q=latte`, `servicePoint=H371`. Il payload restituisce `data.completions`, `data.products` e `data.categories`.
+
+## Campi osservati
+
+- Identità fonte: `sku`, `name`, `brandName`, `urlSlugText`.
+- Canale e disponibilità: `notForSale`, `notForSaleReason`, `discontinued`, `isAbstract`, `onSaleDate`.
+- Prezzo: `price.amount`, `price.amountRelevant`, `price.currencyCode`, `price.wasPriceDisplay`.
+- Prezzo unitario: `price.comparison`, `price.comparisonDisplay`.
+- Confezione: `sellingSize`, `contentUnit`, `sellingUnitDisplay`.
+- Classificazione: `categories[]`.
+- Media: `assets[]`; non mostrati né scaricati finché i diritti immagini non sono esplicitamente autorizzati.
+
+Gli importi numerici sono interpretati in centesimi (ad esempio 85 = 0,85 EUR). Il parser usa `amountRelevant` se presente, altrimenti `amount`. La stringa visualizzata del prezzo precedente viene conservata solo come dato descrittivo, senza essere usata per dedurre promozioni o validità.
+
+## Interpretazione del flag notForSale
+
+Il project owner ha chiarito che `notForSale=true` significa **non acquistabile online**, non non vendibile nei punti vendita fisici.
+
+Regole implementate:
+- il flag viene conservato nel modello parser;
+- `notForSale=true` non esclude il prodotto dal potenziale prezzo del canale fisico;
+- il flag viene riportato come condizione informativa, non come indisponibilità in negozio;
+- prodotti `discontinued=true` o `isAbstract=true` vengono esclusi dalla proiezione prezzo;
+- il fatto che un prodotto sia candidato alla visualizzazione non dimostra che sia effettivamente disponibile in una filiale.
+
+## Identità prodotto e unit price
+
+- `sku` è un identificativo ALDI, non un GTIN/EAN. Non viene passato al matcher GTIN.
+- Il prezzo unitario è convertito da centesimi solo quando `comparison` e il denominatore esplicito in `comparisonDisplay` sono presenti.
+- `sellingSize` viene interpretato solo per quantità/unità esplicite; nessuna quantità viene dedotta dal nome.
+- Il prezzo confezione resta distinto dal prezzo unitario normalizzato.
+
+## Applicabilità geografica e service point
+
+Il campione non contiene un identificatore di negozio Teresia. `servicePoint=H371` è un contesto di servizio ALDI, ma non è ancora stato collegato a un punto vendita verificato. L'adapter mantiene `storeId=null`; `OfferMapSearchService` non deve pubblicare queste offerte sulla mappa finché non esiste prova ufficiale della corrispondenza e dell'applicabilità del prezzo.
+
+Da verificare con ALDI:
+1. significato esatto di H371 e relazione con una filiale fisica;
+2. se il prezzo è specifico per quel service point, area, regione o nazionale;
+3. disponibilità effettiva in negozio e semantica di `notForSale`;
+4. limiti, paginazione, ordinamento e copertura del product-search-suggestion;
+5. frequenza di aggiornamento e validità dei prezzi.
+
+Il parser marca sempre la risposta come incompleta: l'endpoint è un suggerimento/ricerca e non è dimostrato che restituisca l'intero catalogo.
+
+## Diritti e sicurezza
+
+Prima di creare un grant DB APPROVED occorre archiviare l'autorizzazione scritta e confermare esplicitamente:
+- FETCH automatizzato e frequenza/rate limit;
+- DISPLAY in Teresia e uso commerciale downstream;
+- territori e finalità;
+- conservazione/cache, log e retention;
+- uso/derivazione di immagini, asset, loghi e descrizioni;
+- attribuzione, link, durata, revoca e versioni dei termini.
+
+Il provider endpoint non viene considerato autorizzazione sufficiente in assenza della conferma del titolare dei dati. Il gate globale e il rights registry PostgreSQL restano autoritativi. Endpoint e service point sono entrambi `disabled` di default.
+
+## Implementazione backend
+
+- `AldiProductSearchParser`: parsing difensivo del JSON, importi centesimi, SKU distinto da GTIN, confronto unitario esplicito, flag canale.
+- `AldiOfferSourceAdapter`: HTTPS host/path allowlist, redirect disabilitati, timeout, content-type JSON, pacing per processo, retailer scope `aldi`.
+- Variabili: `ALDI_SEARCH_URL` e `ALDI_SERVICE_POINT`, entrambe non configurate per default.
+- I risultati non contengono storeId e pertanto non devono apparire sulla mappa.
+- Nessun prezzo viene scritto nel database.
+
+## Testbook
+
+- DAT-033: registrazione fonte — Superato.
+- DAT-034: parser JSON su fixture — in attesa di CI.
+- DAT-035: semantica notForSale online-only — in attesa di CI.
+- DAT-036: mapping servicePoint/store — Bloccato.
+- DAT-037: autorizzazione downstream documentata — Bloccato.
+- DAT-038: copertura e paginazione — Bloccato.
+- DAT-039: prova runtime protetta da rights gate — Da eseguire.
+
+## Avanzamento
+
+TER-05 resta al 12%, avanzamento complessivo 38%. La presenza di codice parser/adapter non equivale a fonte autorizzata, deploy verificato o prezzi utilizzabili.
