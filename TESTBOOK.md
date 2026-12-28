@@ -431,3 +431,13 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 | DAT-022 | Endpoint config fail-closed | Nessuna variabile endpoint configurata | Avviare Quarkus e verificare adapter non configurato senza errori di startup o HTTP | Default `disabled`; nessuna chiamata; global gate OFF | Superato | Quarkus startup e test suite completi; CI `52280997164`, commit `7961e94`, 53/53 test successivi |
 | DAT-023 | Ricerca e paginazione Esselunga | Specifica API confermata dal retailer | Cercare prodotti con query testuale, attraversare pagine e verificare conteggi | Risultati completi e correttamente filtrati, partial esplicito quando non completo | Bloccato | Semantica query/paginazione upstream non ancora documentata |
 | DAT-024 | Mapping store Esselunga | Evidenza ufficiale di granularità prezzo e store ID | Associare risultati a store verificato | Solo storeId confermato; nessun mapping dedotto da area ADR | Bloccato | Payload esempio non contiene storeId |
+
+
+### Lidl source discovery — 28/12/2026
+
+| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza |
+|---|---|---|---|---|---|---|
+| DAT-025 | Registrazione fonte Lidl | Neon Validation | Verificare source key, stato e grants | Fonte presente, disabilitata e senza grant APPROVED | Superato | Neon source ID `2c71cf0c-8040-4815-8955-f3c20470d6c9`, `enabled=false`, `rights_status=PENDING`, 0 grant PRICE APPROVED |
+| DAT-026 | Contratto risposta Lidl | Fixture HTML autorizzata della route di ricerca | Analizzare payload prodotto, prezzo, promozione, EAN, immagini e paginazione | Parser basato su struttura reale verificata, senza inferenze | Bloccato | URL comunicato `/q/search?q=latte`; fixture non ancora acquisita |
+| DAT-027 | Scope geografico Lidl | Comunicazione Lidl e dati ufficiali | Verificare se prezzo è nazionale/regionale/per negozio | Nessuna associazione a store non dimostrata | Bloccato | La route di ricerca non fornisce ancora evidenza di store scope |
+| DAT-028 | Autorizzazione downstream Lidl | Comunicazione scritta Lidl archiviata | Verificare fetch/display/redistribuzione, immagini, retention e territorio | Grant DB PRICE/FETCH/DISPLAY approvato solo per scope esplicito | Bloccato | Consenso riferito dal project owner, documento da archiviare |
