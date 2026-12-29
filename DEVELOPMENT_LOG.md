@@ -814,3 +814,12 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - Mobile commit successivo 4a1a31af67e15993a084183973e18efe50854430 migliora la diagnostica della ricerca nearby: HTTP non-2xx riporta codice/request ID; rete non raggiungibile produce NETWORK_ERROR. CI run 52290969572 è in corso; sarà questo il commit da preferire per la build finale.
 - La guida DEMO_GUIDE.md contiene il link diretto alla run CI e la procedura di download dell'artifact. MOB-013 verifica download/installazione APK, MOB-014 verifica gli stati errore del catalogo.
 - Nessuna modifica alle autorizzazioni fonti o ai prezzi live. Nessun incremento percentuali finché la build/artifact e la prova sul dispositivo non sono verificate.
+
+
+### Correzione icona launcher Android — 29/12/2026
+
+- Diagnosi: il progetto non aveva un asset PNG e `app.config.ts` non dichiarava né `icon` né `android.adaptiveIcon`; la build usava quindi il launcher icon predefinito.
+- Creato `assets/icon-mark.svg` con il marchio approvato (carrello bianco, pin verde, accento arancione su navy).
+- Aggiunto `scripts/prepare-app-icons.mjs` e dipendenza Sharp: `postinstall` genera il PNG principale e il foreground trasparente adaptive, così gli asset esistono prima di `expo prebuild` sia in CI sia nelle installazioni locali.
+- Configurato `icon: ./assets/icon.png` e `android.adaptiveIcon.foregroundImage: ./assets/adaptive-icon.png`, `backgroundColor: #061943`.
+- Commit mobile: `cf8e513`, `b3036e8`, `31da70b`, `3e30e7a`. CI run `52482198081` è in corso; verifica Gradle e prova su device ancora pendenti.
