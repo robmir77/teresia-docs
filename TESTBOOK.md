@@ -499,3 +499,11 @@ DAT-010 e DAT-013 sono Superati per schema e migrazione: le verifiche Neon sono 
 
 
 | MOB-014 | Errori caricamento catalogo negozi | Backend non raggiungibile o risposta HTTP non-2xx | Provare catalogo con rete disconnessa e con backend indisponibile | UI mostra stato errore, codice e request ID se restituiti; non confonde errore con catalogo vuoto | Da eseguire | Mobile commit 4a1a31af67e15993a084183973e18efe50854430; CI in attesa |
+
+
+### Launcher icon Android — 29/12/2026
+
+| ID | Area | Prerequisiti / scenario | Procedura | Risultato atteso | Esito | Evidenza |
+|---|---|---|---|---|---|---|
+| MOB-015 | Generazione asset launcher | `npm install` sul commit mobile `3e30e7a` | Verificare che il postinstall generi `assets/icon.png` e `assets/adaptive-icon.png` e che Expo config li risolva | PNG presenti, icona principale e foreground adaptive validi, sfondo navy configurato | Da eseguire | Script `scripts/prepare-app-icons.mjs`; CI run 52482198081 in corso |
+| MOB-016 | Icona launcher visibile su Android | APK release costruito con commit `3e30e7a` o successivo | Installare/aggiornare APK su device e controllare launcher, drawer e schermata recenti | Si vede il marchio Teresia (carrello bianco, pin verde, dettaglio arancione), senza icona Expo predefinita o ritagli | Da eseguire | Test manuale device; richiede nuova installazione APK |
