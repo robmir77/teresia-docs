@@ -553,3 +553,5 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Rimosso il blocco tecnico dell'icona launcher: mancavano sia la configurazione Expo sia gli asset PNG; aggiunti master SVG, generazione automatica PNG in `postinstall` e configurazione Android adaptive icon.
 - Commit mobile finale della tranche: `3e30e7a867ea2ac37c0161e2f5a4fa3b484fa687` (branch `main`).
 - Gate successivi: CI completa inclusa `assembleRelease`, artifact APK scaricabile e verifica visiva dopo installazione su smartphone. Non incrementare le percentuali prima di queste evidenze.
+
+- Hardening dello script di generazione PNG per Windows/Linux completato sul commit `808d250ab4c1697fbdf6ff3219307eb26d765be0`. Run CI finale `52482345491` queued; il run precedente `52482212572` ha superato Expo prebuild con asset generati, mentre `assembleRelease` è ancora in corso. Test fisico launcher ancora da eseguire.
