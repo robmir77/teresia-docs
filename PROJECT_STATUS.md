@@ -646,3 +646,5 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - `npm install` genera `assets/icon.png` e `assets/adaptive-icon.png`; Expo usa il primo come icona principale e il secondo come foreground adaptive con sfondo navy `#061943`.
 - Mobile CI run `52482198081` sul commit `3e30e7a` è in corso, attualmente in Install dependencies. Non dichiarare ancora superata la build nativa né la verifica sul telefono.
 - Per la verifica finale servirà installare l'APK nuovo con `adb install -r`; la cache launcher può richiedere un aggiornamento/reinstallazione dell'app.
+
+- Hardening successivo: commit mobile `808d250ab4c1697fbdf6ff3219307eb26d765be0` usa `fileURLToPath`/`path.join` nello script, evitando percorsi `file:` non portabili su Windows. Run CI `52482345491` queued per il commit più recente; run `52482212572` sul commit precedente ha già superato Install dependencies, TypeScript, Expo Doctor, export Android e Expo prebuild; Gradle è ancora in corso.
