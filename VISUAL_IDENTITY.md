@@ -105,3 +105,5 @@ Supportare font scaling, non affidare significati solo al colore, mantenere touc
 - Mobile main: `cf8e513` aggiunge il master SVG del marchio; `b3036e8` aggiunge lo script di generazione PNG; `31da70b` configura `icon` e `android.adaptiveIcon`; `3e30e7a` esegue la generazione al `postinstall` tramite Sharp.
 - Asset generati in installazione: `assets/icon.png` (icona app) e `assets/adaptive-icon.png` (foreground trasparente per Android); sfondo adaptive navy `#061943`. Il marchio conserva carrello bianco, pin verde e accento arancione.
 - CI mobile run `52482198081` in corso sul commit `3e30e7a`; la build Gradle e la verifica visiva sul device non sono ancora superate. Occorre reinstallare l'APK, non basta riaprire la vecchia app.
+
+- Hardening cross-platform del generatore PNG (Windows/Linux): commit mobile `808d250ab4c1697fbdf6ff3219307eb26d765be0`. La pipeline `52482212572` ha superato Expo prebuild con asset generati; build Gradle e verifica device restano aperte. Run CI sul commit finale `52482345491` queued.
