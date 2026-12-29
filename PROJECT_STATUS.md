@@ -637,3 +637,12 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - Mobile commit successivo 4a1a31af67e15993a084183973e18efe50854430 migliora la diagnostica della ricerca nearby: HTTP non-2xx riporta codice/request ID; rete non raggiungibile produce NETWORK_ERROR. CI run 52290969572 è in corso; sarà questo il commit da preferire per la build finale.
 - La guida DEMO_GUIDE.md contiene il link diretto alla run CI e la procedura di download dell'artifact. MOB-013 verifica download/installazione APK, MOB-014 verifica gli stati errore del catalogo.
 - Nessuna modifica alle autorizzazioni fonti o ai prezzi live. Nessun incremento percentuali finché la build/artifact e la prova sul dispositivo non sono verificate.
+
+
+### Fix icona launcher Android — 29/12/2026
+
+- Causa verificata: `app.config.ts` non configurava `icon` né `android.adaptiveIcon`; inoltre il repository non conteneva asset PNG. Android mostrava quindi l'icona predefinita Expo.
+- Correzione su `teresia-mobile/main`: master SVG `cf8e51306cb66627479795971e4122d52ad9892c`; generatore `b3036e8148804763dd89f3d8fe1f295661e4def0`; configurazione Expo `31da70b1c5f336b604318d5cdfa35cb2641205ec`; postinstall Sharp `3e30e7a867ea2ac37c0161e2f5a4fa3b484fa687`.
+- `npm install` genera `assets/icon.png` e `assets/adaptive-icon.png`; Expo usa il primo come icona principale e il secondo come foreground adaptive con sfondo navy `#061943`.
+- Mobile CI run `52482198081` sul commit `3e30e7a` è in corso, attualmente in Install dependencies. Non dichiarare ancora superata la build nativa né la verifica sul telefono.
+- Per la verifica finale servirà installare l'APK nuovo con `adb install -r`; la cache launcher può richiedere un aggiornamento/reinstallazione dell'app.
