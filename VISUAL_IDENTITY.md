@@ -97,3 +97,11 @@ Supportare font scaling, non affidare significati solo al colore, mantenere touc
 - `InlineStatus`: messaggio compatto per caricamento, stato informativo, avviso ed errore; supporta indicatore di attività e annuncio live.
 - La schermata principale usa StoreResultCard sia nel catalogo sia nei risultati prezzo e usa InlineStatus per feedback di caricamento e stato vuoto/informativo.
 - Commit mobile: `ca92b86`, `3ccfb0a`, `ee1ac09`. CI di questa tranche non ancora verificata.
+
+
+### Asset launcher Android — 29/12/2026
+
+- La precedente build mostrava l'icona Expo predefinita perché `app.config.ts` non dichiarava `icon` né `android.adaptiveIcon` e nel repository mancavano i PNG richiesti.
+- Mobile main: `cf8e513` aggiunge il master SVG del marchio; `b3036e8` aggiunge lo script di generazione PNG; `31da70b` configura `icon` e `android.adaptiveIcon`; `3e30e7a` esegue la generazione al `postinstall` tramite Sharp.
+- Asset generati in installazione: `assets/icon.png` (icona app) e `assets/adaptive-icon.png` (foreground trasparente per Android); sfondo adaptive navy `#061943`. Il marchio conserva carrello bianco, pin verde e accento arancione.
+- CI mobile run `52482198081` in corso sul commit `3e30e7a`; la build Gradle e la verifica visiva sul device non sono ancora superate. Occorre reinstallare l'APK, non basta riaprire la vecchia app.
