@@ -823,3 +823,5 @@ Il test DAT-039 è un test unitario dell'orchestratore con un rights checker stu
 - Aggiunto `scripts/prepare-app-icons.mjs` e dipendenza Sharp: `postinstall` genera il PNG principale e il foreground trasparente adaptive, così gli asset esistono prima di `expo prebuild` sia in CI sia nelle installazioni locali.
 - Configurato `icon: ./assets/icon.png` e `android.adaptiveIcon.foregroundImage: ./assets/adaptive-icon.png`, `backgroundColor: #061943`.
 - Commit mobile: `cf8e513`, `b3036e8`, `31da70b`, `3e30e7a`. CI run `52482198081` è in corso; verifica Gradle e prova su device ancora pendenti.
+
+- Hardening cross-platform commit `808d250ab4c1697fbdf6ff3219307eb26d765be0`: generazione asset ora usa `fileURLToPath` e `path.join`, compatibili con percorsi Windows e Linux. CI sul commit finale run `52482345491` queued; run `52482212572` ha già superato Expo prebuild con gli asset generati, Gradle ancora in corso.
