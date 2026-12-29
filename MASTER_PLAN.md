@@ -546,3 +546,10 @@ Riferimento tecnico canonico: `PRICE_ENGINE_ARCHITECTURE.md`. Decisione registra
 - Mobile commit successivo 4a1a31af67e15993a084183973e18efe50854430 migliora la diagnostica della ricerca nearby: HTTP non-2xx riporta codice/request ID; rete non raggiungibile produce NETWORK_ERROR. CI run 52290969572 è in corso; sarà questo il commit da preferire per la build finale.
 - La guida DEMO_GUIDE.md contiene il link diretto alla run CI e la procedura di download dell'artifact. MOB-013 verifica download/installazione APK, MOB-014 verifica gli stati errore del catalogo.
 - Nessuna modifica alle autorizzazioni fonti o ai prezzi live. Nessun incremento percentuali finché la build/artifact e la prova sul dispositivo non sono verificate.
+
+
+### Chiusura asset launcher Android — 29/12/2026
+
+- Rimosso il blocco tecnico dell'icona launcher: mancavano sia la configurazione Expo sia gli asset PNG; aggiunti master SVG, generazione automatica PNG in `postinstall` e configurazione Android adaptive icon.
+- Commit mobile finale della tranche: `3e30e7a867ea2ac37c0161e2f5a4fa3b484fa687` (branch `main`).
+- Gate successivi: CI completa inclusa `assembleRelease`, artifact APK scaricabile e verifica visiva dopo installazione su smartphone. Non incrementare le percentuali prima di queste evidenze.
